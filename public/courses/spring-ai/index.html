@@ -20,7 +20,7 @@
 <li><a href="#foundations">1. Generative AI and LLM foundations</a></li><li><a href="#setup">2. Spring AI setup and architecture</a></li><li><a href="#model-apis">3. Model APIs and providers</a></li><li><a href="#chat-client">4. ChatClient and Spring Boot APIs</a></li><li><a href="#prompts">5. Prompts and messages</a></li><li><a href="#structured-output">6. Structured output</a></li><li><a href="#multimodal">7. Multimodal and specialized model APIs</a></li><li><a href="#advisors">8. Advisors</a></li><li><a href="#memory">9. Chat and session memory</a></li><li><a href="#vector-stores">10. Embeddings and vector databases</a></li><li><a href="#etl">11. Document ingestion and ETL</a></li><li><a href="#rag">12. Retrieval-augmented generation</a></li><li><a href="#tools">13. Tool calling and business API integration</a></li><li><a href="#mcp">14. Model Context Protocol (MCP)</a></li><li><a href="#agents">15. AI workflows and agents</a></li><li><a href="#testing">16. Testing and evaluation</a></li><li><a href="#observability">17. Observability, reliability and cost</a></li><li><a href="#security-design">18. Security, deployment and system design</a></li></ul></nav><div class="course-content">
 <article id="foundations" class="ai-lesson" data-lesson>
 <h2><a href="#foundations">1. Generative AI and LLM foundations</a></h2>
-<figure class="ai-figure"><img src="images/foundations.webp" alt="Prompt and evidence; then Tokenize and fit budget; then Sample next tokens; then Validate answer" width="1000" height="258" loading="lazy">
+<figure class="ai-figure"><div class="ai-diagram-scroll" role="region" aria-label="Scrollable diagram" tabindex="0"><img src="images/foundations.webp" alt="Prompt and evidence; then Tokenize and fit budget; then Sample next tokens; then Validate answer" width="1000" height="258" loading="lazy"></div>
 <figcaption><a href="images/foundations.webp">Open full-size diagram</a></figcaption></figure>
 <section class="ai-walkthrough" id="foundations-code" aria-labelledby="foundations-code-title">
 <h3 id="foundations-code-title">Code walkthrough</h3><p>The provider gets your system message and question together. Here the system message asks for a single sentence. This can guide the model, but a real output limit belongs in provider options. Compare one-sentence and three-sentence prompts, then inspect usage and finish reasons in the Model APIs lesson.</p>
@@ -34,7 +34,7 @@
 <p class="ai-ref"><a href="https://docs.spring.io/spring-ai/reference/concepts.html">Reference documentation ↗</a></p>
 </article><article id="setup" class="ai-lesson" data-lesson>
 <h2><a href="#setup">2. Spring AI setup and architecture</a></h2>
-<figure class="ai-figure"><img src="images/setup.webp" alt="Boot configuration; then Model starter and beans; then ChatClient or Model API; then Provider" width="1000" height="258" loading="lazy">
+<figure class="ai-figure"><div class="ai-diagram-scroll" role="region" aria-label="Scrollable diagram" tabindex="0"><img src="images/setup.webp" alt="Boot configuration; then Model starter and beans; then ChatClient or Model API; then Provider" width="1000" height="258" loading="lazy"></div>
 <figcaption><a href="images/setup.webp">Open full-size diagram</a></figcaption></figure>
 <section class="ai-walkthrough" id="setup-code" aria-labelledby="setup-code-title">
 <h3 id="setup-code-title">Code walkthrough</h3><p>The parent fixes the Spring Boot version. The BOM coordinates Spring AI artifacts, and the starter adds the OpenAI adapter and its Boot auto-configuration. The YAML or properties file selects the provider model. The lab keeps the API key in an environment variable and listens only on localhost.</p>
@@ -46,7 +46,7 @@ mvn spring-boot:run</code></pre></div>
 <p class="ai-ref"><a href="https://docs.spring.io/spring-ai/reference/getting-started.html">Reference documentation ↗</a></p>
 </article><article id="model-apis" class="ai-lesson" data-lesson>
 <h2><a href="#model-apis">3. Model APIs and providers</a></h2>
-<figure class="ai-figure"><img src="images/model-apis.webp" alt="Prompt and options; then ChatModel adapter; then Provider response; then Generation and metadata" width="1000" height="258" loading="lazy">
+<figure class="ai-figure"><div class="ai-diagram-scroll" role="region" aria-label="Scrollable diagram" tabindex="0"><img src="images/model-apis.webp" alt="Prompt and options; then ChatModel adapter; then Provider response; then Generation and metadata" width="1000" height="258" loading="lazy"></div>
 <figcaption><a href="images/model-apis.webp">Open full-size diagram</a></figcaption></figure>
 <section class="ai-walkthrough" id="model-apis-code" aria-labelledby="model-apis-code-title">
 <h3 id="model-apis-code-title">Code walkthrough</h3><p>Use the lower-level model contract when the application needs finish reasons, token usage or individual generations. A response is a container, not necessarily a text answer. Check the result list before selecting an item and inspect the metadata before deciding how to handle a length stop.</p>
@@ -62,7 +62,7 @@ System.out.println(response.getMetadata().getUsage());</code></pre></div>
 <p class="ai-ref"><a href="https://docs.spring.io/spring-ai/reference/api/chatmodel.html">Reference documentation ↗</a></p>
 </article><article id="chat-client" class="ai-lesson" data-lesson>
 <h2><a href="#chat-client">4. ChatClient and Spring Boot APIs</a></h2>
-<figure class="ai-figure"><img src="images/chat-client.webp" alt="Browser request; then Spring controller; then ChatClient and advisors; then JSON or SSE" width="1000" height="258" loading="lazy">
+<figure class="ai-figure"><div class="ai-diagram-scroll" role="region" aria-label="Scrollable diagram" tabindex="0"><img src="images/chat-client.webp" alt="Browser request; then Spring controller; then ChatClient and advisors; then JSON or SSE" width="1000" height="258" loading="lazy"></div>
 <figcaption><a href="images/chat-client.webp">Open full-size diagram</a></figcaption></figure>
 <section class="ai-walkthrough" id="chat-client-code" aria-labelledby="chat-client-code-title">
 <h3 id="chat-client-code-title">Code walkthrough</h3><p>Try the one-response endpoint first, then the SSE endpoint. For SSE, the application writes one event per text chunk and a separate done event after normal completion. Use curl -N so your terminal shows chunks as they arrive.</p>
@@ -75,7 +75,7 @@ System.out.println(response.getMetadata().getUsage());</code></pre></div>
 <p class="ai-ref"><a href="https://docs.spring.io/spring-ai/reference/api/chatclient.html">Reference documentation ↗</a></p>
 </article><article id="prompts" class="ai-lesson" data-lesson>
 <h2><a href="#prompts">5. Prompts and messages</a></h2>
-<figure class="ai-figure"><img src="images/prompts.webp" alt="Versioned template; then Bind variables; then Assemble typed messages; then Fit token budget" width="1000" height="258" loading="lazy">
+<figure class="ai-figure"><div class="ai-diagram-scroll" role="region" aria-label="Scrollable diagram" tabindex="0"><img src="images/prompts.webp" alt="Versioned template; then Bind variables; then Assemble typed messages; then Fit token budget" width="1000" height="258" loading="lazy"></div>
 <figcaption><a href="images/prompts.webp">Open full-size diagram</a></figcaption></figure>
 <section class="ai-walkthrough" id="prompts-code" aria-labelledby="prompts-code-title">
 <h3 id="prompts-code-title">Code walkthrough</h3><p>Render the template before making the model call. The first statement prepares the message structure, and create binds the note. Inspect rendered contents in a test with fictional text to catch template or escaping mistakes. Keep model instructions in a separate system message when the inserted value is user-controlled.</p>
@@ -90,7 +90,7 @@ String answer = client.prompt(prompt)
 <p class="ai-ref"><a href="https://docs.spring.io/spring-ai/reference/api/prompt.html">Reference documentation ↗</a></p>
 </article><article id="structured-output" class="ai-lesson" data-lesson>
 <h2><a href="#structured-output">6. Structured output</a></h2>
-<figure class="ai-figure"><img src="images/structured-output.webp" alt="Java response shape; then Schema or format hint; then Model output; then Parse and validate" width="1000" height="258" loading="lazy">
+<figure class="ai-figure"><div class="ai-diagram-scroll" role="region" aria-label="Scrollable diagram" tabindex="0"><img src="images/structured-output.webp" alt="Java response shape; then Schema or format hint; then Model output; then Parse and validate" width="1000" height="258" loading="lazy"></div>
 <figcaption><a href="images/structured-output.webp">Open full-size diagram</a></figcaption></figure>
 <section class="ai-walkthrough" id="structured-output-code" aria-labelledby="structured-output-code-title">
 <h3 id="structured-output-code-title">Code walkthrough</h3><p>The lab maps chat output to a Triage record. Spring AI performs the mapping through entity. The application then rejects missing categories or blank summaries. Read the API boundary as two steps: decode a typed object, then verify that its fields satisfy the contract.</p>
@@ -103,7 +103,7 @@ String answer = client.prompt(prompt)
 <p class="ai-ref"><a href="https://docs.spring.io/spring-ai/reference/api/structured-output/converters.html">Reference documentation ↗</a></p>
 </article><article id="multimodal" class="ai-lesson" data-lesson>
 <h2><a href="#multimodal">7. Multimodal and specialized model APIs</a></h2>
-<figure class="ai-figure"><img src="images/multimodal.webp" alt="Text or media; then Capability check; then Specialized model; then Typed result" width="1000" height="258" loading="lazy">
+<figure class="ai-figure"><div class="ai-diagram-scroll" role="region" aria-label="Scrollable diagram" tabindex="0"><img src="images/multimodal.webp" alt="Text or media; then Capability check; then Specialized model; then Typed result" width="1000" height="258" loading="lazy"></div>
 <figcaption><a href="images/multimodal.webp">Open full-size diagram</a></figcaption></figure>
 <section class="ai-walkthrough" id="multimodal-code" aria-labelledby="multimodal-code-title">
 <h3 id="multimodal-code-title">Code walkthrough</h3><p>The media attachment sits on the user message alongside the question. The selected chat model must accept image/png. Test with a local, fictional policy image first. Validate decoded dimensions and size in any real upload path and keep page metadata in your application.</p>
@@ -121,7 +121,7 @@ String answer = client.prompt().user(user -&gt; user
 <p class="ai-ref"><a href="https://docs.spring.io/spring-ai/reference/api/multimodality.html">Reference documentation ↗</a></p>
 </article><article id="advisors" class="ai-lesson" data-lesson>
 <h2><a href="#advisors">8. Advisors</a></h2>
-<figure class="ai-figure"><img src="images/advisors.webp" alt="Caller; then Outer policy advisor; then Retrieval or memory advisor; then Model and response" width="1000" height="258" loading="lazy">
+<figure class="ai-figure"><div class="ai-diagram-scroll" role="region" aria-label="Scrollable diagram" tabindex="0"><img src="images/advisors.webp" alt="Caller; then Outer policy advisor; then Retrieval or memory advisor; then Model and response" width="1000" height="258" loading="lazy"></div>
 <figcaption><a href="images/advisors.webp">Open full-size diagram</a></figcaption></figure>
 <section class="ai-walkthrough" id="advisors-code" aria-labelledby="advisors-code-title">
 <h3 id="advisors-code-title">Code walkthrough</h3><p>An advisor is middleware around a model request. Put verified request metadata in an advisor parameter and let the advisor read it explicitly. Setting a parameter alone does not filter documents or change prompts. Test with a fake downstream advisor to verify propagation and execution order.</p>
@@ -135,7 +135,7 @@ String answer = client.prompt().user(user -&gt; user
 <p class="ai-ref"><a href="https://docs.spring.io/spring-ai/reference/api/advisors.html">Reference documentation ↗</a></p>
 </article><article id="memory" class="ai-lesson" data-lesson>
 <h2><a href="#memory">9. Chat and session memory</a></h2>
-<figure class="ai-figure"><img src="images/memory.webp" alt="Authenticated conversation; then Load bounded context; then Model turn and tool events; then Persist or compact" width="1000" height="258" loading="lazy">
+<figure class="ai-figure"><div class="ai-diagram-scroll" role="region" aria-label="Scrollable diagram" tabindex="0"><img src="images/memory.webp" alt="Authenticated conversation; then Load bounded context; then Model turn and tool events; then Persist or compact" width="1000" height="258" loading="lazy"></div>
 <figcaption><a href="images/memory.webp">Open full-size diagram</a></figcaption></figure>
 <section class="ai-walkthrough" id="memory-code" aria-labelledby="memory-code-title">
 <h3 id="memory-code-title">Code walkthrough</h3><p>Start by testing the session boundary independently of the model. Two users may supply the same conversation ID; only the server-derived compound key identifies a unique conversation. Use this key with the selected 2.1 session store and compact bounded context per session.</p>
@@ -150,7 +150,7 @@ System.out.println(first.equals(second));</code></pre></div>
 <p class="ai-ref"><a href="https://docs.spring.io/spring-ai/reference/api/chat-memory.html">Reference documentation ↗</a></p>
 </article><article id="vector-stores" class="ai-lesson" data-lesson>
 <h2><a href="#vector-stores">10. Embeddings and vector databases</a></h2>
-<figure class="ai-figure"><img src="images/vector-stores.webp" alt="Corpus and embedding model; then Vectors and tenant metadata; then Filtered nearest-neighbor query; then Ranked source documents" width="1000" height="258" loading="lazy">
+<figure class="ai-figure"><div class="ai-diagram-scroll" role="region" aria-label="Scrollable diagram" tabindex="0"><img src="images/vector-stores.webp" alt="Corpus and embedding model; then Vectors and tenant metadata; then Filtered nearest-neighbor query; then Ranked source documents" width="1000" height="258" loading="lazy"></div>
 <figcaption><a href="images/vector-stores.webp">Open full-size diagram</a></figcaption></figure>
 <section class="ai-walkthrough" id="vector-stores-code" aria-labelledby="vector-stores-code-title">
 <h3 id="vector-stores-code-title">Code walkthrough</h3><p>Create a document with a stable ID and store trustworthy scope metadata with it. A vector store embeds its text with the configured model. A query should use a compatible encoder and scope its results to the caller. The &#x27;demo&#x27; filter here assumes a fixed local teaching corpus.</p>
@@ -167,7 +167,7 @@ results.forEach(document -&gt; System.out.println(document.getId()));</code></pr
 <p class="ai-ref"><a href="https://docs.spring.io/spring-ai/reference/api/vectordbs.html">Reference documentation ↗</a></p>
 </article><article id="etl" class="ai-lesson" data-lesson>
 <h2><a href="#etl">11. Document ingestion and ETL</a></h2>
-<figure class="ai-figure"><img src="images/etl.webp" alt="Versioned source files; then Extract and split; then Enrich and embed; then Publish indexed version" width="1000" height="258" loading="lazy">
+<figure class="ai-figure"><div class="ai-diagram-scroll" role="region" aria-label="Scrollable diagram" tabindex="0"><img src="images/etl.webp" alt="Versioned source files; then Extract and split; then Enrich and embed; then Publish indexed version" width="1000" height="258" loading="lazy"></div>
 <figcaption><a href="images/etl.webp">Open full-size diagram</a></figcaption></figure>
 <section class="ai-walkthrough" id="etl-code" aria-labelledby="etl-code-title">
 <h3 id="etl-code-title">Code walkthrough</h3><p>Pass source resources through a format-aware reader and split documents before writing. A chunk inherits readable content from the source, but your pipeline still has to ensure it carries document version, source page and access scope. Inspect a sample before embedding the entire corpus.</p>
@@ -184,7 +184,7 @@ vectorStore.add(chunks);</code></pre></div>
 <p class="ai-ref"><a href="https://docs.spring.io/spring-ai/reference/api/etl-pipeline.html">Reference documentation ↗</a></p>
 </article><article id="rag" class="ai-lesson" data-lesson>
 <h2><a href="#rag">12. Retrieval-augmented generation</a></h2>
-<figure class="ai-figure"><img src="images/rag.webp" alt="Question and scope; then Rewrite and retrieve; then Rank, deduplicate and assemble; then Grounded answer and citations" width="1000" height="258" loading="lazy">
+<figure class="ai-figure"><div class="ai-diagram-scroll" role="region" aria-label="Scrollable diagram" tabindex="0"><img src="images/rag.webp" alt="Question and scope; then Rewrite and retrieve; then Rank, deduplicate and assemble; then Grounded answer and citations" width="1000" height="258" loading="lazy"></div>
 <figcaption><a href="images/rag.webp">Open full-size diagram</a></figcaption></figure>
 <section class="ai-walkthrough" id="rag-code" aria-labelledby="rag-code-title">
 <h3 id="rag-code-title">Code walkthrough</h3><p>Call grounded twice, once with a matching cancellation question and once with a question outside the sample corpus. The lab retrieves local policy passages first and attaches their IDs server-side. When retrieval finds nothing, the application returns immediately without generating an answer.</p>
@@ -197,7 +197,7 @@ vectorStore.add(chunks);</code></pre></div>
 <p class="ai-ref"><a href="https://docs.spring.io/spring-ai/reference/api/retrieval-augmented-generation.html">Reference documentation ↗</a></p>
 </article><article id="tools" class="ai-lesson" data-lesson>
 <h2><a href="#tools">13. Tool calling and business API integration</a></h2>
-<figure class="ai-figure"><img src="images/tools.webp" alt="Model emits structured call; then App validates and authorizes; then Spring service runs operation; then Result or next model turn" width="1000" height="258" loading="lazy">
+<figure class="ai-figure"><div class="ai-diagram-scroll" role="region" aria-label="Scrollable diagram" tabindex="0"><img src="images/tools.webp" alt="Model emits structured call; then App validates and authorizes; then Spring service runs operation; then Result or next model turn" width="1000" height="258" loading="lazy"></div>
 <figcaption><a href="images/tools.webp">Open full-size diagram</a></figcaption></figure>
 <section class="ai-walkthrough" id="tools-code" aria-labelledby="tools-code-title">
 <h3 id="tools-code-title">Code walkthrough</h3><p>The tool method exposes one read-only business capability. The framework builds its tool description and input schema. A model may request it during the conversation. Register the method object only for routes where public-policy lookup is allowed.</p>
@@ -215,7 +215,7 @@ vectorStore.add(chunks);</code></pre></div>
 <p class="ai-ref"><a href="https://docs.spring.io/spring-ai/reference/api/tools.html">Reference documentation ↗</a></p>
 </article><article id="mcp" class="ai-lesson" data-lesson>
 <h2><a href="#mcp">14. Model Context Protocol (MCP)</a></h2>
-<figure class="ai-figure"><img src="images/mcp.webp" alt="Host opens client session; then Initialize and negotiate; then Discover tools and resources; then Invoke under caller policy" width="1000" height="258" loading="lazy">
+<figure class="ai-figure"><div class="ai-diagram-scroll" role="region" aria-label="Scrollable diagram" tabindex="0"><img src="images/mcp.webp" alt="Host opens client session; then Initialize and negotiate; then Discover tools and resources; then Invoke under caller policy" width="1000" height="258" loading="lazy"></div>
 <figcaption><a href="images/mcp.webp">Open full-size diagram</a></figcaption></figure>
 <section class="ai-walkthrough" id="mcp-code" aria-labelledby="mcp-code-title">
 <h3 id="mcp-code-title">Code walkthrough</h3><p>A Spring MCP server can expose an existing tool provider. Wrap only approved operations and add the server starter for the transport you choose. Registration happens on the server; the client discovers schemas and decides which callbacks to make available to the model.</p>
@@ -235,7 +235,7 @@ ToolCallbackProvider publicPolicyProvider() {
 <p class="ai-ref"><a href="https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html">Reference documentation ↗</a></p>
 </article><article id="agents" class="ai-lesson" data-lesson>
 <h2><a href="#agents">15. AI workflows and agents</a></h2>
-<figure class="ai-figure"><img src="images/agents.webp" alt="Task and budget; then Route or plan; then Execute approved work; then Evaluate, finish or pause" width="1000" height="258" loading="lazy">
+<figure class="ai-figure"><div class="ai-diagram-scroll" role="region" aria-label="Scrollable diagram" tabindex="0"><img src="images/agents.webp" alt="Task and budget; then Route or plan; then Execute approved work; then Evaluate, finish or pause" width="1000" height="258" loading="lazy"></div>
 <figcaption><a href="images/agents.webp">Open full-size diagram</a></figcaption></figure>
 <section class="ai-walkthrough" id="agents-code" aria-labelledby="agents-code-title">
 <h3 id="agents-code-title">Code walkthrough</h3><p>Keep the budget in Java. A model cannot grant itself more steps. The code below passes the step before each action and returns as soon as the action yields a final answer. A real workflow should also enforce a deadline and persist any approved operation that survives a process restart.</p>
@@ -252,7 +252,7 @@ ToolCallbackProvider publicPolicyProvider() {
 <p class="ai-ref"><a href="https://docs.spring.io/spring-ai/reference/api/tools.html">Reference documentation ↗</a></p>
 </article><article id="testing" class="ai-lesson" data-lesson>
 <h2><a href="#testing">16. Testing and evaluation</a></h2>
-<figure class="ai-figure"><img src="images/testing.webp" alt="Test doubles; then Provider integration; then Gold dataset evaluation; then Compare with baseline" width="1000" height="258" loading="lazy">
+<figure class="ai-figure"><div class="ai-diagram-scroll" role="region" aria-label="Scrollable diagram" tabindex="0"><img src="images/testing.webp" alt="Test doubles; then Provider integration; then Gold dataset evaluation; then Compare with baseline" width="1000" height="258" loading="lazy"></div>
 <figcaption><a href="images/testing.webp">Open full-size diagram</a></figcaption></figure>
 <section class="ai-walkthrough" id="testing-code" aria-labelledby="testing-code-title">
 <h3 id="testing-code-title">Code walkthrough</h3><p>Separate exact tests from model assessments. Retrieval for a fixed corpus should be predictable and can be tested without provider credentials. Test both matching and unmatched input. Evaluate generated wording separately with labeled examples.</p>
@@ -269,7 +269,7 @@ if (!PolicyCatalog.search(&quot;What are the store hours?&quot;).isEmpty()) {
 <p class="ai-ref"><a href="https://docs.spring.io/spring-ai/reference/api/testing.html">Reference documentation ↗</a></p>
 </article><article id="observability" class="ai-lesson" data-lesson>
 <h2><a href="#observability">17. Observability, reliability and cost</a></h2>
-<figure class="ai-figure"><img src="images/observability.webp" alt="Incoming trace; then Retrieval, model and tool spans; then Token, time and cost metrics; then Redacted operational alerts" width="1000" height="258" loading="lazy">
+<figure class="ai-figure"><div class="ai-diagram-scroll" role="region" aria-label="Scrollable diagram" tabindex="0"><img src="images/observability.webp" alt="Incoming trace; then Retrieval, model and tool spans; then Token, time and cost metrics; then Redacted operational alerts" width="1000" height="258" loading="lazy"></div>
 <figcaption><a href="images/observability.webp">Open full-size diagram</a></figcaption></figure>
 <section class="ai-walkthrough" id="observability-code" aria-labelledby="observability-code-title">
 <h3 id="observability-code-title">Code walkthrough</h3><p>Measure a stream from subscription until termination, including cancellation. Store timing state per subscription so simultaneous requests do not overwrite timestamps. Use a fixed low-cardinality outcome label and export measurements only after configuring an approved metrics registry.</p>
@@ -284,7 +284,7 @@ if (!PolicyCatalog.search(&quot;What are the store hours?&quot;).isEmpty()) {
 <p class="ai-ref"><a href="https://docs.spring.io/spring-ai/reference/observability/index.html">Reference documentation ↗</a></p>
 </article><article id="security-design" class="ai-lesson" data-lesson>
 <h2><a href="#security-design">18. Security, deployment and system design</a></h2>
-<figure class="ai-figure"><img src="images/security-design.webp" alt="User identity; then Authorized context and tool boundary; then Validated generation; then Audited or released response" width="1000" height="258" loading="lazy">
+<figure class="ai-figure"><div class="ai-diagram-scroll" role="region" aria-label="Scrollable diagram" tabindex="0"><img src="images/security-design.webp" alt="User identity; then Authorized context and tool boundary; then Validated generation; then Audited or released response" width="1000" height="258" loading="lazy"></div>
 <figcaption><a href="images/security-design.webp">Open full-size diagram</a></figcaption></figure>
 <section class="ai-walkthrough" id="security-design-code" aria-labelledby="security-design-code-title">
 <h3 id="security-design-code-title">Code walkthrough</h3><p>A server-owned policy needs both a tenant match and explicit permission to read the record. Run this check before evidence is sent to a model and again before executing any protected tool. The test below shows why a shared document ID is insufficient for access.</p>

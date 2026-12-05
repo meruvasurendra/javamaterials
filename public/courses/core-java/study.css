@@ -10,9 +10,7 @@
 .core-steps li:not(:last-child)::after{content:"→";position:absolute;right:-14px;top:calc(50% - .7em);color:#c6e3f8;font-weight:750}
 .core-steps small,.core-steps strong{display:block}.core-steps small{font:.7rem/1.2 ui-monospace,monospace;margin:0 0 5px}
 .core-notes{margin:0 0 15px;padding:0;list-style:none}.core-notes li{padding:10px 0;border-top:1px solid var(--edge)}
-.core-notes label{display:flex;align-items:start;gap:8px;color:var(--accent);font-size:.94rem;font-weight:750}
-.core-notes input{width:1rem;height:1rem;margin:.27rem 0 0;flex:none;accent-color:var(--green)}
-.core-notes p{margin:5px 0 0 24px;font-size:.94rem}.core-status{font-size:.85rem;color:var(--muted)}
+.core-chapter .core-note-title{margin:0 0 4px;color:var(--accent);font-size:.96rem;line-height:1.4}.core-notes p{margin:0;font-size:.94rem}
 .core-extra{margin:0 13px 13px;padding:9px 11px;border:1px solid #52657a;background:#1e2c3e;border-radius:6px;font-size:.85rem}
 .core-table{margin:0 13px 13px;border-collapse:collapse;width:calc(100% - 26px);font-size:.84rem}
 .core-table td,.core-table th{border:1px solid #52657a;padding:5px 8px;text-align:left;vertical-align:top}.core-table th{background:#263a51}

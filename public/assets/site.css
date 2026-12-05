@@ -43,3 +43,44 @@
 .course-content details pre{margin-top:0}
 @media(max-width:760px){.course-layout{grid-template-columns:1fr;gap:18px}.sidebar{position:static;max-height:min(42vh,300px)}.sidebar ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}.sidebar li+li,.sidebar .topic-group{margin-top:0}.sidebar .topic-group{grid-column:1/-1}.course-header{padding-block:24px 18px}}
 @media(max-width:390px){.sidebar ul{grid-template-columns:1fr}}
+
+/* Keep long examples and diagrams inside the reading column. */
+.hero>*,
+.course-layout>*,
+.catalog-head>*,
+.card{min-inline-size:0}
+pre,.example,.terminal{max-inline-size:100%}
+.course-content{overflow-wrap:anywhere}
+.diagram li,.visual.branch li{min-inline-size:0;overflow-wrap:anywhere}
+.topics-toggle{display:none}
+@media(max-width:760px){
+    .top{flex-wrap:wrap}
+    .top nav{flex-wrap:wrap;gap:0 14px;min-inline-size:0}
+    .top nav a{display:inline-flex;align-items:center;min-block-size:44px}
+    .course-header h1{overflow-wrap:anywhere}
+    .course-layout{grid-template-columns:minmax(0,1fr)}
+    .sidebar-collapsible{position:sticky;top:0;z-index:2;max-height:none;padding:0;overflow:visible}
+    .sidebar-collapsible h2{display:none}
+    .topics-toggle{display:flex;justify-content:space-between;align-items:center;width:100%;min-block-size:44px;padding:8px 12px;border:0;border-radius:9px;background:transparent;color:var(--text);font:inherit;font-weight:750;text-align:left;cursor:pointer}
+    .topics-toggle::after{content:"▾";color:var(--accent)}
+    .topics-toggle[aria-expanded="true"]::after{content:"▴"}
+    .topics-toggle[aria-expanded="false"]+ul{display:none}
+    .sidebar-collapsible ul{overflow-y:auto;max-height:42vh;overscroll-behavior-y:contain;padding:4px 8px 8px;border-top:1px solid var(--edge)}
+    .sidebar a{display:flex;align-items:center;min-block-size:44px;overflow-wrap:anywhere}
+    .course-content [id]{scroll-margin-top:60px}
+    .example-bar{flex-wrap:wrap;gap:4px 8px}
+    .copy{min-block-size:44px;padding-inline:10px}
+    .catalog-head input,#problem-search{font-size:16px}
+}
+@media(max-width:490px){
+    .frame{padding-inline:14px}
+    .top{gap:4px;padding-block:8px}
+    .top nav{width:100%;margin:0}
+    .top nav a{flex:0 1 auto}
+    .hero{padding-block:32px}
+    .hero h1{font-size:clamp(2.55rem,12vw,3.6rem)}
+    .course-header h1{font-size:clamp(2rem,9vw,2.65rem)}
+    .course-layout{gap:14px}
+    .course-content article{padding:14px}
+    .terminal pre,.course-content pre{padding:10px 12px}
+}

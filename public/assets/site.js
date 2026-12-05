@@ -40,6 +40,44 @@ if (topics) {
     };
     updateActiveTopic();
     window.addEventListener('hashchange', updateActiveTopic);
+    const list = topics.querySelector('ul');
+    const narrowScreen = window.matchMedia('(max-width: 760px)');
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'topics-toggle';
+    toggle.textContent = 'Course topics';
+    list.id ||= 'course-topic-list';
+    toggle.setAttribute('aria-controls', list.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    list.before(toggle);
+    topics.classList.add('sidebar-collapsible');
+
+    const closeTopics = () => toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+    });
+    narrowScreen.addEventListener('change', closeTopics);
+    topics.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && narrowScreen.matches &&
+            toggle.getAttribute('aria-expanded') === 'true') {
+            closeTopics();
+            toggle.focus();
+        }
+    });
+    for (const link of links) {
+        link.addEventListener('click', event => {
+            if (!narrowScreen.matches || event.ctrlKey || event.metaKey ||
+                event.shiftKey || event.altKey) return;
+            closeTopics();
+            const target = document.getElementById(link.hash.slice(1));
+            if (target) {
+                if (!target.hasAttribute('tabindex')) target.tabIndex = -1;
+                target.focus({ preventScroll: true });
+            }
+        });
+    }
+
 }
 
 const problemSearch = document.querySelector('#problem-search');
