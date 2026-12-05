@@ -16,3 +16,11 @@ java ConcurrencyLab.java
 | Single-flight cache | A shared future avoids repeated successful loads and a failed entry can be retried |
 
 The aggregation lab simulates remote calls. In production, set real client deadlines. The teaching cache retains successful entries indefinitely; production caches need a bounded eviction policy. The labs use latches and deadlines instead of relying on sleeps.
+
+## Concurrent collections
+
+```sh
+java ConcurrentCollectionsLab.java
+```
+
+The program checks all 15 collection examples and the methods shared by five related interfaces. It prints a success line when all assertions pass. The website shows the source for each method next to its illustration.

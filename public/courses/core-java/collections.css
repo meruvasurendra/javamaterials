@@ -1,0 +1,20 @@
+.collection-guide .course-header h1{max-width:20ch}
+.collection-guide .collection-topic h2{font-size:clamp(1.25rem,3vw,1.8rem);overflow-wrap:anywhere;margin-bottom:8px}
+.collection-guide .collection-topic h3, .collection-guide .collection-topic h4{margin:15px 0 5px;font-size:1.04rem;color:var(--accent)}
+.collection-guide .collection-topic p{margin-bottom:11px}
+.collection-figure{border:1px solid #3c506b;background:#182437;border-radius:10px;overflow:hidden}
+.collection-pan{overflow-x:auto;border-radius:8px;scrollbar-color:#6e85a5 #182437}
+.collection-pan svg{display:block;width:100%;height:auto;min-width:570px}
+.collection-pan .heading{fill:#f1f5ff;font-size:20px;font-weight:750}
+.collection-pan .label,.collection-pan .sub{fill:#d7e3f5;font-size:14px}
+.collection-pan .sub{font-size:12px}
+.collection-pan .node-label{fill:#182236;font-size:13px;font-weight:750}
+.collection-figure figcaption{padding:10px 12px;border-top:1px solid #3c506b;color:#e0e8f1;font-size:.86rem}
+.collection-result{padding:9px 12px;margin:9px 0;border-radius:6px;background:#20312e;border:1px solid #476a5a}
+.collection-sources{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.85rem}
+#choosing .example{margin-bottom:14px}
+.collection-table{width:100%;border-collapse:collapse;font-size:.86rem;table-layout:fixed}
+.collection-table th,.collection-table td{padding:8px;border:1px solid var(--edge);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.collection-table thead{background:#202c3c}.collection-table th:first-child{width:28%}
+.collection-guide .lab-link{color:var(--accent)}
+@media(max-width:390px){.collection-table th,.collection-table td{padding:5px;font-size:.8rem}}
