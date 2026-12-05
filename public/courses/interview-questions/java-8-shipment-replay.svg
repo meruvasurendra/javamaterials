@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 510" role="img" aria-labelledby="title desc" font-family="system-ui,sans-serif">
+<title id="title">Replaying shipment events into an ordered map</title><desc id="desc">Three shipment records arrive in the order A sequence 4, B sequence 2, A sequence 7. The merge compares A records and keeps sequence 7. The output preserves A before B.</desc>
+<rect width="680" height="510" rx="24" fill="#eef5ff"/><path d="M42 154h596M42 161h596" stroke="#56769c" stroke-width="3"/>
+<g fill="#fff" stroke="#18569a" stroke-width="3"><path d="M48 78h148v66H48zM266 78h148v66H266zM484 78h148v66H484z"/></g>
+<g fill="#153353" text-anchor="middle" font-weight="650" font-size="25"><text x="340" y="48">Shipment replay</text><text x="122" y="120">A · seq 4</text><text x="340" y="120">B · seq 2</text><text x="558" y="120">A · seq 7</text></g>
+<g fill="#375b82"><circle cx="73" cy="145" r="8"/><circle cx="171" cy="145" r="8"/><circle cx="291" cy="145" r="8"/><circle cx="389" cy="145" r="8"/><circle cx="509" cy="145" r="8"/><circle cx="607" cy="145" r="8"/></g>
+<path d="M122 175v40h120m316-40v40H438" fill="none" stroke="#a85b20" stroke-width="4"/><path d="M242 208l16 7-16 7m196-14-16 7 16 7" fill="#a85b20"/><path d="M340 176v164" fill="none" stroke="#728aa7" stroke-width="3" stroke-dasharray="5 7"/>
+<circle cx="340" cy="235" r="68" fill="#fff2dc" stroke="#a85b20" stroke-width="3"/><g fill="#673b19" text-anchor="middle" font-size="21"><text x="340" y="231">Merge A</text><text x="340" y="258">7 wins</text></g>
+<path d="M292 290Q260 325 190 344" fill="none" stroke="#a85b20" stroke-width="4"/><path d="M340 324h138v20" fill="none" stroke="#728aa7" stroke-width="3" stroke-dasharray="5 7"/>
+<path d="M49 354h582v110H49z" fill="#fff" stroke="#287555" stroke-width="3"/><path d="M340 354v110" stroke="#287555" stroke-width="3"/><g fill="#225440" text-anchor="middle" font-size="25" font-weight="650"><text x="194" y="420">A → seq 7</text><text x="485" y="420">B → seq 2</text><text x="340" y="495" font-size="21">LinkedHashMap preserves first-seen key order</text></g>
+</svg>
