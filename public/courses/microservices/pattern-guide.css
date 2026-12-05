@@ -7,3 +7,7 @@
 .pattern-figure figcaption{font-size:.86rem;padding:8px 12px;color:#d8e7f8;border-top:1px solid #435970}
 .pattern-result{border-left:3px solid var(--green);background:#20312e;padding:9px 12px;border-radius:5px;margin-top:10px}
 .pattern-intro a,.pattern-sources a{color:var(--accent)}
+.pattern-part{border-top:1px solid var(--edge);margin-top:11px;padding-top:7px}
+.pattern-page .pattern-part>h3{color:#d9e9f8;margin:6px 0 7px}
+.pattern-part .example+.example{margin-top:9px}
+.pattern-part details{margin-top:5px}
