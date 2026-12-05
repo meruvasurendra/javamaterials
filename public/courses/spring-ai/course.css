@@ -1,0 +1,10 @@
+.ai-lesson h2{margin:0 0 13px;font-size:clamp(1.3rem,2.7vw,1.7rem);line-height:1.2}
+.ai-lesson h2 a{text-decoration:none}.ai-lesson h2 a:hover{text-decoration:underline}
+.ai-figure img{display:block;width:100%;height:auto;border-radius:9px}
+.ai-figure figcaption{margin-top:5px;color:var(--muted);font-size:.84rem;line-height:1.4}
+.ai-figure figcaption a{color:var(--accent)}
+.ai-points{display:grid;gap:8px;margin:12px 0 18px}
+.ai-points div{padding:9px 12px;border-left:3px solid #87bce8;background:#161a20;border-radius:5px}
+.ai-points div:nth-child(3n+2){border-color:#c6a8ed}.ai-points div:nth-child(3n){border-color:#8fd1b0}
+.ai-points dt{color:#f0e9e2;font-weight:700}.ai-points dd{margin:3px 0 0;color:#d4dadd;font-size:.92rem}
+.ai-ref{margin:12px 0 0;font-size:.84rem}.ai-ref a{color:var(--accent)}
