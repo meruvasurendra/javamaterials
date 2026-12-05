@@ -12,7 +12,7 @@
 <ul><li>How do you integrate an LLM with Spring Boot?</li><li>How do you implement RAG using Spring AI?</li><li>How do you connect enterprise applications with MCP servers?</li><li>How do you build AI agents that execute business operations?</li><li>How do you prevent hallucinations?</li><li>How do you secure LLM integrations?</li><li>How do you implement an AI-powered microservice?</li></ul>
 <p>I&#x27;ll use Java 17/21, Spring Boot, Spring AI, REST APIs, PostgreSQL/PGVector and Redis in the examples.</p>
 <p>We&#x27;ll build toward one practical project throughout the preparation.</p>
-<h3>Practical project: Enterprise AI Assistant</h3>
+<h3>Practical project: Enterprise AI Assistant</h3><figure><img src="../spring-ai/images/security-design.webp" alt="Enterprise AI application architecture and security boundaries." loading="lazy"><figcaption>Enterprise AI application architecture and security boundaries.</figcaption></figure>
 <p>Imagine an employee asking:</p>
 <p>&quot;What is my leave balance, and what is the company leave policy?&quot;</p>
 <p>Your Spring Boot AI application will:</p>
@@ -90,7 +90,7 @@
 <p>ChatClient is the main fluent API for communicating with an LLM.</p>
 <p>It is similar in programming style to Spring&#x27;s WebClient or RestClient.</p>
 <p>Programming example</p>
-<p>Maven dependency (Spring AI 2.1.0 reference):</p>
+<p>Maven dependency (use a Spring AI BOM compatible with your Spring Boot version; verify the release-specific APIs in the official documentation):</p>
 <pre tabindex="0"><code>&lt;dependency&gt;
     &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt;
     &lt;artifactId&gt;spring-ai-starter-model-openai&lt;/artifactId&gt;
@@ -434,7 +434,7 @@ public class EmployeeAIService {
 <p>User:</p>
 <p>What is my leave balance?</p>
 <p>The tool result is returned to the model, which generates the final answer.</p>
-<p>Spring AI supports MCP client and server starters, tool discovery and integration with its tool-calling framework.</p></section><section id="section-716"><h2>Agents and tool calling</h2><h3 id="question-20">Q20. What is an AI Agent?</h3>
+<p>Spring AI supports MCP client and server starters, tool discovery and integration with its tool-calling framework.</p></section><section id="section-716"><h2>Agents and tool calling</h2><h3 id="question-20">Q20. What is an AI Agent?</h3><figure><img src="../spring-ai/images/agents.webp" alt="Agent orchestration and tool execution workflow." loading="lazy"><figcaption>Agent orchestration and tool execution workflow.</figcaption></figure>
 <p>Answer:</p>
 <p>An AI agent is an AI-powered system that can understand a task, decide what action is needed, invoke tools, observe results and continue working toward a goal.</p>
 <p>A normal chatbot primarily generates responses.</p>
@@ -603,7 +603,7 @@ public Flux&lt;String&gt; stream(
 <p>I would monitor:</p>
 <ul><li>Model response latency.</li><li>Token consumption.</li><li>API failures.</li><li>Rate limits.</li><li>Prompt and completion token usage.</li><li>Retrieval latency.</li><li>Vector search accuracy.</li><li>Tool execution failures.</li><li>Hallucination and answer quality metrics.</li></ul>
 <p>Spring AI provides observability integration for AI operations. Sensitive prompt and response data should be handled carefully in logs.</p></section><section id="section-996"><h2>System design</h2><p>These are the questions I would expect in a 10–12+ years Java developer interview.</p>
-<h3 id="question-32">Q32. Design an enterprise AI assistant using Spring Boot and Spring AI.</h3>
+<h3 id="question-32">Q32. Design an enterprise AI assistant using Spring Boot and Spring AI.</h3><figure><img src="../spring-ai/images/security-design.webp" alt="Production AI architecture and security controls." loading="lazy"><figcaption>Production AI architecture and security controls.</figcaption></figure>
 <p>Answer:</p>
 <p>I would divide the architecture into the following components:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead><tr><th scope="col">Component</th><th scope="col">Responsibility</th></tr></thead><tbody><tr><td>API Gateway</td><td>Authentication and routing</td></tr><tr><td>AI Assistant Service</td><td>Handles user conversations</td></tr><tr><td>Spring AI</td><td>LLM integration and orchestration</td></tr><tr><td>Embedding Service</td><td>Converts text into vectors</td></tr><tr><td>Vector Database</td><td>Stores document embeddings</td></tr><tr><td>Document Service</td><td>Ingests PDFs and company documents</td></tr><tr><td>MCP Server</td><td>Exposes enterprise tools</td></tr><tr><td>Redis</td><td>Caching and optional session storage</td></tr><tr><td>PostgreSQL</td><td>Business data and application metadata</td></tr><tr><td>LLM Provider</td><td>Generates AI responses</td></tr></tbody></table></div>
@@ -715,25 +715,25 @@ getSalaryDetails(String employeeId);</code></pre>
 <p>5. Execute the leave application tool.</p>
 <p>6. Return the result.</p>
 <p>Interview concepts: Agent orchestration, planning, tool calling, state management, human-in-the-loop, authorization.</p></section><section id="section-1191"><h2>Revision checklist</h2><p>Use this checklist to assess your preparation.</p>
-<p>0 of 29 questions completed</p>
+<p id="revision-progress" aria-live="polite">0 of 29 topics completed</p><progress id="revision-bar" max="29" value="0"></progress>
 <p>1. AI fundamentals</p>
-<ul><li>What is Generative AI?</li><li>What is an LLM?</li><li>What are tokens and context windows?</li><li>What is an embedding model?</li><li>LLM vs RAG vs fine-tuning</li></ul>
+<ul><li><label><input type="checkbox"> What is Generative AI?</label></li><li><label><input type="checkbox"> What is an LLM?</label></li><li><label><input type="checkbox"> What are tokens and context windows?</label></li><li><label><input type="checkbox"> What is an embedding model?</label></li><li><label><input type="checkbox"> LLM vs RAG vs fine-tuning</label></li></ul>
 <p>2. Spring AI</p>
-<ul><li>What is Spring AI?</li><li>ChatClient vs ChatModel</li><li>What are Advisors?</li><li>How do you configure an LLM provider?</li><li>How do you implement streaming?</li><li>How do you generate structured output?</li></ul>
+<ul><li><label><input type="checkbox"> What is Spring AI?</label></li><li><label><input type="checkbox"> ChatClient vs ChatModel</label></li><li><label><input type="checkbox"> What are Advisors?</label></li><li><label><input type="checkbox"> How do you configure an LLM provider?</label></li><li><label><input type="checkbox"> How do you implement streaming?</label></li><li><label><input type="checkbox"> How do you generate structured output?</label></li></ul>
 <p>3. RAG</p>
-<ul><li>Explain RAG architecture</li><li>What is chunking and overlap?</li><li>How do vector databases work?</li><li>Semantic search vs keyword search</li><li>What is hybrid search?</li><li>How do you improve RAG accuracy?</li></ul>
+<ul><li><label><input type="checkbox"> Explain RAG architecture</label></li><li><label><input type="checkbox"> What is chunking and overlap?</label></li><li><label><input type="checkbox"> How do vector databases work?</label></li><li><label><input type="checkbox"> Semantic search vs keyword search</label></li><li><label><input type="checkbox"> What is hybrid search?</label></li><li><label><input type="checkbox"> How do you improve RAG accuracy?</label></li></ul>
 <p>4. MCP and Agents</p>
-<ul><li>What is MCP?</li><li>MCP client vs MCP server</li><li>MCP vs REST API</li><li>What is tool calling?</li><li>What is an AI agent?</li><li>How do you build an agent using Spring AI?</li><li>How do you secure agent operations?</li></ul>
+<ul><li><label><input type="checkbox"> What is MCP?</label></li><li><label><input type="checkbox"> MCP client vs MCP server</label></li><li><label><input type="checkbox"> MCP vs REST API</label></li><li><label><input type="checkbox"> What is tool calling?</label></li><li><label><input type="checkbox"> What is an AI agent?</label></li><li><label><input type="checkbox"> How do you build an agent using Spring AI?</label></li><li><label><input type="checkbox"> How do you secure agent operations?</label></li></ul>
 <p>5. Production and system design</p>
-<ul><li>How do you secure RAG?</li><li>How do you prevent hallucinations?</li><li>How do you handle LLM failures?</li><li>How do you monitor token consumption?</li><li>How do you design an enterprise AI assistant?</li></ul></section><section id="section-1243"><h2>Preparation plan</h2><p>For your senior Java interview preparation, I would follow this sequence:</p>
+<ul><li><label><input type="checkbox"> How do you secure RAG?</label></li><li><label><input type="checkbox"> How do you prevent hallucinations?</label></li><li><label><input type="checkbox"> How do you handle LLM failures?</label></li><li><label><input type="checkbox"> How do you monitor token consumption?</label></li><li><label><input type="checkbox"> How do you design an enterprise AI assistant?</label></li></ul><button type="button" id="revision-reset">Reset progress</button></section><section id="section-1243"><h2>Preparation plan</h2><p>For your senior Java interview preparation, I would follow this sequence:</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead><tr><th scope="col">Day</th><th scope="col">Topics</th><th scope="col">Time</th></tr></thead><tbody><tr><td>Day 1</td><td>LLM, Generative AI, embeddings, prompting</td><td>2 hours</td></tr><tr><td>Day 2</td><td>Spring AI, ChatClient, Advisors, tool calling</td><td>2 hours</td></tr><tr><td>Day 3</td><td>RAG, chunking, PGVector, semantic search</td><td>2 hours</td></tr><tr><td>Day 4</td><td>MCP client/server and programming</td><td>2 hours</td></tr><tr><td>Day 5</td><td>AI agents, memory, orchestration</td><td>2 hours</td></tr><tr><td>Day 6</td><td>AI security, production deployment, monitoring</td><td>2 hours</td></tr><tr><td>Day 7</td><td>Build project and mock interview</td><td>3 hours</td></tr></tbody></table></div>
 <h3>Official documentation to study</h3>
 <p>These are the primary references I recommend:</p>
-<p>1. Spring AI official project documentation</p>
-<p>2. Spring AI ChatClient API</p>
-<p>3. Spring AI RAG documentation</p>
-<p>4. Spring AI MCP tutorial</p>
-<p>5. Spring AI Advisors</p>
+<p>1. <a href="https://docs.spring.io/spring-ai/reference/">Spring AI official project documentation</a></p>
+<p>2. <a href="https://docs.spring.io/spring-ai/reference/api/chatclient.html">Spring AI ChatClient API</a></p>
+<p>3. <a href="https://docs.spring.io/spring-ai/reference/api/retrieval-augmented-generation.html">Spring AI RAG documentation</a></p>
+<p>4. <a href="https://docs.spring.io/spring-ai/reference/api/mcp/mcp-overview.html">Spring AI MCP tutorial</a></p>
+<p>5. <a href="https://docs.spring.io/spring-ai/reference/api/advisors.html">Spring AI Advisors</a></p>
 <h3>My recommendation: Build one complete project</h3>
 <p>Rather than creating five unrelated demos, build one project that demonstrates all the important concepts.</p>
 <p>Enterprise AI Assistant</p>
@@ -752,4 +752,4 @@ getSalaryDetails(String employeeId);</code></pre>
 <p>9. Role-based access control.</p>
 <p>10. Logging and monitoring.</p>
 <p>One important interview strategy: Don&#x27;t present yourself as someone who only knows how to call an LLM API. Present yourself as a Java engineer who can design, develop, secure and operate production-grade AI-powered microservices.</p>
-<p>That is a much stronger positioning for a 12-year experienced developer.</p></section></article></main></body></html>
+<p>That is a much stronger positioning for a 12-year experienced developer.</p></section></article></main><script>(()=>{const section=document.getElementById('section-1191');const boxes=[...section.querySelectorAll('input[type=checkbox]')];const key='spring-ai-interview-revision-v1';try{const saved=JSON.parse(localStorage.getItem(key)||'[]');boxes.forEach((b,i)=>b.checked=saved.includes(i));}catch(e){}function update(){const checked=boxes.flatMap((b,i)=>b.checked?[i]:[]);document.getElementById('revision-progress').textContent=checked.length+' of '+boxes.length+' topics completed';const bar=document.getElementById('revision-bar');bar.max=boxes.length;bar.value=checked.length;try{localStorage.setItem(key,JSON.stringify(checked));}catch(e){}}boxes.forEach(b=>b.addEventListener('change',update));document.getElementById('revision-reset').addEventListener('click',()=>{boxes.forEach(b=>b.checked=false);update();});update();})();</script></body></html>
