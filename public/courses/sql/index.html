@@ -185,7 +185,7 @@ WHERE sku = &#x27;SKU-42&#x27; AND stock &gt; 0;
 <h3 class="lesson-subheading" id="sql-operations-practice">Interview questions</h3><details><summary>Does partitioning replace backups or indexes?</summary><p>No. It changes physical organization and can help pruning; recovery and query access paths need separate design.</p></details>
 </article>
 <article id="sql-join-types" data-lesson>
-<h3><a href="#sql-join-types">SQL joins from INNER and OUTER to LATERAL</a></h3>
+<h3><a href="/courses/sql/joins/">SQL joins from INNER and OUTER to LATERAL</a></h3>
 <nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#sql-join-types-definition">Definition</a><a href="#sql-join-types-explanation">Explanation</a><a href="#sql-join-types-illustration">Illustration image</a><a href="#sql-join-types-example">Example</a><a href="#sql-join-types-internal-working">Internal working</a><a href="#sql-join-types-practice">Interview questions</a></nav>
 <h3 class="lesson-subheading" id="sql-join-types-definition">Definition</h3><p>A join combines rows from two inputs. Its join type determines whether unmatched rows survive, and its join condition determines which rows match.</p>
 <h3 class="lesson-subheading" id="sql-join-types-explanation">Explanation</h3><p>Use INNER JOIN for matching pairs, LEFT JOIN to preserve every left row, RIGHT JOIN to preserve every right row, and FULL OUTER JOIN to preserve unmatched rows from both inputs. CROSS JOIN returns every possible pair. A self-join uses aliases to read the same table in different roles, such as employee and manager.</p><p>Use EXISTS for a semi-join when you need to know whether a match exists without returning its columns or duplicating the left row. Use NOT EXISTS for an anti-join. LATERAL lets the right-hand query refer to the current left row, which is useful for finding each customer’s latest order.</p><p>Choose the output grain first. Joining customers to orders may create multiple rows per customer. For an outer join, put predicates on the optional side in ON when unmatched customers should survive. Moving the same predicate to WHERE can discard those customers.</p>
@@ -225,7 +225,7 @@ WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);</code></pr
 <p><a href="https://www.postgresql.org/docs/current/queries-table-expressions.html">PostgreSQL reference ↗</a></p>
 </article>
 <article id="sql-triggers" data-lesson>
-<h3><a href="#sql-triggers">SQL triggers and transactional audit trails</a></h3>
+<h3><a href="/courses/sql/triggers/">SQL triggers and transactional audit trails</a></h3>
 <nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#sql-triggers-definition">Definition</a><a href="#sql-triggers-explanation">Explanation</a><a href="#sql-triggers-illustration">Illustration image</a><a href="#sql-triggers-example">Example</a><a href="#sql-triggers-internal-working">Internal working</a><a href="#sql-triggers-practice">Interview questions</a></nav>
 <h3 class="lesson-subheading" id="sql-triggers-definition">Definition</h3><p>A database trigger invokes a trigger function automatically when an eligible event occurs. PostgreSQL supports BEFORE, AFTER, and INSTEAD OF timing for the appropriate operations and relation types.</p>
 <h3 class="lesson-subheading" id="sql-triggers-explanation">Explanation</h3><p>Use a BEFORE row trigger to normalize or validate pending data when a declarative constraint cannot express the rule. Use an AFTER row trigger to audit the persisted change. INSTEAD OF triggers handle row operations on views where you explicitly choose how to apply the change.</p><p>FOR EACH ROW fires once per affected row. FOR EACH STATEMENT fires once for the statement, even if no rows are changed. OLD is available for UPDATE and DELETE row events and NEW for INSERT and UPDATE row events. An UPDATE OF column trigger is selected by the columns named in SET, so add a WHEN predicate to detect actual value changes.</p>
@@ -261,7 +261,7 @@ SELECT product_id, old_price, new_price FROM product_price_audit;
 <p><a href="https://www.postgresql.org/docs/current/sql-createtrigger.html">PostgreSQL reference ↗</a></p>
 </article>
 <article id="sql-stored-procedures" data-lesson>
-<h3><a href="#sql-stored-procedures">Stored procedures, CALL and transaction boundaries</a></h3>
+<h3><a href="/courses/sql/stored-procedures/">Stored procedures, CALL and transaction boundaries</a></h3>
 <nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#sql-stored-procedures-definition">Definition</a><a href="#sql-stored-procedures-explanation">Explanation</a><a href="#sql-stored-procedures-illustration">Illustration image</a><a href="#sql-stored-procedures-example">Example</a><a href="#sql-stored-procedures-internal-working">Internal working</a><a href="#sql-stored-procedures-practice">Interview questions</a></nav>
 <h3 class="lesson-subheading" id="sql-stored-procedures-definition">Definition</h3><p>A stored procedure is a named database routine invoked with CALL. It often packages several data changes behind a single operation.</p>
 <h3 class="lesson-subheading" id="sql-stored-procedures-explanation">Explanation</h3><p>Use a procedure for a database-centered operation such as reserving inventory and recording the reservation. Define parameter types, enforce invariants inside the operation, and decide which layer owns commit and rollback. PostgreSQL procedures can pass results through output parameters when needed.</p><p>A PostgreSQL procedure may use COMMIT or ROLLBACK only in eligible call contexts. For example, a top-level CALL outside an explicit transaction block can permit transaction control, while a CALL executed inside an explicit transaction block cannot. The example uses caller-controlled transactions.</p>
@@ -299,7 +299,7 @@ SELECT units FROM reservation WHERE sku = 'SKU-1';    -- 3</code></pre></div>
 <p><a href="https://www.postgresql.org/docs/current/plpgsql-transactions.html">PostgreSQL reference ↗</a></p>
 </article>
 <article id="sql-functions" data-lesson>
-<h3><a href="#sql-functions">SQL functions, return types and volatility</a></h3>
+<h3><a href="/courses/sql/functions/">SQL functions, return types and volatility</a></h3>
 <nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#sql-functions-definition">Definition</a><a href="#sql-functions-explanation">Explanation</a><a href="#sql-functions-illustration">Illustration image</a><a href="#sql-functions-example">Example</a><a href="#sql-functions-internal-working">Internal working</a><a href="#sql-functions-practice">Interview questions</a></nav>
 <h3 class="lesson-subheading" id="sql-functions-definition">Definition</h3><p>A PostgreSQL function is a named routine that returns a value, row, or set. Scalar functions can appear in expressions, while set-returning functions can supply rows in FROM.</p>
 <h3 class="lesson-subheading" id="sql-functions-explanation">Explanation</h3><p>Use LANGUAGE sql for a straightforward query or calculation and PL/pgSQL when you need branching, loops, or exception handling. RETURNS TABLE declares named output columns. STRICT returns NULL without running the body when an input is NULL.</p><p>Volatility is a contract with the optimizer. IMMUTABLE means the same arguments always produce the same result. STABLE allows results to depend on statement-level state, such as a database lookup. VOLATILE permits changing results or side effects and is the default. Functions cannot end the transaction that called them.</p>
@@ -334,6 +334,6 @@ ROLLBACK; -- Remove the exercise schema and routines.</code></pre></div>
 </div>
 </div>
 </main>
-<footer><div class="frame"><a href="#main">Back to top ↑</a></div></footer>
+<footer><div class="frame"><a href="#main">Back to top ↑</a></div><div class="frame"><nav class="site-info-links" aria-label="Site information"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></nav></div></footer>
 </body>
 </html>

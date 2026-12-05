@@ -84,3 +84,12 @@ pre,.example,.terminal{max-inline-size:100%}
     .course-content article{padding:14px}
     .terminal pre,.course-content pre{padding:10px 12px}
 }
+
+.site-info-links{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;padding-block:1rem}
+.info-page{max-width:56rem;padding-block:2.5rem}
+.info-page h1{font-size:clamp(2.1rem,5vw,3.8rem);line-height:1.12}
+.info-page h2{margin-top:2rem}
+.info-page article{min-width:0}
+.info-page .curriculum-figure{max-width:620px;margin:1rem 0}
+.info-page svg{display:block;width:100%;height:auto}
+.info-page pre{overflow:auto}

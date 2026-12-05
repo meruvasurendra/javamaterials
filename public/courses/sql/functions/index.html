@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL functions, return types and volatility | Java Materials</title><meta name="description" content="PostgreSQL interview lesson on functions with working principles, SQL examples and interview questions."><link rel="canonical" href="https://javamaterials.com/courses/sql/functions/"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="frame top"><a class="brand" href="/"><b aria-hidden="true">J</b> Java Materials</a><nav><a href="/#topics">All courses</a></nav></div></header>
+<main class="frame info-page" id="main"><h1>SQL functions, return types and volatility</h1><p><a href="/courses/sql/#sql-functions">← SQL course</a></p><article id="sql-functions" data-lesson>
+
+<nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#sql-functions-definition">Definition</a><a href="#sql-functions-explanation">Explanation</a><a href="#sql-functions-illustration">Illustration image</a><a href="#sql-functions-example">Example</a><a href="#sql-functions-internal-working">Internal working</a><a href="#sql-functions-practice">Interview questions</a></nav>
+<h3 class="lesson-subheading" id="sql-functions-definition">Definition</h3><p>A PostgreSQL function is a named routine that returns a value, row, or set. Scalar functions can appear in expressions, while set-returning functions can supply rows in FROM.</p>
+<h3 class="lesson-subheading" id="sql-functions-explanation">Explanation</h3><p>Use LANGUAGE sql for a straightforward query or calculation and PL/pgSQL when you need branching, loops, or exception handling. RETURNS TABLE declares named output columns. STRICT returns NULL without running the body when an input is NULL.</p><p>Volatility is a contract with the optimizer. IMMUTABLE means the same arguments always produce the same result. STABLE allows results to depend on statement-level state, such as a database lookup. VOLATILE permits changing results or side effects and is the default. Functions cannot end the transaction that called them.</p>
+<h3 class="lesson-subheading" id="sql-functions-illustration">Illustration image</h3><figure class="curriculum-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 190" role="img" aria-labelledby="sql-functions-visual-title" font-family="system-ui,sans-serif"><title id="sql-functions-visual-title">The scalar function calculates a subtotal from its arguments. The set-returning example exposes computed order lines as a queryable table.</title><rect width="620" height="190" rx="16" fill="#f0f6fd"/><path d="M162 70h89m-9-7 9 7-9 7m124-7h89m-9-7 9 7-9 7" fill="none" stroke="#426688" stroke-width="3"/><g transform="translate(105 70)" stroke="#1d5f7a" fill="#d8eefb"><circle r="49" stroke="none"/><path d="M-43-28h68l18 18v40h-86zM25-28v18h18M-28-6h36M-28 7h55m-55 13h44" fill="none" stroke-width="3"/></g><g text-anchor="middle" fill="#142a40"><text x="105" y="145" font-size="17" font-weight="700">SELECT input</text><text x="105" y="170" font-size="13">1250 cents · 4 units</text></g><g transform="translate(310 70)" stroke="#684b9b" fill="#eadff7"><circle r="49" stroke="none"/><circle r="22" stroke-width="3"/><path d="M-44 0h22m44 0h22M0-22v-19m0 63v19" stroke-width="3"/><circle r="6"/></g><g text-anchor="middle" fill="#142a40"><text x="310" y="145" font-size="17" font-weight="700">Scalar function</text><text x="310" y="170" font-size="13">numeric multiplication</text></g><g transform="translate(515 70)" stroke="#266447" fill="#dbf1e7"><circle r="49" stroke="none"/><path d="M-43-28h68l18 18v40h-86zM25-28v18h18M-28-6h36M-28 7h55m-55 13h44" fill="none" stroke-width="3"/></g><g text-anchor="middle" fill="#142a40"><text x="515" y="145" font-size="17" font-weight="700">Returned value</text><text x="515" y="170" font-size="13">5000 cents</text></g></svg><figcaption>The scalar function calculates a subtotal from its arguments. The set-returning example exposes computed order lines as a queryable table.</figcaption></figure>
+<h3 class="lesson-subheading" id="sql-functions-example">Example</h3><div class="example"><div class="example-bar"><span>PostgreSQL exercise</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>BEGIN;
+CREATE SCHEMA sql_function_demo;
+
+CREATE FUNCTION sql_function_demo.line_subtotal(p_cents int, p_units int)
+RETURNS numeric
+LANGUAGE sql IMMUTABLE STRICT AS $
+  SELECT p_cents::numeric * p_units;
+$;
+
+CREATE FUNCTION sql_function_demo.sample_lines()
+RETURNS TABLE (sku text, subtotal_cents numeric)
+LANGUAGE sql IMMUTABLE AS $
+  SELECT item.sku, sql_function_demo.line_subtotal(item.price, item.units)
+  FROM (VALUES ('PEN'::text, 1250, 4), ('PAD'::text, 450, 2))
+    AS item(sku, price, units);
+$;
+
+SELECT sql_function_demo.line_subtotal(1250, 4);         -- 5000
+SELECT sql_function_demo.line_subtotal(NULL::int, 4);    -- NULL
+SELECT * FROM sql_function_demo.sample_lines() ORDER BY sku; -- PAD 900, PEN 5000
+
+ROLLBACK; -- Remove the exercise schema and routines.</code></pre></div>
+<h3 class="lesson-subheading" id="sql-functions-internal-working">Internal working</h3><p>The cast to numeric occurs before multiplication, avoiding 32-bit integer overflow in the intermediate calculation. With constant inputs, the planner may precompute an immutable function. If a function reads a mutable tax table but is incorrectly declared immutable, a cached plan can reuse an out-of-date result.</p><p>Functions run with the caller’s privileges by default. If you deliberately use SECURITY DEFINER, restrict who can execute the function and control its search_path so name resolution cannot select an object from an untrusted schema.</p>
+<h3 class="lesson-subheading" id="sql-functions-practice">Interview questions</h3><details><summary>What’s the practical difference between a function and a procedure?</summary><p>Call a function in SELECT or another expression, or read its rows in FROM. Invoke a procedure with CALL. Transaction control is available only to eligible procedure calls and is unavailable inside functions.</p></details><details><summary>Should a function reading a mutable price table be IMMUTABLE?</summary><p>No. A read-only lookup may be STABLE if it satisfies the statement-level contract, but it can return different prices across statements.</p></details>
+<p><a href="https://www.postgresql.org/docs/current/sql-createfunction.html">PostgreSQL reference ↗</a></p>
+</article></main><footer><div class="frame"><nav class="site-info-links" aria-label="Site information"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></nav></div></footer></body></html>

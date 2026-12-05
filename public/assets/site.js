@@ -128,3 +128,11 @@ if (navigator.clipboard) {
         });
     }
 }
+
+if (!document.querySelector('footer .site-info-links')) {
+    const footer = document.querySelector('footer') || document.body.appendChild(document.createElement('footer'));
+    const container = document.createElement('div');
+    container.className = 'frame';
+    container.innerHTML = '<nav class="site-info-links" aria-label="Site information"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></nav>';
+    footer.appendChild(container);
+}

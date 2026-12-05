@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL joins from INNER and OUTER to LATERAL | Java Materials</title><meta name="description" content="PostgreSQL interview lesson on joins with working principles, SQL examples and interview questions."><link rel="canonical" href="https://javamaterials.com/courses/sql/joins/"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="frame top"><a class="brand" href="/"><b aria-hidden="true">J</b> Java Materials</a><nav><a href="/#topics">All courses</a></nav></div></header>
+<main class="frame info-page" id="main"><h1>SQL joins from INNER and OUTER to LATERAL</h1><p><a href="/courses/sql/#sql-join-types">← SQL course</a></p><article id="sql-join-types" data-lesson>
+
+<nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#sql-join-types-definition">Definition</a><a href="#sql-join-types-explanation">Explanation</a><a href="#sql-join-types-illustration">Illustration image</a><a href="#sql-join-types-example">Example</a><a href="#sql-join-types-internal-working">Internal working</a><a href="#sql-join-types-practice">Interview questions</a></nav>
+<h3 class="lesson-subheading" id="sql-join-types-definition">Definition</h3><p>A join combines rows from two inputs. Its join type determines whether unmatched rows survive, and its join condition determines which rows match.</p>
+<h3 class="lesson-subheading" id="sql-join-types-explanation">Explanation</h3><p>Use INNER JOIN for matching pairs, LEFT JOIN to preserve every left row, RIGHT JOIN to preserve every right row, and FULL OUTER JOIN to preserve unmatched rows from both inputs. CROSS JOIN returns every possible pair. A self-join uses aliases to read the same table in different roles, such as employee and manager.</p><p>Use EXISTS for a semi-join when you need to know whether a match exists without returning its columns or duplicating the left row. Use NOT EXISTS for an anti-join. LATERAL lets the right-hand query refer to the current left row, which is useful for finding each customer’s latest order.</p><p>Choose the output grain first. Joining customers to orders may create multiple rows per customer. For an outer join, put predicates on the optional side in ON when unmatched customers should survive. Moving the same predicate to WHERE can discard those customers.</p>
+<h3 class="lesson-subheading" id="sql-join-types-illustration">Illustration image</h3><figure class="curriculum-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 190" role="img" aria-labelledby="sql-join-types-visual-title" font-family="system-ui,sans-serif"><title id="sql-join-types-visual-title">Two paid orders match Ada. The LEFT JOIN preserves Ben and Cy with NULL order columns. The output grain is one row per matching pair, plus unmatched customers.</title><rect width="620" height="190" rx="16" fill="#f0f6fd"/><path d="M162 70h89m-9-7 9 7-9 7m124-7h89m-9-7 9 7-9 7" fill="none" stroke="#426688" stroke-width="3"/><g transform="translate(105 70)" stroke="#1d5f7a" fill="#d8eefb"><circle r="49" stroke="none"/><path d="M-45-27h90v54h-90zM-45-8h90M-45 9h90M-13-27v54" fill="none" stroke-width="3"/></g><g text-anchor="middle" fill="#142a40"><text x="105" y="145" font-size="17" font-weight="700">Customer rows</text><text x="105" y="170" font-size="13">Ada · Ben · Cy</text></g><g transform="translate(310 70)" stroke="#684b9b" fill="#eadff7"><circle r="49" stroke="none"/><path d="M-45-27h90v54h-90zM-45-8h90M-45 9h90M-13-27v54" fill="none" stroke-width="3"/></g><g text-anchor="middle" fill="#142a40"><text x="310" y="145" font-size="17" font-weight="700">Paid order rows</text><text x="310" y="170" font-size="13">Ada · Ada</text></g><g transform="translate(515 70)" stroke="#266447" fill="#dbf1e7"><circle r="49" stroke="none"/><path d="M-45-27h90v54h-90zM-45-8h90M-45 9h90M-13-27v54" fill="none" stroke-width="3"/></g><g text-anchor="middle" fill="#142a40"><text x="515" y="145" font-size="17" font-weight="700">LEFT JOIN result</text><text x="515" y="170" font-size="11">Ada · Ada · Ben NULL · Cy NULL</text></g></svg><figcaption>Two paid orders match Ada. The LEFT JOIN preserves Ben and Cy with NULL order columns. The output grain is one row per matching pair, plus unmatched customers.</figcaption></figure>
+<h3 class="lesson-subheading" id="sql-join-types-example">Example</h3><div class="example"><div class="example-bar"><span>PostgreSQL exercise</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>CREATE TEMP TABLE customer (id int PRIMARY KEY, name text NOT NULL);
+CREATE TEMP TABLE orders (
+  id int PRIMARY KEY, customer_id int REFERENCES customer(id),
+  status text NOT NULL, ordered_on date NOT NULL
+);
+
+INSERT INTO customer VALUES (1, 'Ada'), (2, 'Ben'), (3, 'Cy');
+INSERT INTO orders VALUES
+  (101, 1, 'PAID', DATE '2026-01-01'),
+  (102, 1, 'PAID', DATE '2026-01-02'),
+  (103, 2, 'OPEN', DATE '2026-01-03');
+
+-- Ada twice, Ben and Cy once each with NULL order IDs.
+SELECT c.name, o.id
+FROM customer c
+LEFT JOIN orders o ON o.customer_id = c.id AND o.status = 'PAID'
+ORDER BY c.id, o.id;
+
+-- Latest order per customer: Ada 102, Ben 103, Cy NULL.
+SELECT c.name, latest.id
+FROM customer c
+LEFT JOIN LATERAL (
+  SELECT o.id FROM orders o WHERE o.customer_id = c.id
+  ORDER BY o.ordered_on DESC, o.id DESC LIMIT 1
+) latest ON true
+ORDER BY c.id;
+
+-- Customers who have never ordered: Cy.
+SELECT c.name FROM customer c
+WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);</code></pre></div>
+<h3 class="lesson-subheading" id="sql-join-types-internal-working">Internal working</h3><p>The optimizer may use nested loops, a hash join for suitable equality conditions, or a merge join over compatible ordered inputs. An indexed lookup can make a nested loop effective for a selective outer side. Compare estimated and actual row counts with EXPLAIN (ANALYZE, BUFFERS) to identify unexpected multiplicity or bad estimates.</p><p>For the LATERAL lookup on a large orders table, an index on (customer_id, ordered_on DESC, id DESC) can support finding the first matching row without sorting every order for that customer.</p>
+<h3 class="lesson-subheading" id="sql-join-types-practice">Interview questions</h3><details><summary>How do I count paid orders and keep customers with zero?</summary><p>Use LEFT JOIN with the paid condition in ON, GROUP BY the customer, and COUNT(o.id). COUNT(*) also counts the NULL-extended row.</p></details><details><summary>Why does joining items to payments inflate totals?</summary><p>A two-item order with three payments creates six pairs. Aggregate each child table to one row per order before joining when the desired grain is one row per order.</p></details>
+<p><a href="https://www.postgresql.org/docs/current/queries-table-expressions.html">PostgreSQL reference ↗</a></p>
+</article></main><footer><div class="frame"><nav class="site-info-links" aria-label="Site information"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></nav></div></footer></body></html>

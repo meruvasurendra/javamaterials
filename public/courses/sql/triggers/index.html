@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SQL triggers and transactional audit trails | Java Materials</title><meta name="description" content="PostgreSQL interview lesson on triggers with working principles, SQL examples and interview questions."><link rel="canonical" href="https://javamaterials.com/courses/sql/triggers/"><link rel="stylesheet" href="/assets/site.css"><script defer src="/assets/site.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="frame top"><a class="brand" href="/"><b aria-hidden="true">J</b> Java Materials</a><nav><a href="/#topics">All courses</a></nav></div></header>
+<main class="frame info-page" id="main"><h1>SQL triggers and transactional audit trails</h1><p><a href="/courses/sql/#sql-triggers">← SQL course</a></p><article id="sql-triggers" data-lesson>
+
+<nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#sql-triggers-definition">Definition</a><a href="#sql-triggers-explanation">Explanation</a><a href="#sql-triggers-illustration">Illustration image</a><a href="#sql-triggers-example">Example</a><a href="#sql-triggers-internal-working">Internal working</a><a href="#sql-triggers-practice">Interview questions</a></nav>
+<h3 class="lesson-subheading" id="sql-triggers-definition">Definition</h3><p>A database trigger invokes a trigger function automatically when an eligible event occurs. PostgreSQL supports BEFORE, AFTER, and INSTEAD OF timing for the appropriate operations and relation types.</p>
+<h3 class="lesson-subheading" id="sql-triggers-explanation">Explanation</h3><p>Use a BEFORE row trigger to normalize or validate pending data when a declarative constraint cannot express the rule. Use an AFTER row trigger to audit the persisted change. INSTEAD OF triggers handle row operations on views where you explicitly choose how to apply the change.</p><p>FOR EACH ROW fires once per affected row. FOR EACH STATEMENT fires once for the statement, even if no rows are changed. OLD is available for UPDATE and DELETE row events and NEW for INSERT and UPDATE row events. An UPDATE OF column trigger is selected by the columns named in SET, so add a WHEN predicate to detect actual value changes.</p>
+<h3 class="lesson-subheading" id="sql-triggers-illustration">Illustration image</h3><figure class="curriculum-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 190" role="img" aria-labelledby="sql-triggers-visual-title" font-family="system-ui,sans-serif"><title id="sql-triggers-visual-title">A price change and its audit row commit or roll back together. Reassigning the same price does not create another audit row.</title><rect width="620" height="190" rx="16" fill="#f0f6fd"/><path d="M162 70h89m-9-7 9 7-9 7m124-7h89m-9-7 9 7-9 7" fill="none" stroke="#426688" stroke-width="3"/><g transform="translate(105 70)" stroke="#1d5f7a" fill="#d8eefb"><circle r="49" stroke="none"/><path d="M-43-28h68l18 18v40h-86zM25-28v18h18M-28-6h36M-28 7h55m-55 13h44" fill="none" stroke-width="3"/></g><g text-anchor="middle" fill="#142a40"><text x="105" y="145" font-size="17" font-weight="700">Product UPDATE</text><text x="105" y="170" font-size="13">1000 → 1200</text></g><g transform="translate(310 70)" stroke="#684b9b" fill="#eadff7"><circle r="49" stroke="none"/><circle r="22" stroke-width="3"/><path d="M-44 0h22m44 0h22M0-22v-19m0 63v19" stroke-width="3"/><circle r="6"/></g><g text-anchor="middle" fill="#142a40"><text x="310" y="145" font-size="17" font-weight="700">AFTER row trigger</text><text x="310" y="170" font-size="13">OLD + NEW</text></g><g transform="translate(515 70)" stroke="#266447" fill="#dbf1e7"><circle r="49" stroke="none"/><path d="M-45-27h90v54h-90zM-45-8h90M-45 9h90M-13-27v54" fill="none" stroke-width="3"/></g><g text-anchor="middle" fill="#142a40"><text x="515" y="145" font-size="17" font-weight="700">Same transaction</text><text x="515" y="170" font-size="13">Product row + audit row</text></g></svg><figcaption>A price change and its audit row commit or roll back together. Reassigning the same price does not create another audit row.</figcaption></figure>
+<h3 class="lesson-subheading" id="sql-triggers-example">Example</h3><div class="example"><div class="example-bar"><span>PostgreSQL exercise</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>CREATE TEMP TABLE product (id int PRIMARY KEY, price_cents int NOT NULL);
+CREATE TEMP TABLE product_price_audit (
+  product_id int, old_price int, new_price int,
+  changed_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+
+CREATE FUNCTION pg_temp.audit_price_change() RETURNS trigger
+LANGUAGE plpgsql AS $
+BEGIN
+  INSERT INTO product_price_audit(product_id, old_price, new_price)
+  VALUES (NEW.id, OLD.price_cents, NEW.price_cents);
+  RETURN NULL; -- The return value is ignored in an AFTER row trigger.
+END;
+$;
+
+CREATE TRIGGER audit_price
+AFTER UPDATE OF price_cents ON product
+FOR EACH ROW
+WHEN (OLD.price_cents IS DISTINCT FROM NEW.price_cents)
+EXECUTE FUNCTION pg_temp.audit_price_change();
+
+INSERT INTO product VALUES (1, 1000);
+UPDATE product SET price_cents = 1200 WHERE id = 1;
+UPDATE product SET price_cents = 1200 WHERE id = 1;
+SELECT product_id, old_price, new_price FROM product_price_audit;
+-- One row: 1 | 1000 | 1200</code></pre></div>
+<h3 class="lesson-subheading" id="sql-triggers-internal-working">Internal working</h3><p>Trigger work runs within the transaction that caused the event. An uncaught trigger error fails the statement, and rollback also removes the audit records. For row-level BEFORE UPDATE, return NEW to continue with the proposed values or NULL to skip that row.</p><p>Bulk updates can invoke thousands of row triggers and increase write latency. An AFTER statement trigger with transition tables can process a batch where PostgreSQL supports the required trigger configuration. Document trigger dependencies and keep external calls out of the transaction.</p>
+<h3 class="lesson-subheading" id="sql-triggers-practice">Interview questions</h3><details><summary>What happens if the audit INSERT fails?</summary><p>The parent UPDATE fails unless the trigger explicitly handles the error. An uncaught failure prevents the statement and audit write from succeeding independently.</p></details><details><summary>Why use IS DISTINCT FROM instead of &lt;&gt; in the predicate?</summary><p>It compares transitions to and from NULL deterministically. An ordinary comparison with NULL can evaluate to unknown.</p></details>
+<p><a href="https://www.postgresql.org/docs/current/sql-createtrigger.html">PostgreSQL reference ↗</a></p>
+</article></main><footer><div class="frame"><nav class="site-info-links" aria-label="Site information"><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a></nav></div></footer></body></html>
