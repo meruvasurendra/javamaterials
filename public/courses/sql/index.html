@@ -33,6 +33,10 @@
 <li><a href="#sql-mvcc">MVCC, snapshots and maintenance</a></li>
 <li><a href="#sql-locks">Row locking, queues and deadlocks</a></li>
 <li><a href="#sql-operations">Partitioning, migrations and recovery</a></li>
+<li><a href="#sql-join-types">SQL joins from INNER and OUTER to LATERAL</a></li>
+<li><a href="#sql-triggers">SQL triggers and transactional audit trails</a></li>
+<li><a href="#sql-stored-procedures">Stored procedures, CALL and transaction boundaries</a></li>
+<li><a href="#sql-functions">SQL functions, return types and volatility</a></li>
 <li class="topic-group"><a href="/courses/sql/deep-dive.html">Implementation deep dive ↗</a></li></ul></nav>
 <div class="course-content">
 
@@ -179,6 +183,152 @@ WHERE sku = &#x27;SKU-42&#x27; AND stock &gt; 0;
 <h3 class="lesson-subheading" id="sql-operations-example">Example</h3><div class="example"><div class="example-bar"><span>Worked example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>CREATE TABLE events_2026_12 PARTITION OF events FOR VALUES FROM ('2026-12-01') TO ('2027-01-01');</code></pre></div>
 <h3 class="lesson-subheading" id="sql-operations-internal-working">Internal working</h3><p>Partition pruning excludes irrelevant ranges. WAL plus backups enables point-in-time recovery when archived history covers the requested point.</p>
 <h3 class="lesson-subheading" id="sql-operations-practice">Interview questions</h3><details><summary>Does partitioning replace backups or indexes?</summary><p>No. It changes physical organization and can help pruning; recovery and query access paths need separate design.</p></details>
+</article>
+<article id="sql-join-types" data-lesson>
+<h3><a href="#sql-join-types">SQL joins from INNER and OUTER to LATERAL</a></h3>
+<nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#sql-join-types-definition">Definition</a><a href="#sql-join-types-explanation">Explanation</a><a href="#sql-join-types-illustration">Illustration image</a><a href="#sql-join-types-example">Example</a><a href="#sql-join-types-internal-working">Internal working</a><a href="#sql-join-types-practice">Interview questions</a></nav>
+<h3 class="lesson-subheading" id="sql-join-types-definition">Definition</h3><p>A join combines rows from two inputs. Its join type determines whether unmatched rows survive, and its join condition determines which rows match.</p>
+<h3 class="lesson-subheading" id="sql-join-types-explanation">Explanation</h3><p>Use INNER JOIN for matching pairs, LEFT JOIN to preserve every left row, RIGHT JOIN to preserve every right row, and FULL OUTER JOIN to preserve unmatched rows from both inputs. CROSS JOIN returns every possible pair. A self-join uses aliases to read the same table in different roles, such as employee and manager.</p><p>Use EXISTS for a semi-join when you need to know whether a match exists without returning its columns or duplicating the left row. Use NOT EXISTS for an anti-join. LATERAL lets the right-hand query refer to the current left row, which is useful for finding each customer’s latest order.</p><p>Choose the output grain first. Joining customers to orders may create multiple rows per customer. For an outer join, put predicates on the optional side in ON when unmatched customers should survive. Moving the same predicate to WHERE can discard those customers.</p>
+<h3 class="lesson-subheading" id="sql-join-types-illustration">Illustration image</h3><figure class="curriculum-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 190" role="img" aria-labelledby="sql-join-types-visual-title" font-family="system-ui,sans-serif"><title id="sql-join-types-visual-title">Two paid orders match Ada. The LEFT JOIN preserves Ben and Cy with NULL order columns. The output grain is one row per matching pair, plus unmatched customers.</title><rect width="620" height="190" rx="16" fill="#f0f6fd"/><path d="M162 70h89m-9-7 9 7-9 7m124-7h89m-9-7 9 7-9 7" fill="none" stroke="#426688" stroke-width="3"/><g transform="translate(105 70)" stroke="#1d5f7a" fill="#d8eefb"><circle r="49" stroke="none"/><path d="M-45-27h90v54h-90zM-45-8h90M-45 9h90M-13-27v54" fill="none" stroke-width="3"/></g><g text-anchor="middle" fill="#142a40"><text x="105" y="145" font-size="17" font-weight="700">Customer rows</text><text x="105" y="170" font-size="13">Ada · Ben · Cy</text></g><g transform="translate(310 70)" stroke="#684b9b" fill="#eadff7"><circle r="49" stroke="none"/><path d="M-45-27h90v54h-90zM-45-8h90M-45 9h90M-13-27v54" fill="none" stroke-width="3"/></g><g text-anchor="middle" fill="#142a40"><text x="310" y="145" font-size="17" font-weight="700">Paid order rows</text><text x="310" y="170" font-size="13">Ada · Ada</text></g><g transform="translate(515 70)" stroke="#266447" fill="#dbf1e7"><circle r="49" stroke="none"/><path d="M-45-27h90v54h-90zM-45-8h90M-45 9h90M-13-27v54" fill="none" stroke-width="3"/></g><g text-anchor="middle" fill="#142a40"><text x="515" y="145" font-size="17" font-weight="700">LEFT JOIN result</text><text x="515" y="170" font-size="11">Ada · Ada · Ben NULL · Cy NULL</text></g></svg><figcaption>Two paid orders match Ada. The LEFT JOIN preserves Ben and Cy with NULL order columns. The output grain is one row per matching pair, plus unmatched customers.</figcaption></figure>
+<h3 class="lesson-subheading" id="sql-join-types-example">Example</h3><div class="example"><div class="example-bar"><span>PostgreSQL exercise</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>CREATE TEMP TABLE customer (id int PRIMARY KEY, name text NOT NULL);
+CREATE TEMP TABLE orders (
+  id int PRIMARY KEY, customer_id int REFERENCES customer(id),
+  status text NOT NULL, ordered_on date NOT NULL
+);
+
+INSERT INTO customer VALUES (1, 'Ada'), (2, 'Ben'), (3, 'Cy');
+INSERT INTO orders VALUES
+  (101, 1, 'PAID', DATE '2026-01-01'),
+  (102, 1, 'PAID', DATE '2026-01-02'),
+  (103, 2, 'OPEN', DATE '2026-01-03');
+
+-- Ada twice, Ben and Cy once each with NULL order IDs.
+SELECT c.name, o.id
+FROM customer c
+LEFT JOIN orders o ON o.customer_id = c.id AND o.status = 'PAID'
+ORDER BY c.id, o.id;
+
+-- Latest order per customer: Ada 102, Ben 103, Cy NULL.
+SELECT c.name, latest.id
+FROM customer c
+LEFT JOIN LATERAL (
+  SELECT o.id FROM orders o WHERE o.customer_id = c.id
+  ORDER BY o.ordered_on DESC, o.id DESC LIMIT 1
+) latest ON true
+ORDER BY c.id;
+
+-- Customers who have never ordered: Cy.
+SELECT c.name FROM customer c
+WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);</code></pre></div>
+<h3 class="lesson-subheading" id="sql-join-types-internal-working">Internal working</h3><p>The optimizer may use nested loops, a hash join for suitable equality conditions, or a merge join over compatible ordered inputs. An indexed lookup can make a nested loop effective for a selective outer side. Compare estimated and actual row counts with EXPLAIN (ANALYZE, BUFFERS) to identify unexpected multiplicity or bad estimates.</p><p>For the LATERAL lookup on a large orders table, an index on (customer_id, ordered_on DESC, id DESC) can support finding the first matching row without sorting every order for that customer.</p>
+<h3 class="lesson-subheading" id="sql-join-types-practice">Interview questions</h3><details><summary>How do I count paid orders and keep customers with zero?</summary><p>Use LEFT JOIN with the paid condition in ON, GROUP BY the customer, and COUNT(o.id). COUNT(*) also counts the NULL-extended row.</p></details><details><summary>Why does joining items to payments inflate totals?</summary><p>A two-item order with three payments creates six pairs. Aggregate each child table to one row per order before joining when the desired grain is one row per order.</p></details>
+<p><a href="https://www.postgresql.org/docs/current/queries-table-expressions.html">PostgreSQL reference ↗</a></p>
+</article>
+<article id="sql-triggers" data-lesson>
+<h3><a href="#sql-triggers">SQL triggers and transactional audit trails</a></h3>
+<nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#sql-triggers-definition">Definition</a><a href="#sql-triggers-explanation">Explanation</a><a href="#sql-triggers-illustration">Illustration image</a><a href="#sql-triggers-example">Example</a><a href="#sql-triggers-internal-working">Internal working</a><a href="#sql-triggers-practice">Interview questions</a></nav>
+<h3 class="lesson-subheading" id="sql-triggers-definition">Definition</h3><p>A database trigger invokes a trigger function automatically when an eligible event occurs. PostgreSQL supports BEFORE, AFTER, and INSTEAD OF timing for the appropriate operations and relation types.</p>
+<h3 class="lesson-subheading" id="sql-triggers-explanation">Explanation</h3><p>Use a BEFORE row trigger to normalize or validate pending data when a declarative constraint cannot express the rule. Use an AFTER row trigger to audit the persisted change. INSTEAD OF triggers handle row operations on views where you explicitly choose how to apply the change.</p><p>FOR EACH ROW fires once per affected row. FOR EACH STATEMENT fires once for the statement, even if no rows are changed. OLD is available for UPDATE and DELETE row events and NEW for INSERT and UPDATE row events. An UPDATE OF column trigger is selected by the columns named in SET, so add a WHEN predicate to detect actual value changes.</p>
+<h3 class="lesson-subheading" id="sql-triggers-illustration">Illustration image</h3><figure class="curriculum-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 190" role="img" aria-labelledby="sql-triggers-visual-title" font-family="system-ui,sans-serif"><title id="sql-triggers-visual-title">A price change and its audit row commit or roll back together. Reassigning the same price does not create another audit row.</title><rect width="620" height="190" rx="16" fill="#f0f6fd"/><path d="M162 70h89m-9-7 9 7-9 7m124-7h89m-9-7 9 7-9 7" fill="none" stroke="#426688" stroke-width="3"/><g transform="translate(105 70)" stroke="#1d5f7a" fill="#d8eefb"><circle r="49" stroke="none"/><path d="M-43-28h68l18 18v40h-86zM25-28v18h18M-28-6h36M-28 7h55m-55 13h44" fill="none" stroke-width="3"/></g><g text-anchor="middle" fill="#142a40"><text x="105" y="145" font-size="17" font-weight="700">Product UPDATE</text><text x="105" y="170" font-size="13">1000 → 1200</text></g><g transform="translate(310 70)" stroke="#684b9b" fill="#eadff7"><circle r="49" stroke="none"/><circle r="22" stroke-width="3"/><path d="M-44 0h22m44 0h22M0-22v-19m0 63v19" stroke-width="3"/><circle r="6"/></g><g text-anchor="middle" fill="#142a40"><text x="310" y="145" font-size="17" font-weight="700">AFTER row trigger</text><text x="310" y="170" font-size="13">OLD + NEW</text></g><g transform="translate(515 70)" stroke="#266447" fill="#dbf1e7"><circle r="49" stroke="none"/><path d="M-45-27h90v54h-90zM-45-8h90M-45 9h90M-13-27v54" fill="none" stroke-width="3"/></g><g text-anchor="middle" fill="#142a40"><text x="515" y="145" font-size="17" font-weight="700">Same transaction</text><text x="515" y="170" font-size="13">Product row + audit row</text></g></svg><figcaption>A price change and its audit row commit or roll back together. Reassigning the same price does not create another audit row.</figcaption></figure>
+<h3 class="lesson-subheading" id="sql-triggers-example">Example</h3><div class="example"><div class="example-bar"><span>PostgreSQL exercise</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>CREATE TEMP TABLE product (id int PRIMARY KEY, price_cents int NOT NULL);
+CREATE TEMP TABLE product_price_audit (
+  product_id int, old_price int, new_price int,
+  changed_at timestamptz NOT NULL DEFAULT clock_timestamp()
+);
+
+CREATE FUNCTION pg_temp.audit_price_change() RETURNS trigger
+LANGUAGE plpgsql AS $
+BEGIN
+  INSERT INTO product_price_audit(product_id, old_price, new_price)
+  VALUES (NEW.id, OLD.price_cents, NEW.price_cents);
+  RETURN NULL; -- The return value is ignored in an AFTER row trigger.
+END;
+$;
+
+CREATE TRIGGER audit_price
+AFTER UPDATE OF price_cents ON product
+FOR EACH ROW
+WHEN (OLD.price_cents IS DISTINCT FROM NEW.price_cents)
+EXECUTE FUNCTION pg_temp.audit_price_change();
+
+INSERT INTO product VALUES (1, 1000);
+UPDATE product SET price_cents = 1200 WHERE id = 1;
+UPDATE product SET price_cents = 1200 WHERE id = 1;
+SELECT product_id, old_price, new_price FROM product_price_audit;
+-- One row: 1 | 1000 | 1200</code></pre></div>
+<h3 class="lesson-subheading" id="sql-triggers-internal-working">Internal working</h3><p>Trigger work runs within the transaction that caused the event. An uncaught trigger error fails the statement, and rollback also removes the audit records. For row-level BEFORE UPDATE, return NEW to continue with the proposed values or NULL to skip that row.</p><p>Bulk updates can invoke thousands of row triggers and increase write latency. An AFTER statement trigger with transition tables can process a batch where PostgreSQL supports the required trigger configuration. Document trigger dependencies and keep external calls out of the transaction.</p>
+<h3 class="lesson-subheading" id="sql-triggers-practice">Interview questions</h3><details><summary>What happens if the audit INSERT fails?</summary><p>The parent UPDATE fails unless the trigger explicitly handles the error. An uncaught failure prevents the statement and audit write from succeeding independently.</p></details><details><summary>Why use IS DISTINCT FROM instead of &lt;&gt; in the predicate?</summary><p>It compares transitions to and from NULL deterministically. An ordinary comparison with NULL can evaluate to unknown.</p></details>
+<p><a href="https://www.postgresql.org/docs/current/sql-createtrigger.html">PostgreSQL reference ↗</a></p>
+</article>
+<article id="sql-stored-procedures" data-lesson>
+<h3><a href="#sql-stored-procedures">Stored procedures, CALL and transaction boundaries</a></h3>
+<nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#sql-stored-procedures-definition">Definition</a><a href="#sql-stored-procedures-explanation">Explanation</a><a href="#sql-stored-procedures-illustration">Illustration image</a><a href="#sql-stored-procedures-example">Example</a><a href="#sql-stored-procedures-internal-working">Internal working</a><a href="#sql-stored-procedures-practice">Interview questions</a></nav>
+<h3 class="lesson-subheading" id="sql-stored-procedures-definition">Definition</h3><p>A stored procedure is a named database routine invoked with CALL. It often packages several data changes behind a single operation.</p>
+<h3 class="lesson-subheading" id="sql-stored-procedures-explanation">Explanation</h3><p>Use a procedure for a database-centered operation such as reserving inventory and recording the reservation. Define parameter types, enforce invariants inside the operation, and decide which layer owns commit and rollback. PostgreSQL procedures can pass results through output parameters when needed.</p><p>A PostgreSQL procedure may use COMMIT or ROLLBACK only in eligible call contexts. For example, a top-level CALL outside an explicit transaction block can permit transaction control, while a CALL executed inside an explicit transaction block cannot. The example uses caller-controlled transactions.</p>
+<h3 class="lesson-subheading" id="sql-stored-procedures-illustration">Illustration image</h3><figure class="curriculum-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 190" role="img" aria-labelledby="sql-stored-procedures-visual-title" font-family="system-ui,sans-serif"><title id="sql-stored-procedures-visual-title">The guarded inventory update and reservation insert run together. Insufficient stock raises an error before the reservation is created.</title><rect width="620" height="190" rx="16" fill="#f0f6fd"/><path d="M162 70h89m-9-7 9 7-9 7m124-7h89m-9-7 9 7-9 7" fill="none" stroke="#426688" stroke-width="3"/><g transform="translate(105 70)" stroke="#1d5f7a" fill="#d8eefb"><circle r="49" stroke="none"/><path d="M-43-28h68l18 18v40h-86zM25-28v18h18M-28-6h36M-28 7h55m-55 13h44" fill="none" stroke-width="3"/></g><g text-anchor="middle" fill="#142a40"><text x="105" y="145" font-size="17" font-weight="700">CALL reserve_units</text><text x="105" y="170" font-size="13">SKU-1 · 3</text></g><g transform="translate(310 70)" stroke="#684b9b" fill="#eadff7"><circle r="49" stroke="none"/><path d="M-43-25v45c0 15 86 15 86 0v-45" stroke-width="3"/><ellipse cy="-25" rx="43" ry="11" stroke-width="3"/><path d="M-43-6c0 15 86 15 86 0" fill="none" stroke-width="2"/></g><g text-anchor="middle" fill="#142a40"><text x="310" y="145" font-size="17" font-weight="700">Conditional UPDATE</text><text x="310" y="170" font-size="13">5 available → 2</text></g><g transform="translate(515 70)" stroke="#266447" fill="#dbf1e7"><circle r="49" stroke="none"/><path d="M-45-27h90v54h-90zM-45-8h90M-45 9h90M-13-27v54" fill="none" stroke-width="3"/></g><g text-anchor="middle" fill="#142a40"><text x="515" y="145" font-size="17" font-weight="700">One commit</text><text x="515" y="170" font-size="13">Inventory + reservation</text></g></svg><figcaption>The guarded inventory update and reservation insert run together. Insufficient stock raises an error before the reservation is created.</figcaption></figure>
+<h3 class="lesson-subheading" id="sql-stored-procedures-example">Example</h3><div class="example"><div class="example-bar"><span>PostgreSQL exercise</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>CREATE TEMP TABLE inventory (sku text PRIMARY KEY, available int NOT NULL CHECK (available &gt;= 0));
+CREATE TEMP TABLE reservation (sku text NOT NULL, units int NOT NULL CHECK (units &gt; 0));
+INSERT INTO inventory VALUES ('SKU-1', 5);
+
+CREATE PROCEDURE pg_temp.reserve_units(p_sku text, p_units int)
+LANGUAGE plpgsql AS $
+BEGIN
+  IF p_units IS NULL OR p_units &lt;= 0 THEN
+    RAISE EXCEPTION 'Units must be positive';
+  END IF;
+
+  UPDATE inventory SET available = available - p_units
+  WHERE sku = p_sku AND available &gt;= p_units;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Insufficient stock or unknown SKU: %', p_sku;
+  END IF;
+
+  INSERT INTO reservation(sku, units) VALUES (p_sku, p_units);
+END;
+$;
+
+BEGIN;
+CALL pg_temp.reserve_units('SKU-1', 3);
+COMMIT;
+
+SELECT available FROM inventory WHERE sku = 'SKU-1'; -- 2
+SELECT units FROM reservation WHERE sku = 'SKU-1';    -- 3</code></pre></div>
+<h3 class="lesson-subheading" id="sql-stored-procedures-internal-working">Internal working</h3><p>At PostgreSQL’s default Read Committed isolation, if another transaction updates the same row first, the UPDATE waits and then rechecks its predicate against the newer row version. Combining the test and decrement in one statement avoids the race in an unlocked SELECT followed by a separate UPDATE.</p><p>If the reservation insert fails, the decrement rolls back with the transaction. For a retried application request, add a unique request ID or another idempotency contract before automatically retrying the operation.</p>
+<h3 class="lesson-subheading" id="sql-stored-procedures-practice">Interview questions</h3><details><summary>Can a procedure commit inside a Spring-managed database transaction?</summary><p>When Spring has started an explicit database transaction, PostgreSQL disallows transaction termination inside that CALL. Let Spring own the boundary and keep the procedure free of COMMIT and ROLLBACK.</p></details><details><summary>How do you prevent overselling when two calls race?</summary><p>Guard the decrement with the stock predicate in the same UPDATE. Handle serialization failures with whole-transaction retries where appropriate.</p></details>
+<p><a href="https://www.postgresql.org/docs/current/plpgsql-transactions.html">PostgreSQL reference ↗</a></p>
+</article>
+<article id="sql-functions" data-lesson>
+<h3><a href="#sql-functions">SQL functions, return types and volatility</a></h3>
+<nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#sql-functions-definition">Definition</a><a href="#sql-functions-explanation">Explanation</a><a href="#sql-functions-illustration">Illustration image</a><a href="#sql-functions-example">Example</a><a href="#sql-functions-internal-working">Internal working</a><a href="#sql-functions-practice">Interview questions</a></nav>
+<h3 class="lesson-subheading" id="sql-functions-definition">Definition</h3><p>A PostgreSQL function is a named routine that returns a value, row, or set. Scalar functions can appear in expressions, while set-returning functions can supply rows in FROM.</p>
+<h3 class="lesson-subheading" id="sql-functions-explanation">Explanation</h3><p>Use LANGUAGE sql for a straightforward query or calculation and PL/pgSQL when you need branching, loops, or exception handling. RETURNS TABLE declares named output columns. STRICT returns NULL without running the body when an input is NULL.</p><p>Volatility is a contract with the optimizer. IMMUTABLE means the same arguments always produce the same result. STABLE allows results to depend on statement-level state, such as a database lookup. VOLATILE permits changing results or side effects and is the default. Functions cannot end the transaction that called them.</p>
+<h3 class="lesson-subheading" id="sql-functions-illustration">Illustration image</h3><figure class="curriculum-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 190" role="img" aria-labelledby="sql-functions-visual-title" font-family="system-ui,sans-serif"><title id="sql-functions-visual-title">The scalar function calculates a subtotal from its arguments. The set-returning example exposes computed order lines as a queryable table.</title><rect width="620" height="190" rx="16" fill="#f0f6fd"/><path d="M162 70h89m-9-7 9 7-9 7m124-7h89m-9-7 9 7-9 7" fill="none" stroke="#426688" stroke-width="3"/><g transform="translate(105 70)" stroke="#1d5f7a" fill="#d8eefb"><circle r="49" stroke="none"/><path d="M-43-28h68l18 18v40h-86zM25-28v18h18M-28-6h36M-28 7h55m-55 13h44" fill="none" stroke-width="3"/></g><g text-anchor="middle" fill="#142a40"><text x="105" y="145" font-size="17" font-weight="700">SELECT input</text><text x="105" y="170" font-size="13">1250 cents · 4 units</text></g><g transform="translate(310 70)" stroke="#684b9b" fill="#eadff7"><circle r="49" stroke="none"/><circle r="22" stroke-width="3"/><path d="M-44 0h22m44 0h22M0-22v-19m0 63v19" stroke-width="3"/><circle r="6"/></g><g text-anchor="middle" fill="#142a40"><text x="310" y="145" font-size="17" font-weight="700">Scalar function</text><text x="310" y="170" font-size="13">numeric multiplication</text></g><g transform="translate(515 70)" stroke="#266447" fill="#dbf1e7"><circle r="49" stroke="none"/><path d="M-43-28h68l18 18v40h-86zM25-28v18h18M-28-6h36M-28 7h55m-55 13h44" fill="none" stroke-width="3"/></g><g text-anchor="middle" fill="#142a40"><text x="515" y="145" font-size="17" font-weight="700">Returned value</text><text x="515" y="170" font-size="13">5000 cents</text></g></svg><figcaption>The scalar function calculates a subtotal from its arguments. The set-returning example exposes computed order lines as a queryable table.</figcaption></figure>
+<h3 class="lesson-subheading" id="sql-functions-example">Example</h3><div class="example"><div class="example-bar"><span>PostgreSQL exercise</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>BEGIN;
+CREATE SCHEMA sql_function_demo;
+
+CREATE FUNCTION sql_function_demo.line_subtotal(p_cents int, p_units int)
+RETURNS numeric
+LANGUAGE sql IMMUTABLE STRICT AS $
+  SELECT p_cents::numeric * p_units;
+$;
+
+CREATE FUNCTION sql_function_demo.sample_lines()
+RETURNS TABLE (sku text, subtotal_cents numeric)
+LANGUAGE sql IMMUTABLE AS $
+  SELECT item.sku, sql_function_demo.line_subtotal(item.price, item.units)
+  FROM (VALUES ('PEN'::text, 1250, 4), ('PAD'::text, 450, 2))
+    AS item(sku, price, units);
+$;
+
+SELECT sql_function_demo.line_subtotal(1250, 4);         -- 5000
+SELECT sql_function_demo.line_subtotal(NULL::int, 4);    -- NULL
+SELECT * FROM sql_function_demo.sample_lines() ORDER BY sku; -- PAD 900, PEN 5000
+
+ROLLBACK; -- Remove the exercise schema and routines.</code></pre></div>
+<h3 class="lesson-subheading" id="sql-functions-internal-working">Internal working</h3><p>The cast to numeric occurs before multiplication, avoiding 32-bit integer overflow in the intermediate calculation. With constant inputs, the planner may precompute an immutable function. If a function reads a mutable tax table but is incorrectly declared immutable, a cached plan can reuse an out-of-date result.</p><p>Functions run with the caller’s privileges by default. If you deliberately use SECURITY DEFINER, restrict who can execute the function and control its search_path so name resolution cannot select an object from an untrusted schema.</p>
+<h3 class="lesson-subheading" id="sql-functions-practice">Interview questions</h3><details><summary>What’s the practical difference between a function and a procedure?</summary><p>Call a function in SELECT or another expression, or read its rows in FROM. Invoke a procedure with CALL. Transaction control is available only to eligible procedure calls and is unavailable inside functions.</p></details><details><summary>Should a function reading a mutable price table be IMMUTABLE?</summary><p>No. A read-only lookup may be STABLE if it satisfies the statement-level contract, but it can return different prices across statements.</p></details>
+<p><a href="https://www.postgresql.org/docs/current/sql-createfunction.html">PostgreSQL reference ↗</a></p>
 </article>
 <p class="depth-prompt"><a href="https://www.postgresql.org/docs/current/">PostgreSQL documentation ↗</a> · <a href="https://www.postgresql.org/docs/current/sql-explain.html">PostgreSQL execution plans ↗</a></p>
 </div>
