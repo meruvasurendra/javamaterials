@@ -1,0 +1,9 @@
+.pattern-page .pattern h2{font-size:clamp(1.25rem,3vw,1.85rem);line-height:1.2;margin-bottom:9px}
+.pattern-page .pattern h3{color:var(--accent);font-size:1rem;margin:16px 0 5px}
+.pattern-page .pattern p{margin-bottom:11px}
+.pattern-figure{border:1px solid #435970;border-radius:9px;overflow:hidden;background:#182437}
+.pattern-scroll{overflow-x:auto;overscroll-behavior-inline:contain}
+.pattern-scroll img{display:block;width:100%;height:auto;min-width:490px}
+.pattern-figure figcaption{font-size:.86rem;padding:8px 12px;color:#d8e7f8;border-top:1px solid #435970}
+.pattern-result{border-left:3px solid var(--green);background:#20312e;padding:9px 12px;border-radius:5px;margin-top:10px}
+.pattern-intro a,.pattern-sources a{color:var(--accent)}
