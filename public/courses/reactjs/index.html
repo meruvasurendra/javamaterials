@@ -7,12 +7,14 @@
 <title>ReactJS | Java Materials</title>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js" defer></script>
+<link rel="stylesheet" href="/assets/course-depth.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="frame top"><a class="brand" href="/"><b aria-hidden="true">J</b> Java Materials</a><nav aria-label="Main"><a href="/#topics">All courses</a></nav></div></header>
 <main id="main" class="frame">
 <section class="course-header"><a class="breadcrumb" href="/#topics">← All courses</a><h1>ReactJS</h1><p>Build and debug React frontends that consume Spring Boot APIs.</p></section>
+<p class="depth-prompt"><a href="/courses/reactjs/deep-dive.html"><strong>Open the illustrated implementation and design cases →</strong></a></p>
 <div class="course-layout">
 <nav class="sidebar" aria-label="Course topics"><h2>Course topics</h2><ul>
 <li><a href="#jsx-components-and-props">JSX, components and props</a></li>
@@ -23,25 +25,25 @@
 <li><a href="#reducers-context-and-redux">Reducers, context and Redux</a></li>
 <li><a href="#forms-accessibility-and-interaction-tests">Forms, accessibility and interaction tests</a></li>
 <li><a href="#performance-profiling-and-memoization">Performance, profiling and memoization</a></li>
-</ul></nav>
+<li class="topic-group"><a href="/courses/reactjs/deep-dive.html">Implementation deep dive ↗</a></li></ul></nav>
 <div class="course-content">
 
 <article id="jsx-components-and-props" data-lesson>
-<h3><a href="#jsx-components-and-props">JSX, components and props</a></h3>
+<h3><a href="#jsx-components-and-props">JSX, components and props</a></h3><nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#jsx-components-and-props-explanation">Explanation</a><a href="#jsx-components-and-props-example">Code example</a><a href="#jsx-components-and-props-practice">Interview practice</a></nav>
 <figure><ol class="diagram" aria-label="Concept flow"><li>Parent data</li><li>Props</li><li>Component rendering</li><li>UI</li></ol></figure>
-<p>A component describes a piece of the UI. JSX combines markup with JavaScript expressions and is transformed by the build tooling. A parent passes props as inputs. Render should remain pure so React can call the component again without sending requests or modifying external state.</p><p>Prefer small components with a clear data contract. Props can include arrays, JSX and callbacks. A child can call a callback to report an event and leave the owner of the data responsible for changing state. Use descriptive prop names for business actions.</p>
-<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>export function OrderRow({ order, onSelect }) {
+<h3 class="lesson-subheading" id="jsx-components-and-props-explanation">Explanation</h3><p>A component describes a piece of the UI. JSX combines markup with JavaScript expressions and is transformed by the build tooling. A parent passes props as inputs. Render should remain pure so React can call the component again without sending requests or modifying external state.</p><p>Prefer small components with a clear data contract. Props can include arrays, JSX and callbacks. A child can call a callback to report an event and leave the owner of the data responsible for changing state. Use descriptive prop names for business actions.</p>
+<div id="jsx-components-and-props-example" class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>export function OrderRow({ order, onSelect }) {
   return &lt;button onClick={() =&gt; onSelect(order.id)}&gt;
     Order {order.id} · {order.status}
   &lt;/button&gt;;
 }</code></pre></div>
-<details><summary>How can a row component tell its parent that the user selected an order?</summary><p>Pass an onSelect callback as a prop and call it with the order ID in the click handler.</p></details>
+<details id="jsx-components-and-props-practice"><summary>How can a row component tell its parent that the user selected an order?</summary><p>Pass an onSelect callback as a prop and call it with the order ID in the click handler.</p></details>
 </article>
 <article id="state-snapshots-and-batched-updates" data-lesson>
-<h3><a href="#state-snapshots-and-batched-updates">State snapshots and batched updates</a></h3>
+<h3><a href="#state-snapshots-and-batched-updates">State snapshots and batched updates</a></h3><nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#state-snapshots-and-batched-updates-explanation">Explanation</a><a href="#state-snapshots-and-batched-updates-example">Code example</a><a href="#state-snapshots-and-batched-updates-practice">Interview practice</a></nav>
 <figure class="visual flow"><ol aria-label="Concept diagram"><li><strong>Click handler</strong><span>The current handler sees count = 0</span></li><li><strong>Queue updater functions</strong><span>Three updaters each add one</span></li><li><strong>Render new snapshot</strong><span>The next render receives count = 3</span></li><li><strong>Commit UI</strong><span>The button displays Count: 3</span></li></ol><figcaption>Updater functions compose over pending state. The current handler keeps its original snapshot.</figcaption></figure>
-<p>React gives each render a snapshot of state. An event handler reads the values from the render that created it. Calling a setter queues an update. Repeated calls such as setCount(count + 1) inside one handler compute the same replacement value from the same snapshot.</p><p>Use a functional updater when a new value depends on the prior queued value. For objects and arrays, create a new value rather than mutating existing state. Keep derived values in render where possible to avoid synchronization between two state variables representing the same information.</p>
-<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>import { useState } from &#x27;react&#x27;;
+<h3 class="lesson-subheading" id="state-snapshots-and-batched-updates-explanation">Explanation</h3><p>React gives each render a snapshot of state. An event handler reads the values from the render that created it. Calling a setter queues an update. Repeated calls such as setCount(count + 1) inside one handler compute the same replacement value from the same snapshot.</p><p>Use a functional updater when a new value depends on the prior queued value. For objects and arrays, create a new value rather than mutating existing state. Keep derived values in render where possible to avoid synchronization between two state variables representing the same information.</p>
+<div id="state-snapshots-and-batched-updates-example" class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>import { useState } from &#x27;react&#x27;;
 
 export default function Counter() {
   const [count, setCount] = useState(0);
@@ -51,24 +53,24 @@ export default function Counter() {
     setCount(n =&gt; n + 1);
   }}&gt;Count: {count}&lt;/button&gt;;
 }</code></pre></div>
-<details><summary>Why can three setCount(count + 1) calls add only one?</summary><p>Each call queues the same replacement. Three functional updaters receive successive pending values and add three.</p></details>
+<details id="state-snapshots-and-batched-updates-practice"><summary>Why can three setCount(count + 1) calls add only one?</summary><p>Each call queues the same replacement. Three functional updaters receive successive pending values and add three.</p></details>
 </article>
 <article id="rendering-reconciliation-and-list-keys" data-lesson>
-<h3><a href="#rendering-reconciliation-and-list-keys">Rendering, reconciliation and list keys</a></h3>
+<h3><a href="#rendering-reconciliation-and-list-keys">Rendering, reconciliation and list keys</a></h3><nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#rendering-reconciliation-and-list-keys-explanation">Explanation</a><a href="#rendering-reconciliation-and-list-keys-example">Code example</a><a href="#rendering-reconciliation-and-list-keys-practice">Interview practice</a></nav>
 <figure><ol class="diagram" aria-label="Concept flow"><li>Update requested</li><li>Render next tree</li><li>Match by type and key</li><li>Commit DOM changes</li></ol></figure>
-<p>React renders components to calculate the next UI, then commits necessary changes to the DOM. Component state is tied to its position and identity in the rendered tree. Keys give sibling elements stable identities when their positions change. Use values derived from the underlying data, such as order IDs.</p><p>Using an array index as a key when rows can be inserted or sorted can associate existing state with the wrong record. Random keys cause recreation on each render. Changing a key deliberately can reset local state, such as switching an edit form from one order to another.</p>
-<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>export function OrderList({ orders }) {
+<h3 class="lesson-subheading" id="rendering-reconciliation-and-list-keys-explanation">Explanation</h3><p>React renders components to calculate the next UI, then commits necessary changes to the DOM. Component state is tied to its position and identity in the rendered tree. Keys give sibling elements stable identities when their positions change. Use values derived from the underlying data, such as order IDs.</p><p>Using an array index as a key when rows can be inserted or sorted can associate existing state with the wrong record. Random keys cause recreation on each render. Changing a key deliberately can reset local state, such as switching an edit form from one order to another.</p>
+<div id="rendering-reconciliation-and-list-keys-example" class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>export function OrderList({ orders }) {
   return &lt;ul&gt;{orders.map(order =&gt;
     &lt;li key={order.id}&gt;{order.status}&lt;/li&gt;
   )}&lt;/ul&gt;;
 }</code></pre></div>
-<details><summary>Why can a text field appear to move to another order after sorting?</summary><p>If its component uses the row index as its key, React can preserve the input state at the old position. Use the stable order ID.</p></details>
+<details id="rendering-reconciliation-and-list-keys-practice"><summary>Why can a text field appear to move to another order after sorting?</summary><p>If its component uses the row index as its key, React can preserve the input state at the old position. Use the stable order ID.</p></details>
 </article>
 <article id="effects-dependencies-and-cleanup" data-lesson>
-<h3><a href="#effects-dependencies-and-cleanup">Effects, dependencies and cleanup</a></h3>
+<h3><a href="#effects-dependencies-and-cleanup">Effects, dependencies and cleanup</a></h3><nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#effects-dependencies-and-cleanup-explanation">Explanation</a><a href="#effects-dependencies-and-cleanup-example">Code example</a><a href="#effects-dependencies-and-cleanup-practice">Interview practice</a></nav>
 <figure><ol class="diagram" aria-label="Concept flow"><li>Commit UI</li><li>Set up external connection</li><li>Clean up old connection</li><li>Reconnect for new input</li></ol></figure>
-<p>Effects synchronize React with external systems, including subscriptions and imperative browser APIs. React runs cleanup before replacing an effect whose dependencies changed and when the component unmounts. Declare reactive values used by the effect as dependencies.</p><p>In development, Strict Mode can run an extra setup and cleanup cycle to find asymmetric effects. A request associated with an old route can finish after a newer request. Abort requests in cleanup or ignore stale responses. Put user-triggered mutations in the event handler that initiated them.</p>
-<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>import { useEffect } from &#x27;react&#x27;;
+<h3 class="lesson-subheading" id="effects-dependencies-and-cleanup-explanation">Explanation</h3><p>Effects synchronize React with external systems, including subscriptions and imperative browser APIs. React runs cleanup before replacing an effect whose dependencies changed and when the component unmounts. Declare reactive values used by the effect as dependencies.</p><p>In development, Strict Mode can run an extra setup and cleanup cycle to find asymmetric effects. A request associated with an old route can finish after a newer request. Abort requests in cleanup or ignore stale responses. Put user-triggered mutations in the event handler that initiated them.</p>
+<div id="effects-dependencies-and-cleanup-example" class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>import { useEffect } from &#x27;react&#x27;;
 
 export function OrderSubscription({ orderId, subscribe, onUpdate }) {
   useEffect(() =&gt; {
@@ -77,13 +79,13 @@ export function OrderSubscription({ orderId, subscribe, onUpdate }) {
   }, [orderId, subscribe, onUpdate]);
   return null;
 }</code></pre></div>
-<details><summary>Why does a development subscription appear twice?</summary><p>Strict Mode may run setup, cleanup and setup again. Ensure each setup has a matching unsubscribe and test that one active subscription remains.</p></details>
+<details id="effects-dependencies-and-cleanup-practice"><summary>Why does a development subscription appear twice?</summary><p>Strict Mode may run setup, cleanup and setup again. Ensure each setup has a matching unsubscribe and test that one active subscription remains.</p></details>
 </article>
 <article id="spring-boot-api-integration" data-lesson>
-<h3><a href="#spring-boot-api-integration">Spring Boot API integration</a></h3>
+<h3><a href="#spring-boot-api-integration">Spring Boot API integration</a></h3><nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#spring-boot-api-integration-explanation">Explanation</a><a href="#spring-boot-api-integration-example">Code example</a><a href="#spring-boot-api-integration-practice">Interview practice</a></nav>
 <figure class="visual flow"><ol aria-label="Concept diagram"><li><strong>Render loading state</strong><span>React shows loading for the current request</span></li><li><strong>GET orders</strong><span>The browser calls the Java backend</span></li><li><strong>Check status and parse JSON</strong><span>Only successful HTTP responses proceed to JSON</span></li><li><strong>Render success or error</strong><span>The view handles data, empty results or errors</span></li></ol><figcaption>When the customer changes, cleanup aborts the obsolete request.</figcaption></figure>
-<p>Represent loading, success and error explicitly. fetch can resolve normally for HTTP error responses, so check response.ok. Using same-origin paths such as /api/orders simplifies browser configuration when a gateway serves both frontend and backend. Separate origins need a deliberate CORS configuration on the backend.</p><p>Cancel obsolete GET requests when dependencies change. In production, a router loader or query library can add caching, deduplication and retry controls. For writes, surface validation errors and preserve form input. Test slow responses, responses arriving out of order, empty lists and non-2xx statuses.</p>
-<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>import { useEffect, useState } from &#x27;react&#x27;;
+<h3 class="lesson-subheading" id="spring-boot-api-integration-explanation">Explanation</h3><p>Represent loading, success and error explicitly. fetch can resolve normally for HTTP error responses, so check response.ok. Using same-origin paths such as /api/orders simplifies browser configuration when a gateway serves both frontend and backend. Separate origins need a deliberate CORS configuration on the backend.</p><p>Cancel obsolete GET requests when dependencies change. In production, a router loader or query library can add caching, deduplication and retry controls. For writes, surface validation errors and preserve form input. Test slow responses, responses arriving out of order, empty lists and non-2xx statuses.</p>
+<div id="spring-boot-api-integration-example" class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>import { useEffect, useState } from &#x27;react&#x27;;
 
 export function useOrders(customerId) {
   const [state, setState] = useState({ status: &#x27;loading&#x27; });
@@ -106,13 +108,13 @@ export function useOrders(customerId) {
   }, [customerId]);
   return state;
 }</code></pre></div>
-<details><summary>Why should an order creation request avoid unconditional retries?</summary><p>A timeout can occur after the server has already created the order. Define a server-side idempotency contract before replaying that request.</p></details>
+<details id="spring-boot-api-integration-practice"><summary>Why should an order creation request avoid unconditional retries?</summary><p>A timeout can occur after the server has already created the order. Define a server-side idempotency contract before replaying that request.</p></details>
 </article>
 <article id="reducers-context-and-redux" data-lesson>
-<h3><a href="#reducers-context-and-redux">Reducers, context and Redux</a></h3>
+<h3><a href="#reducers-context-and-redux">Reducers, context and Redux</a></h3><nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#reducers-context-and-redux-explanation">Explanation</a><a href="#reducers-context-and-redux-example">Code example</a><a href="#reducers-context-and-redux-practice">Interview practice</a></nav>
 <figure><ol class="diagram" aria-label="Concept flow"><li>UI dispatches action</li><li>Reducer computes state</li><li>Subscribers render</li></ol></figure>
-<p>useReducer centralizes related transitions in a pure function. Context makes a value available to consumers below a provider. Combine them for shared state with a natural subtree owner. Keep ephemeral input state close to the component using it.</p><p>Redux Toolkit is a candidate when several independent UI areas share complex client state and benefit from predictable actions, selective subscriptions and debugging tooling. Remote data such as loaded orders has a separate lifecycle of freshness, caching and invalidation. Choose where to own it based on those concerns.</p>
-<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>function cartReducer(cart, action) {
+<h3 class="lesson-subheading" id="reducers-context-and-redux-explanation">Explanation</h3><p>useReducer centralizes related transitions in a pure function. Context makes a value available to consumers below a provider. Combine them for shared state with a natural subtree owner. Keep ephemeral input state close to the component using it.</p><p>Redux Toolkit is a candidate when several independent UI areas share complex client state and benefit from predictable actions, selective subscriptions and debugging tooling. Remote data such as loaded orders has a separate lifecycle of freshness, caching and invalidation. Choose where to own it based on those concerns.</p>
+<div id="reducers-context-and-redux-example" class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>function cartReducer(cart, action) {
   switch (action.type) {
     case &#x27;added&#x27;:
       return [...cart, action.item];
@@ -122,13 +124,13 @@ export function useOrders(customerId) {
       return cart;
   }
 }</code></pre></div>
-<details><summary>When can Context trigger more rendering than expected?</summary><p>A changed provider value updates consumers reading it. Split unrelated concerns and measure render cost before adding optimization.</p></details>
+<details id="reducers-context-and-redux-practice"><summary>When can Context trigger more rendering than expected?</summary><p>A changed provider value updates consumers reading it. Split unrelated concerns and measure render cost before adding optimization.</p></details>
 </article>
 <article id="forms-accessibility-and-interaction-tests" data-lesson>
-<h3><a href="#forms-accessibility-and-interaction-tests">Forms, accessibility and interaction tests</a></h3>
+<h3><a href="#forms-accessibility-and-interaction-tests">Forms, accessibility and interaction tests</a></h3><nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#forms-accessibility-and-interaction-tests-explanation">Explanation</a><a href="#forms-accessibility-and-interaction-tests-example">Code example</a><a href="#forms-accessibility-and-interaction-tests-practice">Interview practice</a></nav>
 <figure><ol class="diagram" aria-label="Concept flow"><li>User types</li><li>Update controlled field</li><li>Submit valid data</li><li>Announce result</li></ol></figure>
-<p>A controlled input binds its value to state and updates that state in onChange. Initialize text fields to an empty string. Handle submit on the form so Enter and the submit button follow the same path. Use labels, validation feedback and server-side validation for the final decision.</p><p>Test behavior from the user’s perspective. Query by accessible label or role, interact using real event sequences and assert visible outcomes. Cover keyboard submission and error recovery. For a production form, keep editing possible after an API failure and guard against duplicate in-flight submissions.</p>
-<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>import { useState } from &#x27;react&#x27;;
+<h3 class="lesson-subheading" id="forms-accessibility-and-interaction-tests-explanation">Explanation</h3><p>A controlled input binds its value to state and updates that state in onChange. Initialize text fields to an empty string. Handle submit on the form so Enter and the submit button follow the same path. Use labels, validation feedback and server-side validation for the final decision.</p><p>Test behavior from the user’s perspective. Query by accessible label or role, interact using real event sequences and assert visible outcomes. Cover keyboard submission and error recovery. For a production form, keep editing possible after an API failure and guard against duplicate in-flight submissions.</p>
+<div id="forms-accessibility-and-interaction-tests-example" class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>import { useState } from &#x27;react&#x27;;
 
 export function OrderFilter({ onSearch }) {
   const [query, setQuery] = useState(&#x27;&#x27;);
@@ -142,17 +144,17 @@ export function OrderFilter({ onSearch }) {
     &lt;button type=&quot;submit&quot;&gt;Search&lt;/button&gt;
   &lt;/form&gt;;
 }</code></pre></div>
-<details><summary>How should you verify that a screen-reader user can identify an invalid field?</summary><p>Use an accessible label, associate the error text with the field and check the invalid state and error announcement with assistive technology.</p></details>
+<details id="forms-accessibility-and-interaction-tests-practice"><summary>How should you verify that a screen-reader user can identify an invalid field?</summary><p>Use an accessible label, associate the error text with the field and check the invalid state and error announcement with assistive technology.</p></details>
 </article>
 <article id="performance-profiling-and-memoization" data-lesson>
-<h3><a href="#performance-profiling-and-memoization">Performance, profiling and memoization</a></h3>
+<h3><a href="#performance-profiling-and-memoization">Performance, profiling and memoization</a></h3><nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#performance-profiling-and-memoization-explanation">Explanation</a><a href="#performance-profiling-and-memoization-example">Code example</a><a href="#performance-profiling-and-memoization-practice">Interview practice</a></nav>
 <figure><ol class="diagram" aria-label="Concept flow"><li>Record interaction</li><li>Find expensive renders</li><li>Optimize cause</li><li>Measure again</li></ol></figure>
-<p>Use React DevTools Profiler to identify work during an actual slow interaction. Common causes include rendering a long list, lifting transient state too high and repeatedly computing expensive derived data. Prefer reducing the work itself, for example by windowing large lists or moving state closer to its owner.</p><p>Memoization can help when repeated computations are costly and dependencies are stable. useMemo caches a calculation according to its dependencies. It is a performance optimization. Keep calculations pure and measure the cost of maintaining dependencies alongside any benefit.</p>
-<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>const visibleOrders = useMemo(
+<h3 class="lesson-subheading" id="performance-profiling-and-memoization-explanation">Explanation</h3><p>Use React DevTools Profiler to identify work during an actual slow interaction. Common causes include rendering a long list, lifting transient state too high and repeatedly computing expensive derived data. Prefer reducing the work itself, for example by windowing large lists or moving state closer to its owner.</p><p>Memoization can help when repeated computations are costly and dependencies are stable. useMemo caches a calculation according to its dependencies. It is a performance optimization. Keep calculations pure and measure the cost of maintaining dependencies alongside any benefit.</p>
+<div id="performance-profiling-and-memoization-example" class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>const visibleOrders = useMemo(
   () =&gt; orders.filter(order =&gt; order.status === status),
   [orders, status]
 );</code></pre></div>
-<details><summary>Why might memoizing a component have little impact?</summary><p>Its props may change on every render, or the expensive work may be elsewhere. Measure before and after the change.</p></details>
+<details id="performance-profiling-and-memoization-practice"><summary>Why might memoizing a component have little impact?</summary><p>Its props may change on every render, or the expensive work may be elsewhere. Measure before and after the change.</p></details>
 </article>
 </div>
 </div>

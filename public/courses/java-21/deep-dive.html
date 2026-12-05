@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java 21 · Deep dive | Java Materials</title><meta name="description" content="Java 21 · Deep dive with implementation notes, diagrams and examples.">
+<link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/courses/core-java/collections.css"><link rel="stylesheet" href="/assets/course-depth.css">
+<script src="/assets/site.js" defer></script></head>
+<body class="depth-page"><a class="skip" href="#main">Skip to content</a>
+<header><div class="frame top"><a class="brand" href="/"><b aria-hidden="true">J</b> Java Materials</a><nav aria-label="Main"><a href="/#topics">All courses</a></nav></div></header>
+<main class="frame" id="main">
+<section class="course-header"><a class="breadcrumb" href="/courses/java-21/">← Back to course</a><h1>Java 21 · Deep dive</h1><p>3 illustrated topics with worked examples and design trade-offs.</p></section>
+<div class="course-layout"><nav class="sidebar" aria-label="Topics"><h2>Topics</h2><ul><li><a href="#carrier-behavior-and-backend-limits">Carrier behavior and backend limits</a></li><li><a href="#exhaustiveness-and-record-deconstruction">Exhaustiveness and record deconstruction</a></li><li><a href="#sequenced-views-and-preview-compatibility">Sequenced views and preview compatibility</a></li></ul></nav>
+<div class="course-content"><article id="carrier-behavior-and-backend-limits" class="mechanism"><h2>Carrier behavior and backend limits</h2>
+<figure class="collection-figure"><div class="collection-pan" role="region" aria-label="Scrollable illustration" tabindex="0">
+<svg viewBox="0 0 730 184" role="img" aria-labelledby="carrier-behavior-and-backend-limits-image-title" xmlns="http://www.w3.org/2000/svg">
+<title id="carrier-behavior-and-backend-limits-image-title">Virtual request runs → supported I/O suspends it → carrier runs another → database permit released. The executor creates a virtual task while the semaphore limits database concurrency.</title>
+<defs><marker id="carrier-behavior-and-backend-limits-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 8 4 L 0 8 z" fill="#a5b7cf"/></marker></defs>
+<text x="27" y="30" class="diagram-annotation" text-anchor="start">Execution trace</text><line x1="90" y1="81" x2="638" y2="81" stroke="#a5b7cf" stroke-width="2"/><circle cx="90.0" cy="81" r="25" fill="#e1d1fb" stroke="#5f4b85"/><text x="90.0" y="86" class="node-label" text-anchor="middle">1</text><text x="90.0" y="127" class="diagram-label" text-anchor="middle">Virtual request runs</text><circle cx="273.33333333333337" cy="81" r="25" fill="#c0e3ff" stroke="#2d587c"/><text x="273.33333333333337" y="86" class="node-label" text-anchor="middle">2</text><text x="273.33333333333337" y="127" class="diagram-label" text-anchor="middle">supported I/O</text><text x="273.33333333333337" y="146" class="diagram-label" text-anchor="middle">suspends it</text><circle cx="456.6666666666667" cy="81" r="25" fill="#ffe2ab" stroke="#7e5123"/><text x="456.6666666666667" y="86" class="node-label" text-anchor="middle">3</text><text x="456.6666666666667" y="127" class="diagram-label" text-anchor="middle">carrier runs another</text><circle cx="640.0" cy="81" r="25" fill="#b9efcf" stroke="#245f48"/><text x="640.0" y="86" class="node-label" text-anchor="middle">4</text><text x="640.0" y="127" class="diagram-label" text-anchor="middle">database permit</text><text x="640.0" y="146" class="diagram-label" text-anchor="middle">released</text>
+</svg></div><figcaption>Virtual request runs → supported I/O suspends it → carrier runs another → database permit released. The executor creates a virtual task while the semaphore limits database concurrency.</figcaption></figure>
+<h3>Mechanism</h3><p>Virtual threads preserve a thread-per-request coding model and can release a carrier during supported blocking operations. On Java 21, blocking in certain synchronized or native paths can pin a carrier. Neither virtual threads nor more workers increase database capacity or stretch a deadline.</p>
+<h3>Design and failure modes</h3><p>Place a permit around scarce I/O and measure queueing at the boundary. An application may still need an overall admission cap since waiting requests consume memory and hold request state.</p>
+<h3>Worked example</h3><div class="example"><div class="example-bar"><span>Code, configuration or design trace</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0"><code>try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {
+    var result = executor.submit(() -&gt; {
+        databasePermits.acquire();
+        try { return repository.findOrder(id); }
+        finally { databasePermits.release(); }
+    });
+    return result.get();
+}</code></pre></div>
+<p class="collection-result"><strong>Expected behavior.</strong> The executor creates a virtual task while the semaphore limits database concurrency.</p></article><article id="exhaustiveness-and-record-deconstruction" class="mechanism"><h2>Exhaustiveness and record deconstruction</h2>
+<figure class="collection-figure"><div class="collection-pan" role="region" aria-label="Scrollable illustration" tabindex="0">
+<svg viewBox="0 0 730 184" role="img" aria-labelledby="exhaustiveness-and-record-deconstruction-image-title" xmlns="http://www.w3.org/2000/svg">
+<title id="exhaustiveness-and-record-deconstruction-image-title">Sealed payment → record pattern → bound component → exhaustive result. No default is required for these two permitted implementations.</title>
+<defs><marker id="exhaustiveness-and-record-deconstruction-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 8 4 L 0 8 z" fill="#a5b7cf"/></marker></defs>
+<text x="27" y="30" class="diagram-annotation" text-anchor="start">Execution trace</text><line x1="90" y1="81" x2="638" y2="81" stroke="#a5b7cf" stroke-width="2"/><circle cx="90.0" cy="81" r="25" fill="#e1d1fb" stroke="#5f4b85"/><text x="90.0" y="86" class="node-label" text-anchor="middle">1</text><text x="90.0" y="127" class="diagram-label" text-anchor="middle">Sealed payment</text><circle cx="273.33333333333337" cy="81" r="25" fill="#c0e3ff" stroke="#2d587c"/><text x="273.33333333333337" y="86" class="node-label" text-anchor="middle">2</text><text x="273.33333333333337" y="127" class="diagram-label" text-anchor="middle">record pattern</text><circle cx="456.6666666666667" cy="81" r="25" fill="#ffe2ab" stroke="#7e5123"/><text x="456.6666666666667" y="86" class="node-label" text-anchor="middle">3</text><text x="456.6666666666667" y="127" class="diagram-label" text-anchor="middle">bound component</text><circle cx="640.0" cy="81" r="25" fill="#b9efcf" stroke="#245f48"/><text x="640.0" y="86" class="node-label" text-anchor="middle">4</text><text x="640.0" y="127" class="diagram-label" text-anchor="middle">exhaustive result</text>
+</svg></div><figcaption>Sealed payment → record pattern → bound component → exhaustive result. No default is required for these two permitted implementations.</figcaption></figure>
+<h3>Mechanism</h3><p>Java 21 finalizes record patterns and switch patterns. A switch can be exhaustive over a sealed type when variants are covered. Match null explicitly when null is in the input contract, and place narrower patterns before broader cases to avoid dominance.</p>
+<h3>Design and failure modes</h3><p>When a hierarchy and its callers can deploy independently, add versioning or an explicit compatibility policy. Recompiling callers helps catch new variants; relying on an old binary makes the rollout boundary relevant.</p>
+<h3>Worked example</h3><div class="example"><div class="example-bar"><span>Code, configuration or design trace</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0"><code>sealed interface Payment permits Paid, Declined {}
+record Paid(long cents) implements Payment {}
+record Declined(String reason) implements Payment {}
+
+static String label(Payment p) {
+    return switch (p) {
+        case Paid(long cents) -&gt; &quot;Paid &quot; + cents;
+        case Declined(String reason) -&gt; reason;
+    };
+}</code></pre></div>
+<p class="collection-result"><strong>Expected behavior.</strong> No default is required for these two permitted implementations.</p></article><article id="sequenced-views-and-preview-compatibility" class="mechanism"><h2>Sequenced views and preview compatibility</h2>
+<figure class="collection-figure"><div class="collection-pan" role="region" aria-label="Scrollable illustration" tabindex="0">
+<svg viewBox="0 0 730 184" role="img" aria-labelledby="sequenced-views-and-preview-compatibility-image-title" xmlns="http://www.w3.org/2000/svg">
+<title id="sequenced-views-and-preview-compatibility-image-title">Ordered backing list → reversed view → original mutation → updated reverse traversal. Prints C because the reversed list is backed by names.</title>
+<defs><marker id="sequenced-views-and-preview-compatibility-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 8 4 L 0 8 z" fill="#a5b7cf"/></marker></defs>
+<text x="27" y="30" class="diagram-annotation" text-anchor="start">Execution trace</text><line x1="90" y1="81" x2="638" y2="81" stroke="#a5b7cf" stroke-width="2"/><circle cx="90.0" cy="81" r="25" fill="#e1d1fb" stroke="#5f4b85"/><text x="90.0" y="86" class="node-label" text-anchor="middle">1</text><text x="90.0" y="127" class="diagram-label" text-anchor="middle">Ordered backing list</text><circle cx="273.33333333333337" cy="81" r="25" fill="#c0e3ff" stroke="#2d587c"/><text x="273.33333333333337" y="86" class="node-label" text-anchor="middle">2</text><text x="273.33333333333337" y="127" class="diagram-label" text-anchor="middle">reversed view</text><circle cx="456.6666666666667" cy="81" r="25" fill="#ffe2ab" stroke="#7e5123"/><text x="456.6666666666667" y="86" class="node-label" text-anchor="middle">3</text><text x="456.6666666666667" y="127" class="diagram-label" text-anchor="middle">original mutation</text><circle cx="640.0" cy="81" r="25" fill="#b9efcf" stroke="#245f48"/><text x="640.0" y="86" class="node-label" text-anchor="middle">4</text><text x="640.0" y="127" class="diagram-label" text-anchor="middle">updated reverse</text><text x="640.0" y="146" class="diagram-label" text-anchor="middle">traversal</text>
+</svg></div><figcaption>Ordered backing list → reversed view → original mutation → updated reverse traversal. Prints C because the reversed list is backed by names.</figcaption></figure>
+<h3>Mechanism</h3><p>SequencedCollection expresses encounter order and first/last access. reversed produces a view whose encounter order is reversed; mutability depends on the backing implementation. Use a copy when clients should retain a stable structural version.</p>
+<h3>Design and failure modes</h3><p>Java 21 scoped values and structured concurrency are preview features. Keep language/compiler flags separate from runtime rollout and check APIs against the chosen version before adopting preview in shared libraries.</p>
+<h3>Worked example</h3><div class="example"><div class="example-bar"><span>Code, configuration or design trace</span><button class="copy" type="button" hidden>Copy</button></div><pre tabindex="0"><code>var names = new java.util.ArrayList&lt;&gt;(java.util.List.of(&quot;A&quot;,&quot;B&quot;));
+var reverse = names.reversed();
+names.addLast(&quot;C&quot;);
+System.out.println(reverse.getFirst());</code></pre></div>
+<p class="collection-result"><strong>Expected behavior.</strong> Prints C because the reversed list is backed by names.</p></article>
+<div class="case-nav"><a href="/courses/java-21/">← Back to course</a><a href="#main">Back to top ↑</a></div></div></div></main></body></html>

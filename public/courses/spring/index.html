@@ -7,66 +7,68 @@
 <title>Spring &amp; Spring Boot | Java Materials</title>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js" defer></script>
+<link rel="stylesheet" href="/assets/course-depth.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="frame top"><a class="brand" href="/"><b aria-hidden="true">J</b> Java Materials</a><nav aria-label="Main"><a href="/#topics">All courses</a></nav></div></header>
 <main id="main" class="frame">
 <section class="course-header"><a class="breadcrumb" href="/#topics">← All courses</a><h1>Spring &amp; Spring Boot</h1><p>Bean lifecycles, configuration, HTTP APIs, transactions and operations.</p></section>
+<p class="depth-prompt"><a href="/courses/spring/deep-dive.html"><strong>Open the illustrated implementation and design cases →</strong></a> · <a href="/courses/hibernate/">Continue to Hibernate ORM →</a></p>
 <div class="course-layout">
 <nav class="sidebar" aria-label="Course topics"><h2>Course topics</h2><ul>
 <li><a href="#inversion-of-control-and-bean-lifecycle">Inversion of control and bean lifecycle</a></li>
 <li><a href="#auto-configuration-and-external-settings">Auto-configuration and external settings</a></li>
 <li><a href="#rest-controllers-validation-and-tests">REST controllers, validation and tests</a></li>
 <li><a href="#transactional-proxies-and-persistence">Transactional proxies and persistence</a></li>
-</ul></nav>
+<li class="topic-group"><a href="/courses/spring/deep-dive.html">Implementation deep dive ↗</a></li></ul></nav>
 <div class="course-content">
 
 <article id="inversion-of-control-and-bean-lifecycle" data-lesson>
-<h3><a href="#inversion-of-control-and-bean-lifecycle">Inversion of control and bean lifecycle</a></h3>
+<h3><a href="#inversion-of-control-and-bean-lifecycle">Inversion of control and bean lifecycle</a></h3><nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#inversion-of-control-and-bean-lifecycle-explanation">Explanation</a><a href="#inversion-of-control-and-bean-lifecycle-example">Code example</a><a href="#inversion-of-control-and-bean-lifecycle-practice">Interview practice</a></nav>
 <figure><ol class="diagram" aria-label="Concept flow"><li>Bean definition</li><li>Instantiate</li><li>Inject</li><li>Initialize</li><li>Expose bean</li></ol></figure>
-<p>The Spring container creates beans from configuration and injects collaborators. Constructor injection makes required dependencies visible and enables plain unit tests. The singleton scope means one instance per container and bean definition. Keep request-specific state out of shared singleton fields.</p><p>Bean post-processors can wrap an instance in a proxy to apply cross-cutting behavior. Initialization callbacks run during lifecycle processing. Avoid depending on advice such as transaction interception from an initialization callback.</p>
-<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>@Service
+<h3 class="lesson-subheading" id="inversion-of-control-and-bean-lifecycle-explanation">Explanation</h3><p>The Spring container creates beans from configuration and injects collaborators. Constructor injection makes required dependencies visible and enables plain unit tests. The singleton scope means one instance per container and bean definition. Keep request-specific state out of shared singleton fields.</p><p>Bean post-processors can wrap an instance in a proxy to apply cross-cutting behavior. Initialization callbacks run during lifecycle processing. Avoid depending on advice such as transaction interception from an initialization callback.</p>
+<div id="inversion-of-control-and-bean-lifecycle-example" class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>@Service
 class OrderService {
     private final OrderRepository repository;
     OrderService(OrderRepository repository) {
         this.repository = repository;
     }
 }</code></pre></div>
-<details><summary>Why does constructor injection expose a circular dependency?</summary><p>Each constructor needs the other instance before construction can complete. Extract a shared responsibility or redesign the dependency direction.</p></details>
+<details id="inversion-of-control-and-bean-lifecycle-practice"><summary>Why does constructor injection expose a circular dependency?</summary><p>Each constructor needs the other instance before construction can complete. Extract a shared responsibility or redesign the dependency direction.</p></details>
 </article>
 <article id="auto-configuration-and-external-settings" data-lesson>
-<h3><a href="#auto-configuration-and-external-settings">Auto-configuration and external settings</a></h3>
+<h3><a href="#auto-configuration-and-external-settings">Auto-configuration and external settings</a></h3><nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#auto-configuration-and-external-settings-explanation">Explanation</a><a href="#auto-configuration-and-external-settings-example">Code example</a><a href="#auto-configuration-and-external-settings-practice">Interview practice</a></nav>
 <figure><ol class="diagram" aria-label="Concept flow"><li>Classpath and properties</li><li>Conditions</li><li>Bean definitions</li><li>Application context</li></ol></figure>
-<p>Spring Boot starters group dependencies. Auto-configuration evaluates conditions such as classes on the classpath, property values and missing beans. A user-defined bean can cause a default to back off if its configuration checks that the bean is missing.</p><p>Bind groups of settings with configuration properties. Validate expected ranges at startup, and supply environment-specific values through external configuration. Read the condition evaluation report when a bean is missing or unexpectedly enabled. Protect runtime configuration and operational endpoints from public access.</p>
-<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>@ConfigurationProperties(&quot;orders&quot;)
+<h3 class="lesson-subheading" id="auto-configuration-and-external-settings-explanation">Explanation</h3><p>Spring Boot starters group dependencies. Auto-configuration evaluates conditions such as classes on the classpath, property values and missing beans. A user-defined bean can cause a default to back off if its configuration checks that the bean is missing.</p><p>Bind groups of settings with configuration properties. Validate expected ranges at startup, and supply environment-specific values through external configuration. Read the condition evaluation report when a bean is missing or unexpectedly enabled. Protect runtime configuration and operational endpoints from public access.</p>
+<div id="auto-configuration-and-external-settings-example" class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>@ConfigurationProperties(&quot;orders&quot;)
 public record OrderSettings(java.time.Duration timeout, int maxAttempts) {}
 // Enable binding with @ConfigurationPropertiesScan or @EnableConfigurationProperties.</code></pre></div>
-<details><summary>What would you inspect when an auto-configured client fails to appear?</summary><p>Check dependency versions, the condition evaluation report, active settings and any user bean that causes the default to back off.</p></details>
+<details id="auto-configuration-and-external-settings-practice"><summary>What would you inspect when an auto-configured client fails to appear?</summary><p>Check dependency versions, the condition evaluation report, active settings and any user bean that causes the default to back off.</p></details>
 </article>
 <article id="rest-controllers-validation-and-tests" data-lesson>
-<h3><a href="#rest-controllers-validation-and-tests">REST controllers, validation and tests</a></h3>
+<h3><a href="#rest-controllers-validation-and-tests">REST controllers, validation and tests</a></h3><nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#rest-controllers-validation-and-tests-explanation">Explanation</a><a href="#rest-controllers-validation-and-tests-example">Code example</a><a href="#rest-controllers-validation-and-tests-practice">Interview practice</a></nav>
 <figure><ol class="diagram" aria-label="Concept flow"><li>HTTP request</li><li>Binding and validation</li><li>Service</li><li>HTTP response</li></ol></figure>
-<p>Spring MVC maps HTTP requests to controllers. Convert inbound JSON to request DTOs, validate at the boundary and enforce business invariants inside the service or domain layer. Return meaningful status codes and use a stable error response contract. Keep persistence concerns outside the controller.</p><p>Test binding, endpoint authorization and error serialization at the MVC boundary. Use integration tests for database transactions and real schema constraints. Production observability should include latency, status code, dependency timing and correlation identifiers that contain no credentials.</p>
-<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>record CreateOrder(@jakarta.validation.constraints.Positive long sku) {}
+<h3 class="lesson-subheading" id="rest-controllers-validation-and-tests-explanation">Explanation</h3><p>Spring MVC maps HTTP requests to controllers. Convert inbound JSON to request DTOs, validate at the boundary and enforce business invariants inside the service or domain layer. Return meaningful status codes and use a stable error response contract. Keep persistence concerns outside the controller.</p><p>Test binding, endpoint authorization and error serialization at the MVC boundary. Use integration tests for database transactions and real schema constraints. Production observability should include latency, status code, dependency timing and correlation identifiers that contain no credentials.</p>
+<div id="rest-controllers-validation-and-tests-example" class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>record CreateOrder(@jakarta.validation.constraints.Positive long sku) {}
 
 @PostMapping(&quot;/orders&quot;)
 ResponseEntity&lt;Void&gt; create(@Valid @RequestBody CreateOrder request) {
     long id = orders.place(request.sku());
     return ResponseEntity.created(java.net.URI.create(&quot;/orders/&quot; + id)).build();
 }</code></pre></div>
-<details><summary>Where do you test that invalid JSON is rejected with HTTP 400?</summary><p>At the MVC boundary using MockMvc or an HTTP integration test. A direct Java method call skips request binding.</p></details>
+<details id="rest-controllers-validation-and-tests-practice"><summary>Where do you test that invalid JSON is rejected with HTTP 400?</summary><p>At the MVC boundary using MockMvc or an HTTP integration test. A direct Java method call skips request binding.</p></details>
 </article>
 <article id="transactional-proxies-and-persistence" data-lesson>
-<h3><a href="#transactional-proxies-and-persistence">Transactional proxies and persistence</a></h3>
+<h3><a href="#transactional-proxies-and-persistence">Transactional proxies and persistence</a></h3><nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#transactional-proxies-and-persistence-explanation">Explanation</a><a href="#transactional-proxies-and-persistence-example">Code example</a><a href="#transactional-proxies-and-persistence-practice">Interview practice</a></nav>
 <figure><ol class="diagram" aria-label="Concept flow"><li>Caller</li><li>Spring proxy</li><li>Transactional method</li><li>Commit or rollback</li></ol></figure>
-<p>With proxy-based Spring transactions, calling a transactional method through its proxy starts or joins a transaction. Self-invocation bypasses the proxy. Default rollback behavior covers unchecked exceptions and errors. Configure rollback rules for checked exceptions where the operation must roll back.</p><p>A database transaction protects participating work on its transactional resources. HTTP and broker operations have separate failure boundaries. Keep transactions short and use a transactional outbox to record events alongside committed domain state. Inspect query counts to find ORM N+1 reads and select a fetch plan that fits each endpoint.</p>
-<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>@Transactional
+<h3 class="lesson-subheading" id="transactional-proxies-and-persistence-explanation">Explanation</h3><p>With proxy-based Spring transactions, calling a transactional method through its proxy starts or joins a transaction. Self-invocation bypasses the proxy. Default rollback behavior covers unchecked exceptions and errors. Configure rollback rules for checked exceptions where the operation must roll back.</p><p>A database transaction protects participating work on its transactional resources. HTTP and broker operations have separate failure boundaries. Keep transactions short and use a transactional outbox to record events alongside committed domain state. Inspect query counts to find ORM N+1 reads and select a fetch plan that fits each endpoint.</p>
+<div id="transactional-proxies-and-persistence-example" class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>@Transactional
 public void place(Order order) {
     orders.save(order);
     outbox.save(OrderPlaced.from(order));
 }</code></pre></div>
-<details><summary>A transactional method catches an exception and returns normally. What can happen?</summary><p>The proxy can see a successful return and commit unless the transaction was already marked rollback-only. Test the actual persisted state.</p></details>
+<details id="transactional-proxies-and-persistence-practice"><summary>A transactional method catches an exception and returns normally. What can happen?</summary><p>The proxy can see a successful return and commit unless the transaction was already marked rollback-only. Test the actual persisted state.</p></details>
 </article>
 </div>
 </div>

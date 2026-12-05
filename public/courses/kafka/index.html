@@ -7,46 +7,48 @@
 <title>Kafka | Java Materials</title>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js" defer></script>
+<link rel="stylesheet" href="/assets/course-depth.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="frame top"><a class="brand" href="/"><b aria-hidden="true">J</b> Java Materials</a><nav aria-label="Main"><a href="/#topics">All courses</a></nav></div></header>
 <main id="main" class="frame">
 <section class="course-header"><a class="breadcrumb" href="/#topics">← All courses</a><h1>Kafka</h1><p>Partitioned logs, delivery guarantees and production diagnostics.</p></section>
+<p class="depth-prompt"><a href="/courses/kafka/deep-dive.html"><strong>Open the illustrated implementation and design cases →</strong></a></p>
 <div class="course-layout">
 <nav class="sidebar" aria-label="Course topics"><h2>Course topics</h2><ul>
 <li><a href="#topics-partitions-consumer-groups-and-offsets">Topics, partitions, consumer groups and offsets</a></li>
 <li><a href="#producer-durability-and-replication">Producer durability and replication</a></li>
 <li><a href="#consumer-recovery-and-exactly-once-boundaries">Consumer recovery and exactly-once boundaries</a></li>
-</ul></nav>
+<li class="topic-group"><a href="/courses/kafka/deep-dive.html">Implementation deep dive ↗</a></li></ul></nav>
 <div class="course-content">
 
 <article id="topics-partitions-consumer-groups-and-offsets" data-lesson>
-<h3><a href="#topics-partitions-consumer-groups-and-offsets">Topics, partitions, consumer groups and offsets</a></h3>
+<h3><a href="#topics-partitions-consumer-groups-and-offsets">Topics, partitions, consumer groups and offsets</a></h3><nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#topics-partitions-consumer-groups-and-offsets-explanation">Explanation</a><a href="#topics-partitions-consumer-groups-and-offsets-example">Code example</a><a href="#topics-partitions-consumer-groups-and-offsets-practice">Interview practice</a></nav>
 <figure><ol class="diagram" aria-label="Concept flow"><li>Producer key</li><li>Topic partition</li><li>Group consumer</li><li>Offset commit</li></ol></figure>
-<p>Kafka appends each record to a partition log and assigns its offset within that partition. Ordering is partition-scoped. Key events by an entity ID when its records must share a partition, and plan partition expansion carefully because common partitioners can remap keys when the partition count changes.</p><p>Consumers in one group share partition assignments. Different groups consume independently. A committed offset represents the next position to read on recovery. Parallel processing inside a partition must preserve required business ordering and advance commits only past completed contiguous work.</p>
-<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>orders partition 0: offset 40 -&gt; offset 41 -&gt; offset 42
+<h3 class="lesson-subheading" id="topics-partitions-consumer-groups-and-offsets-explanation">Explanation</h3><p>Kafka appends each record to a partition log and assigns its offset within that partition. Ordering is partition-scoped. Key events by an entity ID when its records must share a partition, and plan partition expansion carefully because common partitioners can remap keys when the partition count changes.</p><p>Consumers in one group share partition assignments. Different groups consume independently. A committed offset represents the next position to read on recovery. Parallel processing inside a partition must preserve required business ordering and advance commits only past completed contiguous work.</p>
+<div id="topics-partitions-consumer-groups-and-offsets-example" class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>orders partition 0: offset 40 -&gt; offset 41 -&gt; offset 42
 After processing offset 41, commit 42 as the next offset.</code></pre></div>
-<details><summary>What happens when there are six consumers and four partitions in a group?</summary><p>At most four consumers receive partition assignments for that topic. Extra consumers may remain idle.</p></details>
+<details id="topics-partitions-consumer-groups-and-offsets-practice"><summary>What happens when there are six consumers and four partitions in a group?</summary><p>At most four consumers receive partition assignments for that topic. Extra consumers may remain idle.</p></details>
 </article>
 <article id="producer-durability-and-replication" data-lesson>
-<h3><a href="#producer-durability-and-replication">Producer durability and replication</a></h3>
+<h3><a href="#producer-durability-and-replication">Producer durability and replication</a></h3><nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#producer-durability-and-replication-explanation">Explanation</a><a href="#producer-durability-and-replication-example">Code example</a><a href="#producer-durability-and-replication-practice">Interview practice</a></nav>
 <figure><ol class="diagram" aria-label="Concept flow"><li>Producer</li><li>Partition leader</li><li>In-sync replicas</li><li>Acknowledgement</li></ol></figure>
-<p>A partition leader handles writes while followers replicate the log. With acks=all, the leader waits for all current in-sync replicas. min.insync.replicas sets the minimum in-sync replica count required for writes using acks=all.</p><p>Using three replicas and a minimum of two in-sync replicas allows writes with one unavailable replica if the partition still has two in sync. Under further loss, writes fail to preserve the chosen durability policy. Producer idempotence helps prevent duplicates caused by supported producer retries.</p>
-<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>// Illustrative topic and producer settings
+<h3 class="lesson-subheading" id="producer-durability-and-replication-explanation">Explanation</h3><p>A partition leader handles writes while followers replicate the log. With acks=all, the leader waits for all current in-sync replicas. min.insync.replicas sets the minimum in-sync replica count required for writes using acks=all.</p><p>Using three replicas and a minimum of two in-sync replicas allows writes with one unavailable replica if the partition still has two in sync. Under further loss, writes fail to preserve the chosen durability policy. Producer idempotence helps prevent duplicates caused by supported producer retries.</p>
+<div id="producer-durability-and-replication-example" class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>// Illustrative topic and producer settings
 replication.factor=3
 min.insync.replicas=2
 acks=all
 enable.idempotence=true</code></pre></div>
-<details><summary>What does acks=all guarantee when only one replica is in sync?</summary><p>It can acknowledge with only one in-sync replica if the topic permits it. Configure min.insync.replicas to enforce the intended floor.</p></details>
+<details id="producer-durability-and-replication-practice"><summary>What does acks=all guarantee when only one replica is in sync?</summary><p>It can acknowledge with only one in-sync replica if the topic permits it. Configure min.insync.replicas to enforce the intended floor.</p></details>
 </article>
 <article id="consumer-recovery-and-exactly-once-boundaries" data-lesson>
-<h3><a href="#consumer-recovery-and-exactly-once-boundaries">Consumer recovery and exactly-once boundaries</a></h3>
+<h3><a href="#consumer-recovery-and-exactly-once-boundaries">Consumer recovery and exactly-once boundaries</a></h3><nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#consumer-recovery-and-exactly-once-boundaries-explanation">Explanation</a><a href="#consumer-recovery-and-exactly-once-boundaries-example">Code example</a><a href="#consumer-recovery-and-exactly-once-boundaries-practice">Interview practice</a></nav>
 <figure><ol class="diagram" aria-label="Concept flow"><li>Read</li><li>Apply effect</li><li>Commit offset</li><li>Resume</li></ol></figure>
-<p>Committing before processing risks skipping work after a crash. Committing after processing allows replay if the consumer crashes after the effect and before the commit. For a database effect, use a unique event ID and apply the business change in the same database transaction as the deduplication record.</p><p>Kafka transactions can make consumed offsets and produced Kafka records atomic for Kafka-to-Kafka processing. Downstream consumers use read_committed to read committed transactional records. External database writes remain outside that Kafka transaction.</p>
-<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>poll -&gt; begin DB transaction -&gt; insert unique event ID
+<h3 class="lesson-subheading" id="consumer-recovery-and-exactly-once-boundaries-explanation">Explanation</h3><p>Committing before processing risks skipping work after a crash. Committing after processing allows replay if the consumer crashes after the effect and before the commit. For a database effect, use a unique event ID and apply the business change in the same database transaction as the deduplication record.</p><p>Kafka transactions can make consumed offsets and produced Kafka records atomic for Kafka-to-Kafka processing. Downstream consumers use read_committed to read committed transactional records. External database writes remain outside that Kafka transaction.</p>
+<div id="consumer-recovery-and-exactly-once-boundaries-example" class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>poll -&gt; begin DB transaction -&gt; insert unique event ID
      -&gt; apply business update -&gt; commit DB -&gt; commit Kafka offset</code></pre></div>
-<details><summary>How do you verify consumer recovery?</summary><p>Kill the consumer after the database commit and before the offset commit. Restart, confirm replay and assert that the effect occurs once.</p></details>
+<details id="consumer-recovery-and-exactly-once-boundaries-practice"><summary>How do you verify consumer recovery?</summary><p>Kill the consumer after the database commit and before the offset commit. Restart, confirm replay and assert that the effect occurs once.</p></details>
 </article>
 </div>
 </div>

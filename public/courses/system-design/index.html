@@ -7,48 +7,50 @@
 <title>System Design | Java Materials</title>
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js" defer></script>
+<link rel="stylesheet" href="/assets/course-depth.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="frame top"><a class="brand" href="/"><b aria-hidden="true">J</b> Java Materials</a><nav aria-label="Main"><a href="/#topics">All courses</a></nav></div></header>
 <main id="main" class="frame">
 <section class="course-header"><a class="breadcrumb" href="/#topics">← All courses</a><h1>System Design</h1><p>Practice capacity estimates, request flows and consistency trade-offs.</p></section>
+<p class="depth-prompt"><a href="/courses/system-design/deep-dive.html"><strong>Open the illustrated implementation and design cases →</strong></a></p>
 <div class="course-layout">
 <nav class="sidebar" aria-label="Course topics"><h2>Course topics</h2><ul>
 <li><a href="#url-shortener">URL shortener</a></li>
 <li><a href="#payments-and-an-auditable-ledger">Payments and an auditable ledger</a></li>
 <li><a href="#notifications-and-asynchronous-fan-out">Notifications and asynchronous fan-out</a></li>
-</ul></nav>
+<li class="topic-group"><a href="/courses/system-design/deep-dive.html">Implementation deep dive ↗</a></li></ul></nav>
 <div class="course-content">
 
 <article id="url-shortener" data-lesson>
-<h3><a href="#url-shortener">URL shortener</a></h3>
+<h3><a href="#url-shortener">URL shortener</a></h3><nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#url-shortener-explanation">Explanation</a><a href="#url-shortener-example">Code example</a><a href="#url-shortener-practice">Interview practice</a></nav>
 <figure><ol class="diagram" aria-label="Concept flow"><li>Create link</li><li>Store by code</li><li>Cache lookup</li><li>Redirect</li></ol></figure>
-<p>Start by separating writes that allocate short codes from reads that resolve them. For 10 million redirects per day, the average is roughly 116 requests per second. A 10 times peak assumption raises the design target to about 1,160 redirects per second before headroom.</p><p>Make code unique using a database constraint and retry collisions for randomly generated codes. Cache by code and protect the store from stampedes. If links can expire or be revoked, choose cache TTLs and purge behavior around that requirement. A temporary redirect gives the service more control over future destination changes.</p>
-<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>POST /links {&quot;destination&quot;:&quot;https://example.org/article&quot;}
+<h3 class="lesson-subheading" id="url-shortener-explanation">Explanation</h3><p>Start by separating writes that allocate short codes from reads that resolve them. For 10 million redirects per day, the average is roughly 116 requests per second. A 10 times peak assumption raises the design target to about 1,160 redirects per second before headroom.</p><p>Make code unique using a database constraint and retry collisions for randomly generated codes. Cache by code and protect the store from stampedes. If links can expire or be revoked, choose cache TTLs and purge behavior around that requirement. A temporary redirect gives the service more control over future destination changes.</p>
+<div id="url-shortener-example" class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>POST /links {&quot;destination&quot;:&quot;https://example.org/article&quot;}
 201 {&quot;code&quot;:&quot;r7KaX2&quot;}
 
 GET /r/r7KaX2
 302 Location: https://example.org/article</code></pre></div>
-<details><summary>What happens when a viral link expires in cache?</summary><p>Many requests can load the same key simultaneously. Coalesce misses and decide whether serving stale data is acceptable under the revocation policy.</p></details>
+<details id="url-shortener-practice"><summary>What happens when a viral link expires in cache?</summary><p>Many requests can load the same key simultaneously. Coalesce misses and decide whether serving stale data is acceptable under the revocation policy.</p></details>
 </article>
 <article id="payments-and-an-auditable-ledger" data-lesson>
-<h3><a href="#payments-and-an-auditable-ledger">Payments and an auditable ledger</a></h3>
+<h3><a href="#payments-and-an-auditable-ledger">Payments and an auditable ledger</a></h3><nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#payments-and-an-auditable-ledger-explanation">Explanation</a><a href="#payments-and-an-auditable-ledger-example">Code example</a><a href="#payments-and-an-auditable-ledger-practice">Interview practice</a></nav>
 <figure><ol class="diagram" aria-label="Concept flow"><li>Idempotent request</li><li>Payment intent</li><li>Provider</li><li>Ledger and reconciliation</li></ol></figure>
-<p>Persist a payment intent keyed by client scope and idempotency key. Track an explicit pending state while contacting the provider. Repeating a key with the same request can return the existing intent. Reject reuse with different request parameters.</p><p>Treat webhooks as potentially duplicated and delayed. Authenticate them, deduplicate events and apply permitted state transitions. A double-entry ledger records balanced postings and makes corrections auditable through new entries. Reconcile provider settlement against local records to uncover missed or ambiguous events.</p>
-<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>POST /payments
+<h3 class="lesson-subheading" id="payments-and-an-auditable-ledger-explanation">Explanation</h3><p>Persist a payment intent keyed by client scope and idempotency key. Track an explicit pending state while contacting the provider. Repeating a key with the same request can return the existing intent. Reject reuse with different request parameters.</p><p>Treat webhooks as potentially duplicated and delayed. Authenticate them, deduplicate events and apply permitted state transitions. A double-entry ledger records balanced postings and makes corrections auditable through new entries. Reconcile provider settlement against local records to uncover missed or ambiguous events.</p>
+<div id="payments-and-an-auditable-ledger-example" class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>POST /payments
 Idempotency-Key: checkout-42-v1
 202 {&quot;paymentId&quot;:&quot;pay-42&quot;,&quot;status&quot;:&quot;PENDING&quot;}
 GET /payments/pay-42</code></pre></div>
-<details><summary>What should you return after a timed-out provider call?</summary><p>A pending representation with a status endpoint or a retry-safe response contract. Resolve the true outcome before recording a definitive failure or sending a second charge.</p></details>
+<details id="payments-and-an-auditable-ledger-practice"><summary>What should you return after a timed-out provider call?</summary><p>A pending representation with a status endpoint or a retry-safe response contract. Resolve the true outcome before recording a definitive failure or sending a second charge.</p></details>
 </article>
 <article id="notifications-and-asynchronous-fan-out" data-lesson>
-<h3><a href="#notifications-and-asynchronous-fan-out">Notifications and asynchronous fan-out</a></h3>
+<h3><a href="#notifications-and-asynchronous-fan-out">Notifications and asynchronous fan-out</a></h3><nav class="lesson-subtopics" aria-label="Lesson subtopics"><a href="#notifications-and-asynchronous-fan-out-explanation">Explanation</a><a href="#notifications-and-asynchronous-fan-out-example">Code example</a><a href="#notifications-and-asynchronous-fan-out-practice">Interview practice</a></nav>
 <figure><ol class="diagram" aria-label="Concept flow"><li>Business event</li><li>Preferences</li><li>Channel queues</li><li>Providers</li></ol></figure>
-<p>Separate notification intent from provider delivery. Resolve consent, channel preferences and templates. Use per-channel queues and rate limits so a slow email provider cannot consume SMS capacity. Track individual delivery attempts with a stable ID.</p><p>Queue age is often more useful than queue depth because it expresses user-facing delay. Classify transient provider errors for bounded retry, and route permanently failed jobs to a reviewed queue. Suppress duplicate attempts where provider semantics allow and measure delivery outcomes independently from broker acknowledgements.</p>
-<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>Delivery key = eventId + recipientId + channel
+<h3 class="lesson-subheading" id="notifications-and-asynchronous-fan-out-explanation">Explanation</h3><p>Separate notification intent from provider delivery. Resolve consent, channel preferences and templates. Use per-channel queues and rate limits so a slow email provider cannot consume SMS capacity. Track individual delivery attempts with a stable ID.</p><p>Queue age is often more useful than queue depth because it expresses user-facing delay. Classify transient provider errors for bounded retry, and route permanently failed jobs to a reviewed queue. Suppress duplicate attempts where provider semantics allow and measure delivery outcomes independently from broker acknowledgements.</p>
+<div id="notifications-and-asynchronous-fan-out-example" class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>Delivery key = eventId + recipientId + channel
 States = SCHEDULED, SENT, RETRYABLE, FAILED, SUPPRESSED</code></pre></div>
-<details><summary>How do you avoid sending a notification after consent was withdrawn?</summary><p>Define the consent cutoff, recheck eligibility near dispatch where needed and audit the decision per delivery.</p></details>
+<details id="notifications-and-asynchronous-fan-out-practice"><summary>How do you avoid sending a notification after consent was withdrawn?</summary><p>Define the consent cutoff, recheck eligibility near dispatch where needed and audit the decision per delivery.</p></details>
 </article>
 </div>
 </div>

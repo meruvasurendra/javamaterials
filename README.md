@@ -26,7 +26,7 @@ Run `python3 -m http.server 8000 --directory public` and open http://localhost:8
 
 ## Course modules
 
-The homepage course catalog lives in `public/index.html`. Each course has its own page in `public/courses/<course>/index.html`. Edit the page for the technology you are working on. Each page contains its own lesson content and topic sidebar. Keep a lesson’s `id` and its sidebar link in sync.
+The homepage course catalog lives in `public/index.html`. Each course has its own page in `public/courses/<course>/index.html`. Edit the page for the technology you are working on. Each page contains its own lesson content and topic sidebar. Most modules also have a separate `deep-dive.html` with implementation and design cases. Keep a lesson’s `id` and its sidebar link in sync.
 
 | Module | Path within `public/courses/` |
 | --- | --- |
@@ -34,7 +34,7 @@ The homepage course catalog lives in `public/index.html`. Each course has its ow
 | Spring and Spring Boot | `spring/` |
 | Microservices and system design | `microservices/`, `system-design/` |
 | Messaging | `kafka/`, `rabbitmq/` |
-| Databases | `sql/`, `nosql/` |
+| Databases and persistence | `sql/`, `nosql/`, `hibernate/`, `mongodb/` |
 | ReactJS | `reactjs/` |
 | Full-stack preparation | `full-stack-preparation/` |
 | Spring AI 2.1.0 | `spring-ai/` |
