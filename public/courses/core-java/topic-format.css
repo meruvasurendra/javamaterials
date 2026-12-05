@@ -1,0 +1,8 @@
+.core-format-part{margin:12px 0;padding-top:10px;border-top:1px solid var(--edge)}
+.core-format-part>h3{color:#d9e9f8;font-size:.98rem;margin:0 0 7px}
+.core-format-part p{margin-bottom:8px}
+.core-format-part details{margin-top:5px}
+.core-visual{background:#f9fbfe;border:1px solid #516b80;border-radius:10px;overflow:hidden}
+.core-visual-pan{overflow-x:auto;overscroll-behavior-inline:contain}
+.core-visual-pan svg{display:block;width:100%;height:auto;min-width:540px}
+.core-visual figcaption{background:#192635;color:#e2edf8;padding:8px 12px;font-size:.84rem}
