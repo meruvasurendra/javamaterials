@@ -36,8 +36,9 @@ The homepage course catalog lives in `public/index.html`. Each course has its ow
 | Messaging | `kafka/`, `rabbitmq/` |
 | Databases | `sql/`, `nosql/` |
 | ReactJS | `reactjs/` |
+| Full-stack preparation and Spring AI | `full-stack-preparation/` |
 | Data structures and LeetCode | `data-structures/` |
 
-Shared styling, lesson search behavior, sidebar highlighting and copy buttons live in `public/assets/`. When adding, renaming or moving a lesson, update its sidebar entry and the corresponding search entry in the homepage. Keep shared assets free of course-specific lesson content. The legacy `public/dsa.html` link forwards to the data structures course.
+Shared styling, lesson search behavior, sidebar highlighting and copy buttons live in `public/assets/`. Illustrated release and preparation lessons use `public/assets/release-lessons.css`. When adding, renaming or moving a lesson, update its sidebar entry and the corresponding search entry in the homepage. Keep shared assets free of course-specific lesson content. The legacy `public/dsa.html` link forwards to the data structures course.
 
 Code blocks are teaching examples. Unless a block includes the surrounding application, add the usual imports, dependencies and application context before running it.
