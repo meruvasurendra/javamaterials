@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Learn Core Java, Java 8 and 17, Spring Boot, microservices, system design, Kafka, RabbitMQ, SQL and NoSQL with diagrams and interview examples.">
+<meta name="description" content="Learn Core Java, Java 8, 17 and 21, ReactJS, Spring Boot, microservices, system design, Kafka, RabbitMQ, SQL and NoSQL with diagrams and interview examples.">
 <title>Java Materials | Java & Backend Engineering</title>
 <style>
 :root{color-scheme:dark;--bg:#111315;--panel:#191c20;--edge:#333840;--text:#f5f4ef;--muted:#adb6bd;--accent:#e9ad76;--green:#9adabc}
@@ -14,11 +14,23 @@
 @media(max-width:760px){.frame{padding-inline:18px}.hero{grid-template-columns:1fr;gap:24px;padding-block:48px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-head{align-items:start;flex-direction:column;gap:8px}}
 @media(max-width:490px){.grid{grid-template-columns:1fr}.top nav{gap:10px}.diagram{flex-direction:column;gap:20px}.diagram li:not(:last-child)::after{content:"↓";right:auto;bottom:-19px}article{padding:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.visual{border:1px solid #44423d;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at top left,#30313b,#141a1d 65%)}
+.visual ol,.visual ul{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:22px;list-style:none;padding:16px;margin:0}
+.visual li{position:relative;border:1px solid #5d5364;border-radius:8px;background:#26232e;padding:11px;min-width:0}
+.visual li strong,.visual li span{display:block}.visual li strong{font-size:.91rem;line-height:1.35;color:#f6dfbd}.visual li span{font-size:.8rem;line-height:1.45;color:#d4cddc;margin-top:5px}
+.visual li:nth-child(even){background:#20312e;border-color:#4c7065}.visual li:nth-child(even) strong{color:#c4f2db}
+.visual.flow li:not(:last-child)::after,.visual.cycle li:not(:last-child)::after{content:"→";position:absolute;right:-19px;top:calc(50% - .8em);color:#e9ad76}
+.visual.cycle li:last-child::after{content:"↺";position:absolute;right:5px;bottom:1px;color:#e9ad76}
+.visual figcaption{padding:9px 16px;border-top:1px solid #44423d;color:#d4dadd;font-size:.86rem}
+.visual.branch ul{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:12px}.visual.branch li:first-child{grid-column:1/-1;justify-self:center;width:min(100%,320px);text-align:center}.visual.branch li:not(:first-child){text-align:center;background:#20312e;border-color:#4c7065}.visual.branch li:not(:first-child)::before{content:"↑";display:block;color:#e9ad76}
+@media(max-width:640px){.visual.flow ol,.visual.cycle ol{grid-auto-flow:row;gap:19px}.visual.flow li:not(:last-child)::after,.visual.cycle li:not(:last-child)::after{content:"↓";top:auto;bottom:-23px;right:calc(50% - 4px)}}
+@media(max-width:430px){.top{flex-wrap:wrap;padding-block:12px}.top nav{margin-left:auto}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><div class="frame top"><a class="brand" href="./"><b aria-hidden="true">J</b> Java Materials</a><nav aria-label="Main"><a href="#topics">Topics</a><a href="#lessons">Lessons</a></nav></div></header>
+<header><div class="frame top"><a class="brand" href="./"><b aria-hidden="true">J</b> Java Materials</a><nav aria-label="Main"><a href="#topics">Topics</a><a href="#lessons">Lessons</a><a href="#reactjs">ReactJS</a></nav></div></header>
 <main class="frame" id="main">
 <section class="hero"><div><span class="eyebrow">Java &amp; Backend Engineering</span><h1>Java Materials<span>.</span></h1><p class="lead">Study how Java and backend systems work, from class loading to distributed transactions. Follow diagrams, read code, and practice explaining your decisions.</p><a class="cta" href="#topics">Explore topics <span aria-hidden="true">↓</span></a></div>
 <div class="terminal"><div class="terminal-top">Java 8 · groupingBy and counting</div><pre><code>items.stream()
@@ -28,11 +40,11 @@
      ));
 
 // {Pen=2, Eraser=1}</code></pre></div></section>
-<section class="catalog" id="topics"><div class="catalog-head"><div><h2>Explore the curriculum</h2><p>10 topics · 44 lessons</p></div><div id="search-box" hidden><label for="search">Search lessons</label><input id="search" type="search" placeholder="Try outbox or JVM" aria-controls="lessons"></div></div><div class="grid"><a class="card" href="#core-java"><span class="icon" aria-hidden="true">{}</span><span class="arrow" aria-hidden="true">↗</span><h3>Core Java</h3><p>From source code and objects to concurrency and JVM diagnostics.</p><small>15 lessons</small></a><a class="card" href="#java-8"><span class="icon" aria-hidden="true">λ</span><span class="arrow" aria-hidden="true">↗</span><h3>Java 8</h3><p>Functional programming, collection pipelines and modern date/time APIs.</p><small>4 lessons</small></a><a class="card" href="#java-17"><span class="icon" aria-hidden="true">17</span><span class="arrow" aria-hidden="true">↗</span><h3>Java 17</h3><p>Language changes available on 17, migration considerations and JVM features.</p><small>3 lessons</small></a><a class="card" href="#spring"><span class="icon" aria-hidden="true">↗</span><span class="arrow" aria-hidden="true">↗</span><h3>Spring &amp; Spring Boot</h3><p>Bean lifecycles, configuration, HTTP APIs, transactions and operations.</p><small>4 lessons</small></a><a class="card" href="#microservices"><span class="icon" aria-hidden="true">⇄</span><span class="arrow" aria-hidden="true">↗</span><h3>Microservices Patterns</h3><p>Reliable cross-service operations and failure containment.</p><small>4 lessons</small></a><a class="card" href="#system-design"><span class="icon" aria-hidden="true">◇</span><span class="arrow" aria-hidden="true">↗</span><h3>System Design</h3><p>Practice capacity estimates, request flows and consistency trade-offs.</p><small>3 lessons</small></a><a class="card" href="#kafka"><span class="icon" aria-hidden="true">▤</span><span class="arrow" aria-hidden="true">↗</span><h3>Kafka</h3><p>Partitioned logs, delivery guarantees and production diagnostics.</p><small>3 lessons</small></a><a class="card" href="#rabbitmq"><span class="icon" aria-hidden="true">⇢</span><span class="arrow" aria-hidden="true">↗</span><h3>RabbitMQ</h3><p>Routing, delivery acknowledgements and work queues.</p><small>2 lessons</small></a><a class="card" href="#sql"><span class="icon" aria-hidden="true">▦</span><span class="arrow" aria-hidden="true">↗</span><h3>SQL</h3><p>Relational modeling, query design and transactional correctness.</p><small>3 lessons</small></a><a class="card" href="#nosql"><span class="icon" aria-hidden="true">◫</span><span class="arrow" aria-hidden="true">↗</span><h3>NoSQL</h3><p>Model for access patterns across documents, caches and distributed tables.</p><small>3 lessons</small></a></div></section>
+<section class="catalog" id="topics"><div class="catalog-head"><div><h2>Explore the curriculum</h2><p>12 topics · 63 lessons</p></div><div id="search-box" hidden><label for="search">Search lessons</label><input id="search" type="search" placeholder="Try outbox or JVM" aria-controls="lessons"></div></div><div class="grid"><a class="card" href="#core-java"><span class="icon" aria-hidden="true">{}</span><span class="arrow" aria-hidden="true">↗</span><h3>Core Java</h3><p>From source code and objects to concurrency and JVM diagnostics.</p><small>21 lessons</small></a><a class="card" href="#java-8"><span class="icon" aria-hidden="true">λ</span><span class="arrow" aria-hidden="true">↗</span><h3>Java 8</h3><p>Functional programming, collection pipelines and modern date/time APIs.</p><small>4 lessons</small></a><a class="card" href="#java-17"><span class="icon" aria-hidden="true">17</span><span class="arrow" aria-hidden="true">↗</span><h3>Java 17</h3><p>Language changes available on 17, migration considerations and JVM features.</p><small>5 lessons</small></a><a class="card" href="#java-21"><span class="icon" aria-hidden="true">21</span><span class="arrow" aria-hidden="true">↗</span><h3>Java 21</h3><p>Virtual threads and Java 21 language and collection features.</p><small>3 lessons</small></a><a class="card" href="#spring"><span class="icon" aria-hidden="true">↗</span><span class="arrow" aria-hidden="true">↗</span><h3>Spring &amp; Spring Boot</h3><p>Bean lifecycles, configuration, HTTP APIs, transactions and operations.</p><small>4 lessons</small></a><a class="card" href="#microservices"><span class="icon" aria-hidden="true">⇄</span><span class="arrow" aria-hidden="true">↗</span><h3>Microservices Patterns</h3><p>Reliable cross-service operations and failure containment.</p><small>4 lessons</small></a><a class="card" href="#system-design"><span class="icon" aria-hidden="true">◇</span><span class="arrow" aria-hidden="true">↗</span><h3>System Design</h3><p>Practice capacity estimates, request flows and consistency trade-offs.</p><small>3 lessons</small></a><a class="card" href="#kafka"><span class="icon" aria-hidden="true">▤</span><span class="arrow" aria-hidden="true">↗</span><h3>Kafka</h3><p>Partitioned logs, delivery guarantees and production diagnostics.</p><small>3 lessons</small></a><a class="card" href="#rabbitmq"><span class="icon" aria-hidden="true">⇢</span><span class="arrow" aria-hidden="true">↗</span><h3>RabbitMQ</h3><p>Routing, delivery acknowledgements and work queues.</p><small>2 lessons</small></a><a class="card" href="#sql"><span class="icon" aria-hidden="true">▦</span><span class="arrow" aria-hidden="true">↗</span><h3>SQL</h3><p>Relational modeling, query design and transactional correctness.</p><small>3 lessons</small></a><a class="card" href="#nosql"><span class="icon" aria-hidden="true">◫</span><span class="arrow" aria-hidden="true">↗</span><h3>NoSQL</h3><p>Model for access patterns across documents, caches and distributed tables.</p><small>3 lessons</small></a><a class="card" href="#reactjs"><span class="icon" aria-hidden="true">⚛</span><span class="arrow" aria-hidden="true">↗</span><h3>ReactJS</h3><p>Build and debug React frontends that consume Spring Boot APIs.</p><small>8 lessons</small></a></div></section>
 <div class="reader" id="lessons"><p id="search-status" role="status" hidden></p><section class="track" id="core-java"><h2>Core Java</h2><p class="track-intro">From source code and objects to concurrency and JVM diagnostics.</p>
 <article id="jdk-bytecode-and-class-loading" data-lesson>
 <h3><a href="#jdk-bytecode-and-class-loading">JDK, bytecode and class loading</a></h3>
-<figure><ol class="diagram" aria-label="Concept flow"><li>Java source</li><li>javac</li><li>Class file</li><li>JVM</li></ol></figure>
+<figure class="visual flow"><ol aria-label="Concept diagram"><li><strong>Java source</strong><span>Hello.java</span></li><li><strong>javac</strong><span>Compiles and type-checks</span></li><li><strong>Class file</strong><span>Portable bytecode</span></li><li><strong>JVM</strong><span>Loads, links and initializes</span></li></ol><figcaption>The JIT can compile frequently executed methods to native instructions at runtime.</figcaption></figure>
 <p>The JDK provides the compiler and other development tools. javac checks source code against the Java language rules and emits bytecode. At runtime a class loader locates a class definition. Linking verifies bytecode, prepares static storage and resolves symbolic references, potentially lazily. Initialization executes static field initializers and static blocks before active use, such as invoking a static method.</p><p>A class is identified by its binary name and defining class loader. Two loaders can define classes with the same name and still produce incompatible types. The JVM may interpret bytecode and compile hot methods to machine code. Use javap -c to inspect bytecode and -Xlog:class+load=info on modern JDKs to trace class loading.</p>
 <div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>javac -d out Hello.java
 javap -c -classpath out Hello
@@ -138,7 +150,7 @@ System.out.println(pending.removeFirst()); // order-1</code></pre></div>
 </article>
 <article id="threads-and-the-java-memory-model" data-lesson>
 <h3><a href="#threads-and-the-java-memory-model">Threads and the Java Memory Model</a></h3>
-<figure><ol class="diagram" aria-label="Concept flow"><li>Thread A writes</li><li>Happens-before edge</li><li>Thread B reads</li></ol></figure>
+<figure class="visual flow"><ol aria-label="Concept diagram"><li><strong>Thread A writes</strong><span>Update shared data before release</span></li><li><strong>Happens-before edge</strong><span>For example, unlock then lock the same monitor</span></li><li><strong>Thread B reads</strong><span>Read after acquiring the monitor</span></li></ol><figcaption>Visibility comes from ordering the accesses through the same synchronization mechanism.</figcaption></figure>
 <p>Threads share heap objects and have separate call stacks. A data race occurs when conflicting accesses to the same location, including a write, lack a happens-before ordering. Synchronization establishes visibility and ordering through edges such as monitor unlock to a subsequent lock on the same monitor, or volatile write to a subsequent read of that field.</p><p>Volatile makes individual accesses visible under the memory model but count++ still reads, increments and writes separately. AtomicInteger provides atomic increments. Use a lock when a compound invariant spans multiple fields. Avoid holding a shared lock while waiting on a remote dependency.</p>
 <div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>var counter = new java.util.concurrent.atomic.AtomicInteger();
 Runnable request = () -&gt; counter.incrementAndGet();</code></pre></div>
@@ -185,6 +197,69 @@ jcmd PID JFR.start name=profile duration=60s filename=profile.jfr</code></pre></
 <div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>enum PaymentState { PENDING, CAPTURED, REFUNDED }
 var completed = java.util.EnumSet.of(PaymentState.CAPTURED, PaymentState.REFUNDED);</code></pre></div>
 <details><summary>Why might a non-static inner listener retain an entire service?</summary><p>The listener instance can reference the enclosing service. A registry that retains the listener can thereby keep the service reachable.</p></details>
+</article>
+<article id="jvm-memory-through-a-method-call" data-lesson>
+<h3><a href="#jvm-memory-through-a-method-call">JVM memory through a method call</a></h3>
+<figure class="visual flow"><ol aria-label="Concept diagram"><li><strong>main frame</strong><span>main holds the caller’s locals</span></li><li><strong>Method frame</strong><span>createOrder has its own locals</span></li><li><strong>Heap object</strong><span>Order(42) is referenced by order</span></li><li><strong>Return to caller</strong><span>main receives the reference</span></li></ol><figcaption>The method frame is popped on return. The object can remain reachable from the caller.</figcaption></figure>
+<p>Imagine main calls createOrder(42). The JVM pushes a new frame for createOrder. The frame holds local values and temporary operands. The int argument is copied into the new frame. A newly constructed Order is represented as a heap object, and the local variable holds a reference to it. Returning that reference lets the caller keep the object reachable after the method frame is removed.</p><p>The reference and the object have different lifetimes. Recursion can exhaust a thread’s stack through excessive frames. Retaining too many Orders can exhaust the heap even with shallow stacks. Start with the actual exception and inspect the corresponding evidence: repeating stack frames for recursion and retained objects and GC roots for heap growth.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>record Order(long id) {}
+static Order createOrder(long id) {
+    var order = new Order(id);
+    return order;
+}</code></pre></div>
+<details><summary>An Order is returned from a method. Can it be collected as soon as that method returns?</summary><p>It remains reachable while a live reference can access it. Returning removes the method’s frame, but the caller receives a copy of the reference value.</p></details>
+</article>
+<article id="hashmap-collisions-resizing-and-key-design" data-lesson>
+<h3><a href="#hashmap-collisions-resizing-and-key-design">HashMap collisions, resizing and key design</a></h3>
+<figure class="visual flow"><ol aria-label="Concept diagram"><li><strong>Key hash</strong><span>Hash comes from the lookup key</span></li><li><strong>Bucket selection</strong><span>The current table size narrows the search</span></li><li><strong>Probe matching keys</strong><span>Distinct keys can share a bucket</span></li><li><strong>Entry lookup</strong><span>A matching key returns its value</span></li></ol><figcaption>Two keys with the same hash can still be unequal. Equality decides whether they represent the same map key.</figcaption></figure>
+<p>Two distinct keys can land in the same bucket. HashMap compares candidate keys using their hash and equality, so collisions do not merge different keys. In OpenJDK, a sufficiently large collision bin can convert to a tree when the table is large enough. This is an implementation detail; design keys with a stable, well-distributed hash and test against the public Map contract.</p><p>When the map grows beyond its resize threshold, operations can incur the cost of expanding its internal table and redistributing entries. Pre-size a map for a known large input only after considering memory and the target JDK. If a lookup key uses a mutable collection in equals and hashCode, changing that collection can make an existing mapping unreachable by normal lookup.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>record CustomerKey(String tenant, long id) {}
+var cache = new java.util.HashMap&lt;CustomerKey, String&gt;();
+cache.put(new CustomerKey(&quot;north&quot;, 42), &quot;Active&quot;);
+System.out.println(cache.get(new CustomerKey(&quot;north&quot;, 42))); // Active</code></pre></div>
+<details><summary>How would you test a custom key before using it in a cache?</summary><p>Create separate instances that should be equal, verify equal hashes and lookup using either instance, then verify changes to original mutable inputs cannot alter the key.</p></details>
+</article>
+<article id="concurrenthashmap-and-atomic-updates" data-lesson>
+<h3><a href="#concurrenthashmap-and-atomic-updates">ConcurrentHashMap and atomic updates</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Incoming event</li><li>Per-key computation</li><li>Published value</li></ol></figure>
+<p>ConcurrentHashMap supports concurrent access, but a sequence such as get followed by put still leaves a race. Use merge, compute or putIfAbsent when the whole decision concerns one key. Keep remapping functions short and avoid remote calls while computing a map update. ConcurrentHashMap rejects null keys and values, so null from get represents absence.</p><p>An invariant spanning multiple keys needs a wider coordination mechanism. The success of a per-key update says nothing about a concurrent update to a second key. A concurrent map also lives inside one process. For cross-instance uniqueness, use a database constraint or another shared authority.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>var counts = new java.util.concurrent.ConcurrentHashMap&lt;String, Long&gt;();
+counts.merge(&quot;order.created&quot;, 1L, Long::sum);</code></pre></div>
+<details><summary>Why does a concurrent map still lose increments with get and put?</summary><p>Two callers can read the same old count and each write the same next value. A single merge operation performs the update atomically for that key.</p></details>
+</article>
+<article id="locks-deadlocks-and-lock-ordering" data-lesson>
+<h3><a href="#locks-deadlocks-and-lock-ordering">Locks, deadlocks and lock ordering</a></h3>
+<figure class="visual cycle"><ol aria-label="Concept diagram"><li><strong>Thread one holds A</strong><span>A is already acquired</span></li><li><strong>Waits for lock B</strong><span>Thread one cannot continue</span></li><li><strong>Thread two holds B</strong><span>B is already acquired</span></li><li><strong>Waits for lock A</strong><span>Thread two cannot continue</span></li></ol><figcaption>The last wait points back to the first holder. Both threads acquiring A before B breaks this cycle.</figcaption></figure>
+<p>A monitor can serialize access to shared mutable state and establish visibility between threads. ReentrantLock offers explicit features such as interruptible acquisition and timed tryLock. Always release an acquired explicit lock in a finally block. Keep critical sections small and place blocking network work outside shared locks.</p><p>Deadlock occurs when threads wait in a cycle. For multiple account locks in a transfer, establish a consistent global acquisition order, such as ascending account ID, and handle source and destination equality. Capture a thread dump during a hang to distinguish a lock cycle from ordinary contention or waiting on I/O.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>lock.lock();
+try {
+    balance = Math.addExact(balance, amount);
+} finally {
+    lock.unlock();
+}</code></pre></div>
+<details><summary>What happens if two methods protect the same fields using different monitor objects?</summary><p>The methods can execute concurrently because they acquire different locks. Protect all accesses to the invariant with a consistent synchronization strategy.</p></details>
+</article>
+<article id="completablefuture-composition-and-failure-budgets" data-lesson>
+<h3><a href="#completablefuture-composition-and-failure-budgets">CompletableFuture composition and failure budgets</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Start independent reads</li><li>Combine results</li><li>Apply deadline</li><li>Surface failure</li></ol></figure>
+<p>thenApply maps a completed value. thenCompose chains a second operation that already returns a future, avoiding a nested future. thenCombine joins independently started work. Choose an explicit executor for blocking I/O and limit concurrency to protect downstream capacity.</p><p>orTimeout was added in Java 9. It can complete the future exceptionally without stopping an underlying network call. Configure connection and request timeouts at the client layer and decide when a partial result is acceptable. Test timeout, dependency errors and successful combinations independently.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>CompletableFuture&lt;Profile&gt; profile = CompletableFuture.supplyAsync(users::load, ioPool);
+CompletableFuture&lt;Balance&gt; balance = CompletableFuture.supplyAsync(wallet::load, ioPool);
+var summary = profile.thenCombine(balance, AccountSummary::new)
+    .orTimeout(800, java.util.concurrent.TimeUnit.MILLISECONDS);</code></pre></div>
+<details><summary>How do you prevent a timed-out request from permanently occupying a worker thread?</summary><p>Set time limits on the blocking client operation itself. Bound executor capacity and propagate cancellation only where the underlying task supports it.</p></details>
+</article>
+<article id="jdbc-transactions-and-connection-pooling" data-lesson>
+<h3><a href="#jdbc-transactions-and-connection-pooling">JDBC transactions and connection pooling</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Borrow connection</li><li>Bind parameters</li><li>Update rows</li><li>Commit and return connection</li></ol></figure>
+<p>A JDBC connection owns its transaction context. Disable auto-commit when several statements must commit together. Use prepared statements to bind values and inspect affected row counts for conditional updates. Try-with-resources closes statements and returns pooled connections when the connection is closed.</p><p>A connection pool limits how much work reaches the database at once. Pool acquisition delay, query duration and transaction duration answer different questions. A full pool can signal slow queries or long-held transactions. Increasing pool size can worsen contention, so measure before changing it.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>try (var connection = dataSource.getConnection();
+     var update = connection.prepareStatement(
+         &quot;UPDATE inventory SET stock = stock - 1 WHERE id = ? AND stock &gt; 0&quot;)) {
+    update.setLong(1, sku);
+    boolean reserved = update.executeUpdate() == 1;
+}</code></pre></div>
+<details><summary>An update returned zero rows. Should the application report success?</summary><p>Only if its business contract permits a no-op. For a conditional stock decrement, zero rows means the reservation failed.</p></details>
 </article></section><section class="track" id="java-8"><h2>Java 8</h2><p class="track-intro">Functional programming, collection pipelines and modern date/time APIs.</p>
 <article id="lambdas-and-functional-interfaces" data-lesson>
 <h3><a href="#lambdas-and-functional-interfaces">Lambdas and functional interfaces</a></h3>
@@ -196,7 +271,7 @@ System.out.println(key.apply(&quot;Pen&quot;)); // Pen</code></pre></div>
 </article>
 <article id="streams-groupingby-and-counting" data-lesson>
 <h3><a href="#streams-groupingby-and-counting">Streams, groupingBy and counting</a></h3>
-<figure><ol class="diagram" aria-label="Concept flow"><li>Pen, Eraser, Pen</li><li>Identity classifier</li><li>Group by key</li><li>Pen 2, Eraser 1</li></ol></figure>
+<figure class="visual flow"><ol aria-label="Concept diagram"><li><strong>Pen, Eraser, Pen</strong><span>Traverse the list in encounter order</span></li><li><strong>Identity classifier</strong><span>Pen → Pen · Eraser → Eraser</span></li><li><strong>Group by key</strong><span>Pen → [Pen, Pen] · Eraser → [Eraser]</span></li><li><strong>Pen 2, Eraser 1</strong><span>One Long count per distinct key</span></li></ol><figcaption>The grouped lists illustrate membership. The counting collector accumulates counts without materializing those lists.</figcaption></figure>
 <p>A stream pipeline has a source, intermediate operations and a terminal operation. Filter and map are lazy; a terminal operation triggers traversal. For groupingBy(Function.identity(), counting()), the classifier uses each element as its own key, and the downstream collector maintains the count for that key.</p><p>The source list stays intact. A stream cannot be reused after a terminal operation. Avoid side effects in intermediate stages, and use a map supplier when the contract requires a specific map implementation. With a sequential ordered stream, LinkedHashMap keeps the first occurrence order of groups.</p>
 <div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>import java.util.*;
 import java.util.function.Function;
@@ -231,7 +306,7 @@ java.time.Instant now = java.time.Instant.now(clock);</code></pre></div>
 </article></section><section class="track" id="java-17"><h2>Java 17</h2><p class="track-intro">Language changes available on 17, migration considerations and JVM features.</p>
 <article id="records-and-sealed-hierarchies" data-lesson>
 <h3><a href="#records-and-sealed-hierarchies">Records and sealed hierarchies</a></h3>
-<figure><ol class="diagram" aria-label="Concept flow"><li>Sealed result</li><li>Success record</li><li>Failure record</li></ol></figure>
+<figure class="visual branch"><ul aria-label="Concept diagram"><li><strong>Sealed result</strong><span>Result controls its permitted subtypes</span></li><li><strong>Success record</strong><span>Success carries the order ID</span></li><li><strong>Failure record</strong><span>Failure carries the reason</span></li></ul><figcaption>Success and Failure are sibling records. Each implements Result directly.</figcaption></figure>
 <p>Records generate accessors, a canonical constructor, equals, hashCode and toString around declared components. A compact constructor validates or normalizes incoming components before assignment. Immutability is shallow, so copy mutable inputs where required. Records became final in Java 16.</p><p>Sealed types became final in Java 17. They constrain direct subtypes, which must be final, sealed or non-sealed, with records implicitly final. In a named module permitted types must be in the same module. In an unnamed module they must be in the same package.</p>
 <div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>sealed interface Result permits Success, Failure {}
 record Success(long orderId) implements Result {}
@@ -262,6 +337,65 @@ record Failure(String reason) implements Result {}</code></pre></div>
 javac --release 17 Example.java
 java -version</code></pre></div>
 <details><summary>An old library reflects into java.base and fails on 17. What would you do?</summary><p>Upgrade to a supported implementation and isolate the failing call in a test. A narrowly scoped --add-opens can be a temporary migration bridge.</p></details>
+</article>
+<article id="record-constructors-and-defensive-copying" data-lesson>
+<h3><a href="#record-constructors-and-defensive-copying">Record constructors and defensive copying</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Caller owns mutable list</li><li>Compact constructor validates</li><li>Copy components</li><li>Expose unmodifiable list</li></ol></figure>
+<p>The compiler assigns record components after the body of a compact constructor. Reassigning a constructor parameter replaces the value assigned to the corresponding field. Normalization and validation therefore fit inside the constructor body without repeating every field assignment.</p><p>List.copyOf protects the list structure and rejects null elements. It shares the element references, so mutable elements still need their own copying policy. This distinction matters when records serve as map keys or represent values that must remain stable after construction.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>record Basket(java.util.List&lt;String&gt; items) {
+    Basket {
+        items = java.util.List.copyOf(items);
+    }
+}</code></pre></div>
+<details><summary>Can a record accessor expose something mutable?</summary><p>Yes. A record’s fields are final, but a component can refer to a mutable object. Copy mutable inputs and choose what the accessor should expose.</p></details>
+</article>
+<article id="text-blocks-and-string-layout" data-lesson>
+<h3><a href="#text-blocks-and-string-layout">Text blocks and string layout</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Opening delimiter</li><li>Strip incidental indentation</li><li>Process escapes</li><li>Build a String</li></ol></figure>
+<p>A text block is a String literal suited to JSON, SQL and other multiline text. The opening delimiter must be followed by a line terminator after any optional whitespace. The compiler normalizes line terminators and removes incidental indentation. A closing delimiter on its own line normally leaves a terminating newline before it.</p><p>A text block still supports escapes. A trailing backslash can continue a line and suppress its newline. Text blocks are available in Java 17 and became final in Java 15. SQL inside a text block still needs bound parameters for external values.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>String sql = &quot;&quot;&quot;
+    SELECT id, status
+    FROM orders
+    WHERE customer_id = ?
+    &quot;&quot;&quot;;
+System.out.println(sql.endsWith(&quot;\n&quot;)); // true</code></pre></div>
+<details><summary>How can you check whether a text block contains a final newline?</summary><p>Inspect endsWith(&quot;\n&quot;) or assert the exact string in a unit test. The closing delimiter placement controls whether the final line ends with a newline.</p></details>
+</article></section><section class="track" id="java-21"><h2>Java 21</h2><p class="track-intro">Virtual threads and Java 21 language and collection features.</p>
+<article id="virtual-threads-carriers-and-capacity-limits" data-lesson>
+<h3><a href="#virtual-threads-carriers-and-capacity-limits">Virtual threads, carriers and capacity limits</a></h3>
+<figure class="visual flow"><ol aria-label="Concept diagram"><li><strong>Request virtual thread</strong><span>The task owns a virtual thread</span></li><li><strong>Mount on carrier</strong><span>The platform carrier runs its Java code</span></li><li><strong>Unmount on supported wait</strong><span>The carrier can run another ready thread</span></li><li><strong>Resume on carrier</strong><span>A carrier runs the ready task again</span></li></ol><figcaption>Mounting can happen on a different carrier after the wait. The virtual thread still represents the same request.</figcaption></figure>
+<p>Java 21 finalizes virtual threads. A virtual thread runs Java code while mounted on a platform thread called a carrier. For supported blocking operations, the virtual thread can unmount while waiting. The runtime can use the carrier for other work and later mount the ready virtual thread again, potentially on a different carrier.</p><p>Virtual threads improve throughput for workloads with many concurrent waits. CPU-bound work still competes for cores. Limit database or HTTP concurrency independently using a connection pool or semaphore. In Java 21, blocking while pinned, for example inside some synchronized regions, can tie up a carrier. Compare request latency and dependency saturation under representative load.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>try (var executor = java.util.concurrent.Executors.newVirtualThreadPerTaskExecutor()) {
+    var response = executor.submit(() -&gt; inventoryClient.find(&quot;SKU-42&quot;));
+    System.out.println(response.get());
+}</code></pre></div>
+<details><summary>If you replace a 200-thread pool with one virtual thread per request, where should the concurrency limit go?</summary><p>Put the limit at the scarce dependency, such as the database connection pool, and apply an admission policy or a deadline so waiting requests cannot grow without bound.</p></details>
+</article>
+<article id="record-patterns-and-exhaustive-switch" data-lesson>
+<h3><a href="#record-patterns-and-exhaustive-switch">Record patterns and exhaustive switch</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Payment result</li><li>Match record shape</li><li>Extract components</li><li>Render outcome</li></ol></figure>
+<p>Java 21 finalizes record patterns and pattern matching for switch. A record pattern matches the record type and binds component values. A switch over a sealed hierarchy can be exhaustive when its cases cover every permitted subtype. Handle null explicitly if it is part of the input contract.</p><p>Dominance rules reject a broad case that would make a later case unreachable. Express domain alternatives as a sealed family when you own both the alternatives and the callers. Adding a permitted subtype can then expose missing handling when callers recompile.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>sealed interface Payment permits Paid, Declined {}
+record Paid(long amount) implements Payment {}
+record Declined(String reason) implements Payment {}
+
+static String label(Payment payment) {
+    return switch (payment) {
+        case Paid(long amount) -&gt; &quot;Paid &quot; + amount;
+        case Declined(String reason) -&gt; &quot;Declined: &quot; + reason;
+    };
+}</code></pre></div>
+<details><summary>How is Java 21 pattern switch different from Java 17?</summary><p>The feature was preview in Java 17 and finalized in Java 21. Java 21 record patterns also allow destructuring components directly in a case.</p></details>
+</article>
+<article id="sequenced-collections-and-encounter-order" data-lesson>
+<h3><a href="#sequenced-collections-and-encounter-order">Sequenced collections and encounter order</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>List or linked set</li><li>First and last</li><li>Reversed view</li></ol></figure>
+<p>Java 21 adds SequencedCollection, SequencedSet and SequencedMap to express encounter order in the type system. List and LinkedHashSet expose operations such as getFirst and getLast. A SequencedMap has firstEntry and lastEntry. Sorted collections can impose order independently of insertion.</p><p>reversed returns a reverse-ordered view. Changes to the backing collection are visible through that view, subject to the collection contract. If a caller needs an independent snapshot, create a copy. The end-access methods on sequenced collections throw when the collection is empty.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>java.util.SequencedCollection&lt;String&gt; order = new java.util.ArrayList&lt;&gt;(
+    java.util.List.of(&quot;created&quot;, &quot;paid&quot;, &quot;shipped&quot;));
+System.out.println(order.getFirst()); // created
+System.out.println(order.reversed()); // [shipped, paid, created]</code></pre></div>
+<details><summary>When should you accept a SequencedCollection parameter?</summary><p>When your contract needs encounter order and end access, and callers can supply either a list or another compatible ordered collection.</p></details>
 </article></section><section class="track" id="spring"><h2>Spring &amp; Spring Boot</h2><p class="track-intro">Bean lifecycles, configuration, HTTP APIs, transactions and operations.</p>
 <article id="inversion-of-control-and-bean-lifecycle" data-lesson>
 <h3><a href="#inversion-of-control-and-bean-lifecycle">Inversion of control and bean lifecycle</a></h3>
@@ -480,6 +614,134 @@ SET product:42 &#x27;{&quot;name&quot;:&quot;Pen&quot;}&#x27; EX 300</code></pre
 Partition key: (device_id, event_day)
 Clustering order: event_time descending</code></pre></div>
 <details><summary>Why can partitioning only by date overload a cluster?</summary><p>Most writes land on today’s key. Combine time bucketing with a high-cardinality dimension that fits the read pattern.</p></details>
+</article></section><section class="track" id="reactjs"><h2>ReactJS</h2><p class="track-intro">Build and debug React frontends that consume Spring Boot APIs.</p>
+<article id="jsx-components-and-props" data-lesson>
+<h3><a href="#jsx-components-and-props">JSX, components and props</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Parent data</li><li>Props</li><li>Component rendering</li><li>UI</li></ol></figure>
+<p>A component describes a piece of the UI. JSX combines markup with JavaScript expressions and is transformed by the build tooling. A parent passes props as inputs. Render should remain pure so React can call the component again without sending requests or modifying external state.</p><p>Prefer small components with a clear data contract. Props can include arrays, JSX and callbacks. A child can call a callback to report an event and leave the owner of the data responsible for changing state. Use descriptive prop names for business actions.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>export function OrderRow({ order, onSelect }) {
+  return &lt;button onClick={() =&gt; onSelect(order.id)}&gt;
+    Order {order.id} · {order.status}
+  &lt;/button&gt;;
+}</code></pre></div>
+<details><summary>How can a row component tell its parent that the user selected an order?</summary><p>Pass an onSelect callback as a prop and call it with the order ID in the click handler.</p></details>
+</article>
+<article id="state-snapshots-and-batched-updates" data-lesson>
+<h3><a href="#state-snapshots-and-batched-updates">State snapshots and batched updates</a></h3>
+<figure class="visual flow"><ol aria-label="Concept diagram"><li><strong>Click handler</strong><span>The current handler sees count = 0</span></li><li><strong>Queue updater functions</strong><span>Three updaters each add one</span></li><li><strong>Render new snapshot</strong><span>The next render receives count = 3</span></li><li><strong>Commit UI</strong><span>The button displays Count: 3</span></li></ol><figcaption>Updater functions compose over pending state. The current handler keeps its original snapshot.</figcaption></figure>
+<p>React gives each render a snapshot of state. An event handler reads the values from the render that created it. Calling a setter queues an update. Repeated calls such as setCount(count + 1) inside one handler compute the same replacement value from the same snapshot.</p><p>Use a functional updater when a new value depends on the prior queued value. For objects and arrays, create a new value rather than mutating existing state. Keep derived values in render where possible to avoid synchronization between two state variables representing the same information.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>import { useState } from &#x27;react&#x27;;
+
+export default function Counter() {
+  const [count, setCount] = useState(0);
+  return &lt;button onClick={() =&gt; {
+    setCount(n =&gt; n + 1);
+    setCount(n =&gt; n + 1);
+    setCount(n =&gt; n + 1);
+  }}&gt;Count: {count}&lt;/button&gt;;
+}</code></pre></div>
+<details><summary>Why can three setCount(count + 1) calls add only one?</summary><p>Each call queues the same replacement. Three functional updaters receive successive pending values and add three.</p></details>
+</article>
+<article id="rendering-reconciliation-and-list-keys" data-lesson>
+<h3><a href="#rendering-reconciliation-and-list-keys">Rendering, reconciliation and list keys</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Update requested</li><li>Render next tree</li><li>Match by type and key</li><li>Commit DOM changes</li></ol></figure>
+<p>React renders components to calculate the next UI, then commits necessary changes to the DOM. Component state is tied to its position and identity in the rendered tree. Keys give sibling elements stable identities when their positions change. Use values derived from the underlying data, such as order IDs.</p><p>Using an array index as a key when rows can be inserted or sorted can associate existing state with the wrong record. Random keys cause recreation on each render. Changing a key deliberately can reset local state, such as switching an edit form from one order to another.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>export function OrderList({ orders }) {
+  return &lt;ul&gt;{orders.map(order =&gt;
+    &lt;li key={order.id}&gt;{order.status}&lt;/li&gt;
+  )}&lt;/ul&gt;;
+}</code></pre></div>
+<details><summary>Why can a text field appear to move to another order after sorting?</summary><p>If its component uses the row index as its key, React can preserve the input state at the old position. Use the stable order ID.</p></details>
+</article>
+<article id="effects-dependencies-and-cleanup" data-lesson>
+<h3><a href="#effects-dependencies-and-cleanup">Effects, dependencies and cleanup</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Commit UI</li><li>Set up external connection</li><li>Clean up old connection</li><li>Reconnect for new input</li></ol></figure>
+<p>Effects synchronize React with external systems, including subscriptions and imperative browser APIs. React runs cleanup before replacing an effect whose dependencies changed and when the component unmounts. Declare reactive values used by the effect as dependencies.</p><p>In development, Strict Mode can run an extra setup and cleanup cycle to find asymmetric effects. A request associated with an old route can finish after a newer request. Abort requests in cleanup or ignore stale responses. Put user-triggered mutations in the event handler that initiated them.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>import { useEffect } from &#x27;react&#x27;;
+
+export function OrderSubscription({ orderId, subscribe, onUpdate }) {
+  useEffect(() =&gt; {
+    const unsubscribe = subscribe(orderId, onUpdate);
+    return unsubscribe;
+  }, [orderId, subscribe, onUpdate]);
+  return null;
+}</code></pre></div>
+<details><summary>Why does a development subscription appear twice?</summary><p>Strict Mode may run setup, cleanup and setup again. Ensure each setup has a matching unsubscribe and test that one active subscription remains.</p></details>
+</article>
+<article id="spring-boot-api-integration" data-lesson>
+<h3><a href="#spring-boot-api-integration">Spring Boot API integration</a></h3>
+<figure class="visual flow"><ol aria-label="Concept diagram"><li><strong>Render loading state</strong><span>React shows loading for the current request</span></li><li><strong>GET orders</strong><span>The browser calls the Java backend</span></li><li><strong>Check status and parse JSON</strong><span>Only successful HTTP responses proceed to JSON</span></li><li><strong>Render success or error</strong><span>The view handles data, empty results or errors</span></li></ol><figcaption>When the customer changes, cleanup aborts the obsolete request.</figcaption></figure>
+<p>Represent loading, success and error explicitly. fetch can resolve normally for HTTP error responses, so check response.ok. Using same-origin paths such as /api/orders simplifies browser configuration when a gateway serves both frontend and backend. Separate origins need a deliberate CORS configuration on the backend.</p><p>Cancel obsolete GET requests when dependencies change. In production, a router loader or query library can add caching, deduplication and retry controls. For writes, surface validation errors and preserve form input. Test slow responses, responses arriving out of order, empty lists and non-2xx statuses.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>import { useEffect, useState } from &#x27;react&#x27;;
+
+export function useOrders(customerId) {
+  const [state, setState] = useState({ status: &#x27;loading&#x27; });
+  useEffect(() =&gt; {
+    const controller = new AbortController();
+    setState({ status: &#x27;loading&#x27; });
+    const query = new URLSearchParams({ customerId });
+    fetch(&#x27;/api/orders?&#x27; + query, { signal: controller.signal })
+      .then(response =&gt; {
+        if (!response.ok) throw new Error(&#x27;HTTP &#x27; + response.status);
+        return response.json();
+      })
+      .then(data =&gt; {
+        if (!controller.signal.aborted) setState({ status: &#x27;success&#x27;, data });
+      })
+      .catch(error =&gt; {
+        if (!controller.signal.aborted) setState({ status: &#x27;error&#x27;, error });
+      });
+    return () =&gt; controller.abort();
+  }, [customerId]);
+  return state;
+}</code></pre></div>
+<details><summary>Why should an order creation request avoid unconditional retries?</summary><p>A timeout can occur after the server has already created the order. Define a server-side idempotency contract before replaying that request.</p></details>
+</article>
+<article id="reducers-context-and-redux" data-lesson>
+<h3><a href="#reducers-context-and-redux">Reducers, context and Redux</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>UI dispatches action</li><li>Reducer computes state</li><li>Subscribers render</li></ol></figure>
+<p>useReducer centralizes related transitions in a pure function. Context makes a value available to consumers below a provider. Combine them for shared state with a natural subtree owner. Keep ephemeral input state close to the component using it.</p><p>Redux Toolkit is a candidate when several independent UI areas share complex client state and benefit from predictable actions, selective subscriptions and debugging tooling. Remote data such as loaded orders has a separate lifecycle of freshness, caching and invalidation. Choose where to own it based on those concerns.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>function cartReducer(cart, action) {
+  switch (action.type) {
+    case &#x27;added&#x27;:
+      return [...cart, action.item];
+    case &#x27;cleared&#x27;:
+      return [];
+    default:
+      return cart;
+  }
+}</code></pre></div>
+<details><summary>When can Context trigger more rendering than expected?</summary><p>A changed provider value updates consumers reading it. Split unrelated concerns and measure render cost before adding optimization.</p></details>
+</article>
+<article id="forms-accessibility-and-interaction-tests" data-lesson>
+<h3><a href="#forms-accessibility-and-interaction-tests">Forms, accessibility and interaction tests</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>User types</li><li>Update controlled field</li><li>Submit valid data</li><li>Announce result</li></ol></figure>
+<p>A controlled input binds its value to state and updates that state in onChange. Initialize text fields to an empty string. Handle submit on the form so Enter and the submit button follow the same path. Use labels, validation feedback and server-side validation for the final decision.</p><p>Test behavior from the user’s perspective. Query by accessible label or role, interact using real event sequences and assert visible outcomes. Cover keyboard submission and error recovery. For a production form, keep editing possible after an API failure and guard against duplicate in-flight submissions.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>import { useState } from &#x27;react&#x27;;
+
+export function OrderFilter({ onSearch }) {
+  const [query, setQuery] = useState(&#x27;&#x27;);
+  return &lt;form onSubmit={event =&gt; {
+    event.preventDefault();
+    onSearch(query.trim());
+  }}&gt;
+    &lt;label htmlFor=&quot;order-search&quot;&gt;Find an order&lt;/label&gt;
+    &lt;input id=&quot;order-search&quot; value={query}
+      onChange={event =&gt; setQuery(event.target.value)} /&gt;
+    &lt;button type=&quot;submit&quot;&gt;Search&lt;/button&gt;
+  &lt;/form&gt;;
+}</code></pre></div>
+<details><summary>How should you verify that a screen-reader user can identify an invalid field?</summary><p>Use an accessible label, associate the error text with the field and check the invalid state and error announcement with assistive technology.</p></details>
+</article>
+<article id="performance-profiling-and-memoization" data-lesson>
+<h3><a href="#performance-profiling-and-memoization">Performance, profiling and memoization</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Record interaction</li><li>Find expensive renders</li><li>Optimize cause</li><li>Measure again</li></ol></figure>
+<p>Use React DevTools Profiler to identify work during an actual slow interaction. Common causes include rendering a long list, lifting transient state too high and repeatedly computing expensive derived data. Prefer reducing the work itself, for example by windowing large lists or moving state closer to its owner.</p><p>Memoization can help when repeated computations are costly and dependencies are stable. useMemo caches a calculation according to its dependencies. It is a performance optimization. Keep calculations pure and measure the cost of maintaining dependencies alongside any benefit.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>const visibleOrders = useMemo(
+  () =&gt; orders.filter(order =&gt; order.status === status),
+  [orders, status]
+);</code></pre></div>
+<details><summary>Why might memoizing a component have little impact?</summary><p>Its props may change on every render, or the expensive work may be elsewhere. Measure before and after the change.</p></details>
 </article></section></div>
 </main><footer><div class="frame"><a href="#main">Back to top ↑</a></div></footer>
 <script>
