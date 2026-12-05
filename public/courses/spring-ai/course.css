@@ -8,3 +8,9 @@
 .ai-points div:nth-child(3n+2){border-color:#c6a8ed}.ai-points div:nth-child(3n){border-color:#8fd1b0}
 .ai-points dt{color:#f0e9e2;font-weight:700}.ai-points dd{margin:3px 0 0;color:#d4dadd;font-size:.92rem}
 .ai-ref{margin:12px 0 0;font-size:.84rem}.ai-ref a{color:var(--accent)}
+
+.ai-lab{border:1px solid var(--edge);border-radius:10px;padding:16px 20px;margin:0 0 22px;background:#20272c}
+.ai-lab h2{margin:0 0 6px;font-size:1.32rem}.ai-lab p{margin:0 0 8px;color:#d4dadd}.ai-lab a{color:var(--accent)}
+.ai-walkthrough{margin:13px 0 18px}.ai-walkthrough h3{margin:0 0 6px}.ai-walkthrough .example{margin-bottom:8px}
+.ai-result{padding:8px 11px;background:#20312e;border:1px solid #476a5a;border-radius:6px}
+.ai-result strong{color:#b7eed0}
