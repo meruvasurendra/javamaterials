@@ -47,3 +47,7 @@ Code blocks are teaching examples. Unless a block includes the surrounding appli
 ## Spring AI lab
 
 The runnable order-support examples are in [spring-ai-lab/](spring-ai-lab/). The module is independent of the static site build.
+
+## Core Java labs
+
+Run the six [concurrency labs](core-java-lab/) with JDK 21. The website course keeps the study chapters and older examples in `public/courses/core-java/`.
