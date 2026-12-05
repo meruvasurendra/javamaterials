@@ -1,0 +1,1448 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Learn Java data structures with visual walkthroughs and practice 100 LeetCode interview problems with Java solutions.">
+<title>Java Data Structures &amp; LeetCode Practice | Java Materials</title>
+<style>
+:root{color-scheme:dark;--bg:#111315;--panel:#191c20;--edge:#333840;--text:#f5f4ef;--muted:#adb6bd;--accent:#e9ad76;--green:#9adabc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif}a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}header{border-bottom:1px solid var(--edge)}.frame{max-width:1160px;margin:auto;padding-inline:30px}.top{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:12px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800}.brand b{background:var(--accent);color:#191511;border-radius:8px;padding:1px 8px;font:800 20px/1.6 monospace}.top nav{display:flex;gap:20px;color:var(--muted);font-size:.9rem}.top nav a{text-decoration:none}.top nav a:hover{color:var(--accent)}
+.hero{padding-block:76px 66px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:46px}.eyebrow{font:600 .77rem/1.5 monospace;text-transform:uppercase;letter-spacing:.13em;color:var(--accent)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(3rem,7vw,5.4rem);letter-spacing:-.075em;line-height:.97;margin:.22em 0 .28em}h1 span{color:var(--accent)}.lead,.track-intro{color:var(--muted)}.lead{max-width:49ch}.cta{display:inline-block;background:var(--accent);color:#20150c;font-weight:750;text-decoration:none;padding:10px 18px;border-radius:7px}.terminal{position:relative;border:1px solid var(--edge);border-radius:13px;background:#181c20;box-shadow:0 26px 68px #0005;overflow:hidden}.terminal-top{padding:9px 15px;border-bottom:1px solid var(--edge);color:var(--muted);font:.78rem/1.4 monospace}.terminal pre{padding:22px 18px;color:var(--green);font-size:clamp(.72rem,1.55vw,.94rem)}.terminal em{font-style:normal;color:var(--accent)}
+.catalog{padding-bottom:64px}.catalog-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:16px}.catalog h2,.track h2{font-size:clamp(2rem,4vw,2.9rem);line-height:1.1;letter-spacing:-.05em;margin-bottom:10px}.catalog p{color:var(--muted)}.catalog-head p{margin:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{position:relative;display:block;padding:19px;border:1px solid var(--edge);background:var(--panel);border-radius:10px;text-decoration:none}.card:hover{border-color:var(--accent);background:#252526}.icon{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:7px;background:#302620;color:var(--accent);font:700 16px monospace}.arrow{position:absolute;right:18px;color:var(--muted)}.card h3{margin:12px 0 3px;font-size:1.13rem}.card p{margin-bottom:8px;font-size:.9rem}.card small{font: .78rem monospace;color:var(--green)}label{display:block;font-size:.83rem;color:var(--muted)}input{background:var(--panel);border:1px solid var(--edge);border-radius:6px;padding:9px 12px;color:var(--text);font:inherit;width:min(100%,370px)}
+.reader{max-width:870px;margin:auto}.track{margin:0 0 55px;scroll-margin-top:18px}article{padding:24px;border:1px solid var(--edge);border-radius:10px;background:var(--panel);margin-bottom:14px;scroll-margin-top:18px}article:target{border-color:var(--accent)}article h3{font-size:1.32rem;line-height:1.25;margin-bottom:16px}article h3 a{text-decoration:none}article h3 a:hover{text-decoration:underline}article p{color:#d4dadd}figure{margin:0 0 17px}.diagram{margin:0;padding:12px;list-style:none;display:flex;gap:23px;background:#111619;border:1px solid var(--edge);border-radius:7px}.diagram li{flex:1;position:relative;padding:8px;display:grid;place-items:center;text-align:center;border:1px solid #476a5a;border-radius:5px;color:#b7eed0;background:#202f28;font:600 .83rem/1.4 system-ui}.diagram li:not(:last-child)::after{content:"→";position:absolute;right:-19px;color:var(--green)}.example{border:1px solid var(--edge);border-radius:7px;overflow:hidden}.example-bar{display:flex;justify-content:space-between;align-items:center;background:#202428;padding:6px 12px;color:var(--muted);font:.8rem/1.5 monospace}pre{margin:0;padding:14px;background:#131619;overflow:auto;color:#e8ebec;font:.84rem/1.6 ui-monospace,monospace}.copy{border:1px solid var(--edge);border-radius:4px;background:#14171a;color:var(--text);padding:4px 8px;cursor:pointer}details{margin-top:15px;border-left:2px solid var(--accent);padding-left:12px}summary{cursor:pointer;color:var(--accent);font-weight:650}details p{margin:7px 0 0} footer{border-top:1px solid var(--edge);color:var(--muted);padding-block:25px}.skip{position:absolute;top:0;left:12px;transform:translateY(-110%);background:var(--accent);color:#111;padding:6px}.skip:focus{transform:none}[hidden]{display:none!important}
+@media(max-width:760px){.frame{padding-inline:18px}.hero{grid-template-columns:1fr;gap:24px;padding-block:48px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-head{align-items:start;flex-direction:column;gap:8px}}
+@media(max-width:490px){.grid{grid-template-columns:1fr}.top nav{gap:10px}.diagram{flex-direction:column;gap:20px}.diagram li:not(:last-child)::after{content:"↓";right:auto;bottom:-19px}article{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.visual{border:1px solid #44423d;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at top left,#30313b,#141a1d 65%)}
+.visual ol,.visual ul{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:22px;list-style:none;padding:16px;margin:0}
+.visual li{position:relative;border:1px solid #5d5364;border-radius:8px;background:#26232e;padding:11px;min-width:0}
+.visual li strong,.visual li span{display:block}.visual li strong{font-size:.91rem;line-height:1.35;color:#f6dfbd}.visual li span{font-size:.8rem;line-height:1.45;color:#d4cddc;margin-top:5px}
+.visual li:nth-child(even){background:#20312e;border-color:#4c7065}.visual li:nth-child(even) strong{color:#c4f2db}
+.visual.flow li:not(:last-child)::after,.visual.cycle li:not(:last-child)::after{content:"→";position:absolute;right:-19px;top:calc(50% - .8em);color:#e9ad76}
+.visual.cycle li:last-child::after{content:"↺";position:absolute;right:5px;bottom:1px;color:#e9ad76}
+.visual figcaption{padding:9px 16px;border-top:1px solid #44423d;color:#d4dadd;font-size:.86rem}
+.visual.branch ul{grid-auto-flow:row;grid-template-columns:1fr 1fr;gap:12px}.visual.branch li:first-child{grid-column:1/-1;justify-self:center;width:min(100%,320px);text-align:center}.visual.branch li:not(:first-child){text-align:center;background:#20312e;border-color:#4c7065}.visual.branch li:not(:first-child)::before{content:"↑";display:block;color:#e9ad76}
+@media(max-width:640px){.visual.flow ol,.visual.cycle ol{grid-auto-flow:row;gap:19px}.visual.flow li:not(:last-child)::after,.visual.cycle li:not(:last-child)::after{content:"↓";top:auto;bottom:-23px;right:calc(50% - 4px)}}
+@media(max-width:430px){.top{flex-wrap:wrap;padding-block:12px}.top nav{margin-left:auto}}
+
+.hero-dsa{padding-block:52px 36px;max-width:850px}.hero-dsa h1{font-size:clamp(2.7rem,7vw,4.7rem);line-height:1.02}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}.jump a{padding:5px 9px;background:#202428;border:1px solid var(--edge);border-radius:6px;text-decoration:none;font-size:.84rem}.jump a:hover{border-color:var(--accent)}.cost{color:var(--green);font:.84rem/1.55 monospace}details .example{margin-top:11px}#search-tools{margin-bottom:14px}#problem-count{margin:6px 0 0;color:var(--muted);font-size:.87rem}
+</style></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame top"><a class="brand" href="./"><b aria-hidden="true">J</b> Java Materials</a><nav aria-label="Main"><a href="#data-structures">Structures</a><a href="#leetcode">LeetCode</a></nav></div></header>
+<main id="main" class="frame"><section class="hero-dsa"><h1>Data structures <span>&amp; LeetCode</span></h1><p class="lead">Trace how structures work, implement them in Java, then practice applying them to 100 interview problems.</p></section>
+<div class="reader">
+<section id="data-structures" class="track"><h2>Java data structures</h2><div class="jump"><a href="#dynamic-array">Dynamic array</a><a href="#singly-linked-list">Singly linked list</a><a href="#stack">Stack</a><a href="#circular-queue">Circular queue</a><a href="#deque-and-monotonic-queue">Deque and monotonic queue</a><a href="#hash-table-with-chaining">Hash table with chaining</a><a href="#binary-search-tree">Binary search tree</a><a href="#binary-min-heap">Binary min-heap</a><a href="#trie">Trie</a><a href="#graph-with-adjacency-lists">Graph with adjacency lists</a><a href="#disjoint-set-union">Disjoint set union</a><a href="#fenwick-tree">Fenwick tree</a></div><article id="dynamic-array"><h3>Dynamic array</h3><figure class="visual flow"><ol aria-label="Dynamic array walkthrough"><li><strong>Append to tail</strong></li><li><strong>Capacity full</strong></li><li><strong>Allocate twice the space</strong></li><li><strong>Copy elements</strong></li></ol></figure><p>An array provides constant-time indexed reads. A dynamic array stores a logical size separately from capacity. Most appends write directly into a spare slot. Growing copies the occupied elements, so an individual append can be linear while a sequence of appends has amortized constant cost.</p><p class="cost">Append amortized O(1) · indexed read O(1) · storage O(capacity)</p><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static class IntVector {
+    private int[] values = new int[2];
+    private int size;
+    void add(int value) {
+        if (size == values.length) values = Arrays.copyOf(values, size * 2);
+        values[size++] = value;
+    }
+    int get(int index) {
+        Objects.checkIndex(index, size);
+        return values[index];
+    }
+}</code></pre></div></article><article id="singly-linked-list"><h3>Singly linked list</h3><figure class="visual flow"><ol aria-label="Singly linked list walkthrough"><li><strong>Head 7</strong></li><li><strong>Node 10</strong></li><li><strong>Node 18</strong></li><li><strong>null</strong></li></ol></figure><p>Each node holds a value and a next reference. Given the node before a position, insertion is a constant-time pointer update. Finding that predecessor usually requires traversal. When inserting at the head, link the new node to the old head before replacing the head.</p><p class="cost">Prepend O(1) · search O(n) · storage O(n)</p><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static class IntList {
+    private static class Cell {
+        final int value;
+        final Cell next;
+        Cell(int value, Cell next) { this.value = value; this.next = next; }
+    }
+    private Cell head;
+    void prepend(int x) { head = new Cell(x, head); }
+    boolean contains(int x) {
+        for (Cell cur = head; cur != null; cur = cur.next)
+            if (cur.value == x) return true;
+        return false;
+    }
+}</code></pre></div></article><article id="stack"><h3>Stack</h3><figure class="visual flow"><ol aria-label="Stack walkthrough"><li><strong>Push 7</strong></li><li><strong>Push 10</strong></li><li><strong>Pop returns 10</strong></li><li><strong>Peek returns 7</strong></li></ol></figure><p>A stack removes values in reverse insertion order. Use push and pop from the same end of ArrayDeque. Stack state is useful when a nested operation must finish before its parent can resume, as with bracket matching.</p><p class="cost">Push amortized O(1) · pop O(1) · storage O(n)</p><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static class IntStack {
+    private final Deque&lt;Integer&gt; values = new ArrayDeque&lt;&gt;();
+    void push(int x) { values.addFirst(x); }
+    int pop() { return values.removeFirst(); }
+    int peek() { return values.getFirst(); }
+    boolean isEmpty() { return values.isEmpty(); }
+}</code></pre></div></article><article id="circular-queue"><h3>Circular queue</h3><figure class="visual flow"><ol aria-label="Circular queue walkthrough"><li><strong>Enqueue A at 0</strong></li><li><strong>Enqueue B at 1</strong></li><li><strong>Dequeue A</strong></li><li><strong>Tail wraps to 0 later</strong></li></ol></figure><p>A fixed array can model a queue without shifting elements. Store the index of the oldest element and the current size. The next write position is (head + size) modulo capacity. The size distinguishes a full ring from an empty one.</p><p class="cost">Offer O(1) · remove O(1) · storage O(capacity)</p><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static class RingQueue {
+    private final int[] values;
+    private int head, size;
+    RingQueue(int capacity) {
+        if (capacity &lt;= 0) throw new IllegalArgumentException();
+        values = new int[capacity];
+    }
+    boolean offer(int value) {
+        if (size == values.length) return false;
+        values[(head + size) % values.length] = value;
+        size++;
+        return true;
+    }
+    int remove() {
+        if (size == 0) throw new NoSuchElementException();
+        int value = values[head];
+        head = (head + 1) % values.length;
+        size--;
+        return value;
+    }
+}</code></pre></div></article><article id="deque-and-monotonic-queue"><h3>Deque and monotonic queue</h3><figure class="visual flow"><ol aria-label="Deque and monotonic queue walkthrough"><li><strong>Window enters 5</strong></li><li><strong>Remove smaller tail values</strong></li><li><strong>Front holds maximum</strong></li><li><strong>Expire old front index</strong></li></ol></figure><p>A deque can remove or add from either end. For a rolling maximum, retain candidate indices in descending value order. A newer larger value dominates an older smaller one because it expires later and wins every comparison while both are present.</p><p class="cost">O(n) total time · O(k) candidate indices</p><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static int[] windowMax(int[] a, int k) {
+    if (k &lt; 1 || k &gt; a.length) throw new IllegalArgumentException();
+    int[] result = new int[a.length - k + 1];
+    Deque&lt;Integer&gt; candidates = new ArrayDeque&lt;&gt;();
+    for (int i = 0; i &lt; a.length; i++) {
+        if (!candidates.isEmpty() &amp;&amp; candidates.getFirst() &lt;= i-k)
+            candidates.removeFirst();
+        while (!candidates.isEmpty() &amp;&amp; a[candidates.getLast()] &lt;= a[i])
+            candidates.removeLast();
+        candidates.addLast(i);
+        if (i &gt;= k-1) result[i-k+1] = a[candidates.getFirst()];
+    }
+    return result;
+}</code></pre></div></article><article id="hash-table-with-chaining"><h3>Hash table with chaining</h3><figure class="visual flow"><ol aria-label="Hash table with chaining walkthrough"><li><strong>Hash key</strong></li><li><strong>Pick bucket</strong></li><li><strong>Compare keys in bucket</strong></li><li><strong>Replace or insert</strong></li></ol></figure><p>Collisions put different keys in the same bucket. A chained map searches only that bucket and tests exact key equality. This small fixed-capacity map demonstrates the invariant. A general-purpose map grows its table as the load factor rises and needs a stable hash function.</p><p class="cost">Expected O(1) with bounded load · worst-case O(n) · O(n + buckets) storage</p><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static class IntMap {
+    private static class Entry {
+        final int key;
+        int value;
+        final Entry next;
+        Entry(int key, int value, Entry next) {
+            this.key = key; this.value = value; this.next = next;
+        }
+    }
+    private final Entry[] buckets = new Entry[16];
+    void put(int key, int value) {
+        int i = Math.floorMod(key, buckets.length);
+        for (Entry e = buckets[i]; e != null; e = e.next) {
+            if (key == e.key) { e.value = value; return; }
+        }
+        buckets[i] = new Entry(key, value, buckets[i]);
+    }
+    Integer get(int key) {
+        for (Entry e = buckets[Math.floorMod(key, buckets.length)]; e != null; e = e.next)
+            if (key == e.key) return e.value;
+        return null;
+    }
+}</code></pre></div></article><article id="binary-search-tree"><h3>Binary search tree</h3><figure class="visual flow"><ol aria-label="Binary search tree walkthrough"><li><strong>Visit root 8</strong></li><li><strong>Target 3 is smaller</strong></li><li><strong>Follow left child</strong></li><li><strong>Found 3</strong></li></ol></figure><p>A binary search tree keeps smaller keys in the left subtree and larger ones on the right. Insert and lookup follow the same decision at each node. A plain BST can become a chain on sorted input. A balanced tree such as Java’s TreeMap maintains logarithmic height.</p><p class="cost">Search and insert O(h) · worst case O(n) · storage O(n)</p><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static class IntBst {
+    private static class Branch {
+        final int key;
+        Branch left, right;
+        Branch(int key) { this.key = key; }
+    }
+    private Branch root;
+    void add(int key) { root = insert(root, key); }
+    private Branch insert(Branch n, int key) {
+        if (n == null) return new Branch(key);
+        if (key &lt; n.key) n.left = insert(n.left, key);
+        else if (key &gt; n.key) n.right = insert(n.right, key);
+        return n;
+    }
+    boolean contains(int key) {
+        Branch n = root;
+        while (n != null &amp;&amp; n.key != key) n = key &lt; n.key ? n.left : n.right;
+        return n != null;
+    }
+}</code></pre></div></article><article id="binary-min-heap"><h3>Binary min-heap</h3><figure class="visual flow"><ol aria-label="Binary min-heap walkthrough"><li><strong>Append 2 as leaf</strong></li><li><strong>Compare with parent 6</strong></li><li><strong>Move 6 down</strong></li><li><strong>Place 2 at root</strong></li></ol></figure><p>A heap stores a complete binary tree in an array. For zero-based index i the parent is (i-1)/2 and children are 2i+1 and 2i+2. The min-heap property bounds each child from below by its parent, so only the root is guaranteed to be the global minimum.</p><p class="cost">Insert and remove-min O(log n) amortized · minimum O(1) · storage O(n)</p><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static class IntHeap {
+    private final List&lt;Integer&gt; a = new ArrayList&lt;&gt;();
+    void add(int x) {
+        int i = a.size();
+        a.add(x);
+        while (i &gt; 0) {
+            int p = (i - 1) / 2;
+            if (a.get(p) &lt;= x) break;
+            a.set(i, a.get(p));
+            i = p;
+        }
+        a.set(i, x);
+    }
+    int removeMin() {
+        if (a.isEmpty()) throw new NoSuchElementException();
+        int min = a.get(0), last = a.remove(a.size() - 1);
+        if (a.isEmpty()) return min;
+        int i = 0;
+        while (i &lt; a.size() / 2) {
+            int child = 2*i + 1;
+            if (child+1 &lt; a.size() &amp;&amp; a.get(child+1) &lt; a.get(child)) child++;
+            if (last &lt;= a.get(child)) break;
+            a.set(i, a.get(child));
+            i = child;
+        }
+        a.set(i, last);
+        return min;
+    }
+}</code></pre></div></article><article id="trie"><h3>Trie</h3><figure class="visual flow"><ol aria-label="Trie walkthrough"><li><strong>Root</strong></li><li><strong>p</strong></li><li><strong>e</strong></li><li><strong>n, terminal</strong></li></ol></figure><p>Every edge consumes one character. The words pen and pencil share the prefix path p→e→n, but the intermediate terminal marker still records pen as a separate word. A sparse map of child edges avoids allocating a full alphabet-sized array per node.</p><p class="cost">Insert and lookup O(L) expected · storage O(total stored prefix edges)</p><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static class CharTrie {
+    private final Map&lt;Character, CharTrie&gt; next = new HashMap&lt;&gt;();
+    private boolean terminal;
+    void add(String word) {
+        CharTrie n = this;
+        for (int i = 0; i &lt; word.length(); i++)
+            n = n.next.computeIfAbsent(word.charAt(i), c -&gt; new CharTrie());
+        n.terminal = true;
+    }
+    boolean contains(String word) {
+        CharTrie n = this;
+        for (int i = 0; i &lt; word.length(); i++) {
+            n = n.next.get(word.charAt(i));
+            if (n == null) return false;
+        }
+        return n.terminal;
+    }
+}</code></pre></div></article><article id="graph-with-adjacency-lists"><h3>Graph with adjacency lists</h3><figure class="visual flow"><ol aria-label="Graph with adjacency lists walkthrough"><li><strong>Start at A</strong></li><li><strong>Enqueue neighbors B and C</strong></li><li><strong>Visit B</strong></li><li><strong>Visit C</strong></li></ol></figure><p>An adjacency list records each vertex’s outgoing neighbors. BFS uses a queue and discovers vertices in layers of distance from the start. Mark a vertex when enqueuing it so two incoming edges cannot enqueue it twice.</p><p class="cost">BFS O(V + E) · traversal storage O(V) · adjacency storage O(V + E)</p><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static List&lt;Integer&gt; bfs(List&lt;List&lt;Integer&gt;&gt; graph, int start) {
+    boolean[] seen = new boolean[graph.size()];
+    List&lt;Integer&gt; order = new ArrayList&lt;&gt;();
+    Queue&lt;Integer&gt; pending = new ArrayDeque&lt;&gt;();
+    seen[start] = true;
+    pending.add(start);
+    while (!pending.isEmpty()) {
+        int node = pending.remove();
+        order.add(node);
+        for (int next : graph.get(node)) {
+            if (!seen[next]) {
+                seen[next] = true;
+                pending.add(next);
+            }
+        }
+    }
+    return order;
+}</code></pre></div></article><article id="disjoint-set-union"><h3>Disjoint set union</h3><figure class="visual flow"><ol aria-label="Disjoint set union walkthrough"><li><strong>Find root of 0</strong></li><li><strong>Find root of 2</strong></li><li><strong>Attach smaller tree</strong></li><li><strong>Both share a representative</strong></li></ol></figure><p>Union-find maintains a forest of sets. Representatives are roots that point to themselves. Path halving shortens future lookups, and union by size prevents repeated attachment of large trees beneath small ones. It models incremental connectivity and can detect an undirected cycle as edges arrive.</p><p class="cost">Find and union amortized O(α(n)) · storage O(n)</p><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static class DisjointSet {
+    private final int[] parent, size;
+    DisjointSet(int n) {
+        parent = new int[n]; size = new int[n];
+        Arrays.fill(size, 1);
+        for (int i = 0; i &lt; n; i++) parent[i] = i;
+    }
+    int find(int x) {
+        while (parent[x] != x) { parent[x] = parent[parent[x]]; x = parent[x]; }
+        return x;
+    }
+    boolean union(int a, int b) {
+        a = find(a); b = find(b);
+        if (a == b) return false;
+        if (size[a] &lt; size[b]) { int t = a; a = b; b = t; }
+        parent[b] = a;
+        size[a] += size[b];
+        return true;
+    }
+}</code></pre></div></article><article id="fenwick-tree"><h3>Fenwick tree</h3><figure class="visual flow"><ol aria-label="Fenwick tree walkthrough"><li><strong>Update zero-based index</strong></li><li><strong>Walk upward through blocks</strong></li><li><strong>Query walks smaller blocks</strong></li><li><strong>Subtract prefix sums</strong></li></ol></figure><p>A Fenwick tree stores sums over overlapping blocks. For internal one-based index i, i &amp; -i is the block length. Update adds a delta to every block owning the element. A prefix query combines disjoint blocks, and subtracting two prefix sums yields a range sum.</p><p class="cost">Update and range query O(log n) · storage O(n)</p><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static class Fenwick {
+    private final long[] tree;
+    Fenwick(int n) { tree = new long[n+1]; }
+    void add(int index, long delta) {
+        Objects.checkIndex(index, tree.length-1);
+        for (int i = index+1; i &lt; tree.length; i += i &amp; -i) tree[i] += delta;
+    }
+    long prefix(int endExclusive) {
+        Objects.checkIndex(endExclusive, tree.length);
+        long total = 0;
+        for (int i = endExclusive; i &gt; 0; i -= i &amp; -i) total += tree[i];
+        return total;
+    }
+    long sum(int start, int endExclusive) {
+        Objects.checkFromToIndex(start, endExclusive, tree.length-1);
+        return prefix(endExclusive) - prefix(start);
+    }
+}</code></pre></div></article></section>
+<section id="leetcode" class="track"><h2>100 LeetCode problems in Java</h2><p class="track-intro">A curated interview set grouped by pattern. Each entry gives the core idea, complexity and a Java 17-compatible implementation.</p>
+<p>Each snippet is independent. Put methods inside <code>class Solution</code> and add <code>import java.util.*;</code> as needed. For design problems, submit the named class as a top-level class by removing <code>static</code>. LeetCode supplies <code>ListNode</code>, <code>TreeNode</code> or <code>Node</code> where required. Auxiliary space excludes the returned result unless stated. In trees, <code>h</code> is height and <code>w</code> is maximum width.</p>
+<div id="search-tools" hidden><label for="problem-search">Search problems</label><input id="problem-search" type="search" placeholder="Try 206, trie, or dynamic programming"><p id="problem-count" role="status">100 of 100 problems</p></div>
+<div class="jump"><a href="#set-arrays-and-hashing">Arrays and hashing</a><a href="#set-two-pointers-and-sliding-windows">Two pointers and sliding windows</a><a href="#set-stack-and-binary-search">Stack and binary search</a><a href="#set-linked-lists">Linked lists</a><a href="#set-trees-and-tries">Trees and tries</a><a href="#set-heaps-and-intervals">Heaps and intervals</a><a href="#set-graphs">Graphs</a><a href="#set-backtracking">Backtracking</a><a href="#set-dynamic-programming">Dynamic programming</a><a href="#set-greedy-bits-and-matrices">Greedy, bits and matrices</a></div>
+<section data-group id="set-arrays-and-hashing"><h3>Arrays and hashing</h3><article data-problem id="lc-1"><h3>1. Two Sum</h3><p><a href="https://leetcode.com/problems/two-sum/">View problem on LeetCode ↗</a></p><p>Look up the complement before inserting the current number so an index cannot pair with itself.</p><p class="cost">Time / space · O(n) / O(n)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int[] twoSum(int[] a,int t){
+    Map&lt;Integer,Integer&gt; m=new HashMap&lt;&gt;();
+    for(int i=0;i&lt;a.length;i++){
+        Integer j=m.get(t-a[i]);
+        if(j!=null)return new int[]{
+            j,i
+        }
+        ;
+        m.put(a[i],i);
+    }
+    return new int[0];
+}</code></pre></div></details></article><article data-problem id="lc-217"><h3>217. Contains Duplicate</h3><p><a href="https://leetcode.com/problems/contains-duplicate/">View problem on LeetCode ↗</a></p><p>A failed set insertion proves the value already appeared.</p><p class="cost">Time / space · O(n) / O(n)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>boolean containsDuplicate(int[] a){
+    Set&lt;Integer&gt; s=new HashSet&lt;&gt;();
+    for(int x:a)if(!s.add(x))return true;
+    return false;
+}</code></pre></div></details></article><article data-problem id="lc-242"><h3>242. Valid Anagram</h3><p><a href="https://leetcode.com/problems/valid-anagram/">View problem on LeetCode ↗</a></p><p>For lowercase input, charge one string and subtract the other in the same frequency array.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>boolean isAnagram(String a,String b){
+    if(a.length()!=b.length())return false;
+    int[] f=new int[26];
+    for(int i=0;i&lt;a.length();i++){
+        f[a.charAt(i)-&#x27;a&#x27;]++;
+        f[b.charAt(i)-&#x27;a&#x27;]--;
+    }
+    for(int x:f)if(x!=0)return false;
+    return true;
+}</code></pre></div></details></article><article data-problem id="lc-49"><h3>49. Group Anagrams</h3><p><a href="https://leetcode.com/problems/group-anagrams/">View problem on LeetCode ↗</a></p><p>Sort each word’s letters to obtain a canonical grouping key.</p><p class="cost">Time / space · O(n k log k) / O(nk)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>List&lt;List&lt;String&gt;&gt; groupAnagrams(String[] a){
+    Map&lt;String,List&lt;String&gt;&gt; m=new HashMap&lt;&gt;();
+    for(String w:a){
+        char[] c=w.toCharArray();
+        Arrays.sort(c);
+        m.computeIfAbsent(new String(c),k-&gt;new ArrayList&lt;&gt;()).add(w);
+    }
+    return new ArrayList&lt;&gt;(m.values());
+}</code></pre></div></details></article><article data-problem id="lc-347"><h3>347. Top K Frequent Elements</h3><p><a href="https://leetcode.com/problems/top-k-frequent-elements/">View problem on LeetCode ↗</a></p><p>Bucket values by frequency and scan the buckets from highest to lowest.</p><p class="cost">Time / space · O(n) / O(n)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int[] topKFrequent(int[] a,int k){
+    Map&lt;Integer,Integer&gt; f=new HashMap&lt;&gt;();
+    for(int x:a)f.merge(x,1,Integer::sum);
+    List&lt;List&lt;Integer&gt;&gt; b=new ArrayList&lt;&gt;();
+    for(int i=0;i&lt;=a.length;i++)b.add(new ArrayList&lt;&gt;());
+    f.forEach((x,c)-&gt;b.get(c).add(x));
+    int[] r=new int[k];
+    int j=0;
+    for(int i=a.length;i&gt;0&amp;&amp;j&lt;k;i--)for(int x:b.get(i)){
+        r[j++]=x;
+        if(j==k)break;
+    }
+    return r;
+}</code></pre></div></details></article><article data-problem id="lc-238"><h3>238. Product of Array Except Self</h3><p><a href="https://leetcode.com/problems/product-of-array-except-self/">View problem on LeetCode ↗</a></p><p>Store each left product in the output, then multiply by the running right product.</p><p class="cost">Time / space · O(n) / O(1) excluding output</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int[] productExceptSelf(int[] a){
+    int[] r=new int[a.length];
+    int p=1;
+    for(int i=0;i&lt;a.length;i++){
+        r[i]=p;
+        p*=a[i];
+    }
+    p=1;
+    for(int i=a.length-1;i&gt;=0;i--){
+        r[i]*=p;
+        p*=a[i];
+    }
+    return r;
+}</code></pre></div></details></article><article data-problem id="lc-128"><h3>128. Longest Consecutive Sequence</h3><p><a href="https://leetcode.com/problems/longest-consecutive-sequence/">View problem on LeetCode ↗</a></p><p>Expand only from values with no predecessor, so each run is traversed once.</p><p class="cost">Time / space · O(n) / O(n)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int longestConsecutive(int[] a){
+    Set&lt;Integer&gt;s=new HashSet&lt;&gt;();
+    for(int x:a)s.add(x);
+    int best=0;
+    for(int x:s)if(x==Integer.MIN_VALUE||!s.contains(x-1)){
+        int y=x;
+        while(y!=Integer.MAX_VALUE&amp;&amp;s.contains(y+1))y++;
+        best=Math.max(best,y-x+1);
+    }
+    return best;
+}</code></pre></div></details></article><article data-problem id="lc-169"><h3>169. Majority Element</h3><p><a href="https://leetcode.com/problems/majority-element/">View problem on LeetCode ↗</a></p><p>Cancel votes for different values. The guaranteed majority survives cancellation.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int majorityElement(int[] a){
+    int c=0,v=0;
+    for(int x:a){
+        if(c==0)v=x;
+        c+=x==v?1:-1;
+    }
+    return v;
+}</code></pre></div></details></article><article data-problem id="lc-560"><h3>560. Subarray Sum Equals K</h3><p><a href="https://leetcode.com/problems/subarray-sum-equals-k/">View problem on LeetCode ↗</a></p><p>A prefix sum p closes one valid subarray for each earlier prefix p-k. Seed the empty prefix.</p><p class="cost">Time / space · O(n) / O(n)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int subarraySum(int[] a,int k){
+    Map&lt;Integer,Integer&gt; m=new HashMap&lt;&gt;();
+    m.put(0,1);
+    int p=0,r=0;
+    for(int x:a){
+        p+=x;
+        r+=m.getOrDefault(p-k,0);
+        m.merge(p,1,Integer::sum);
+    }
+    return r;
+}</code></pre></div></details></article><article data-problem id="lc-41"><h3>41. First Missing Positive</h3><p><a href="https://leetcode.com/problems/first-missing-positive/">View problem on LeetCode ↗</a></p><p>Place each in-range value v at index v-1, then find the first mismatch.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int firstMissingPositive(int[] a){
+    for(int i=0;i&lt;a.length;i++)while(a[i]&gt;0&amp;&amp;a[i]&lt;=a.length&amp;&amp;a[a[i]-1]!=a[i]){
+        int j=a[i]-1,t=a[j];
+        a[j]=a[i];
+        a[i]=t;
+    }
+    for(int i=0;i&lt;a.length;i++)if(a[i]!=i+1)return i+1;
+    return a.length+1;
+}</code></pre></div></details></article></section><section data-group id="set-two-pointers-and-sliding-windows"><h3>Two pointers and sliding windows</h3><article data-problem id="lc-125"><h3>125. Valid Palindrome</h3><p><a href="https://leetcode.com/problems/valid-palindrome/">View problem on LeetCode ↗</a></p><p>Skip punctuation and compare the remaining characters from both ends.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>boolean isPalindrome(String s){
+    int l=0,r=s.length()-1;
+    while(l&lt;r){
+        char a=s.charAt(l),b=s.charAt(r);
+        if(!Character.isLetterOrDigit(a))l++;
+        else if(!Character.isLetterOrDigit(b))r--;
+        else{
+            if(Character.toLowerCase(a)!=Character.toLowerCase(b))return false;
+            l++;
+            r--;
+        }
+    }
+    return true;
+}</code></pre></div></details></article><article data-problem id="lc-167"><h3>167. Two Sum II</h3><p><a href="https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/">View problem on LeetCode ↗</a></p><p>Sorted order lets a small sum discard the left value and a large sum discard the right value.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int[] twoSum(int[] a,int t){
+    int l=0,r=a.length-1;
+    while(l&lt;r){
+        int s=a[l]+a[r];
+        if(s==t)return new int[]{
+            l+1,r+1
+        }
+        ;
+        if(s&lt;t)l++;
+        else r--;
+    }
+    return new int[0];
+}</code></pre></div></details></article><article data-problem id="lc-15"><h3>15. 3Sum</h3><p><a href="https://leetcode.com/problems/3sum/">View problem on LeetCode ↗</a></p><p>Sort, fix one value, and find the remaining pair with two pointers. Skip repeated values.</p><p class="cost">Time / space · O(n²) / O(log n) sort stack excluding output</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>List&lt;List&lt;Integer&gt;&gt; threeSum(int[] a){
+    Arrays.sort(a);
+    List&lt;List&lt;Integer&gt;&gt; ans=new ArrayList&lt;&gt;();
+    for(int i=0;i+2&lt;a.length;i++){
+        if(i&gt;0&amp;&amp;a[i]==a[i-1])continue;
+        int l=i+1,r=a.length-1;
+        while(l&lt;r){
+            int s=a[i]+a[l]+a[r];
+            if(s&lt;0)l++;
+            else if(s&gt;0)r--;
+            else{
+                ans.add(List.of(a[i],a[l++],a[r--]));
+                while(l&lt;r&amp;&amp;a[l]==a[l-1])l++;
+            }
+        }
+    }
+    return ans;
+}</code></pre></div></details></article><article data-problem id="lc-11"><h3>11. Container With Most Water</h3><p><a href="https://leetcode.com/problems/container-with-most-water/">View problem on LeetCode ↗</a></p><p>Only replacing the shorter wall can improve the area as the width shrinks.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int maxArea(int[] a){
+    int l=0,r=a.length-1,b=0;
+    while(l&lt;r){
+        b=Math.max(b,(r-l)*Math.min(a[l],a[r]));
+        if(a[l]&lt;a[r])l++;
+        else r--;
+    }
+    return b;
+}</code></pre></div></details></article><article data-problem id="lc-42"><h3>42. Trapping Rain Water</h3><p><a href="https://leetcode.com/problems/trapping-rain-water/">View problem on LeetCode ↗</a></p><p>Advance the side with the smaller known boundary. Its maximum determines local water.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int trap(int[] a){
+    int l=0,r=a.length-1,lm=0,rm=0,ans=0;
+    while(l&lt;=r){
+        if(lm&lt;=rm){
+            lm=Math.max(lm,a[l]);
+            ans+=lm-a[l++];
+        }
+        else{
+            rm=Math.max(rm,a[r]);
+            ans+=rm-a[r--];
+        }
+    }
+    return ans;
+}</code></pre></div></details></article><article data-problem id="lc-121"><h3>121. Best Time to Buy and Sell Stock</h3><p><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock/">View problem on LeetCode ↗</a></p><p>Treat each price as a possible sale and subtract the lowest price seen so far.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int maxProfit(int[] a){
+    int min=Integer.MAX_VALUE,b=0;
+    for(int x:a){
+        min=Math.min(min,x);
+        b=Math.max(b,x-min);
+    }
+    return b;
+}</code></pre></div></details></article><article data-problem id="lc-3"><h3>3. Longest Substring Without Repeating Characters</h3><p><a href="https://leetcode.com/problems/longest-substring-without-repeating-characters/">View problem on LeetCode ↗</a></p><p>Move the left endpoint beyond the last occurrence only when it falls inside the current window.</p><p class="cost">Time / space · O(n) / O(min(n, alphabet))</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int lengthOfLongestSubstring(String s){
+    Map&lt;Character,Integer&gt; m=new HashMap&lt;&gt;();
+    int l=0,b=0;
+    for(int r=0;r&lt;s.length();r++){
+        Integer j=m.put(s.charAt(r),r);
+        if(j!=null)l=Math.max(l,j+1);
+        b=Math.max(b,r-l+1);
+    }
+    return b;
+}</code></pre></div></details></article><article data-problem id="lc-424"><h3>424. Longest Repeating Character Replacement</h3><p><a href="https://leetcode.com/problems/longest-repeating-character-replacement/">View problem on LeetCode ↗</a></p><p>Track the largest frequency seen. If window length exceeds that frequency plus k, shrink.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int characterReplacement(String s,int k){
+    int[] f=new int[26];
+    int l=0,b=0,max=0;
+    for(int r=0;r&lt;s.length();r++){
+        max=Math.max(max,++f[s.charAt(r)-&#x27;A&#x27;]);
+        if(r-l+1-max&gt;k)f[s.charAt(l++)-&#x27;A&#x27;]--;
+        b=Math.max(b,r-l+1);
+    }
+    return b;
+}</code></pre></div></details></article><article data-problem id="lc-76"><h3>76. Minimum Window Substring</h3><p><a href="https://leetcode.com/problems/minimum-window-substring/">View problem on LeetCode ↗</a></p><p>Count missing characters including duplicates. Once coverage is complete, remove left characters while preserving coverage.</p><p class="cost">Time / space · O(n+m) / O(alphabet)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>String minWindow(String s,String t){
+    if(t.isEmpty())return &quot;&quot;;
+    int[] need=new int[65536];
+    for(char c:t.toCharArray())need[c]++;
+    int missing=t.length(),l=0,start=0,best=Integer.MAX_VALUE;
+    for(int r=0;r&lt;s.length();r++){
+        if(need[s.charAt(r)]--&gt;0)missing--;
+        while(missing==0){
+            if(r-l+1&lt;best){
+                start=l;
+                best=r-l+1;
+            }
+            if(++need[s.charAt(l++)]&gt;0)missing++;
+        }
+    }
+    return best==Integer.MAX_VALUE?&quot;&quot;:s.substring(start,start+best);
+}</code></pre></div></details></article><article data-problem id="lc-239"><h3>239. Sliding Window Maximum</h3><p><a href="https://leetcode.com/problems/sliding-window-maximum/">View problem on LeetCode ↗</a></p><p>Keep indices in a decreasing deque. Expire old indices at the front and remove dominated values from the back.</p><p class="cost">Time / space · O(n) / O(k)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int[] maxSlidingWindow(int[] a,int k){
+    int[] r=new int[a.length-k+1];
+    Deque&lt;Integer&gt;d=new ArrayDeque&lt;&gt;();
+    for(int i=0;i&lt;a.length;i++){
+        if(!d.isEmpty()&amp;&amp;d.peekFirst()&lt;=i-k)d.removeFirst();
+        while(!d.isEmpty()&amp;&amp;a[d.peekLast()]&lt;=a[i])d.removeLast();
+        d.addLast(i);
+        if(i&gt;=k-1)r[i-k+1]=a[d.peekFirst()];
+    }
+    return r;
+}</code></pre></div></details></article></section><section data-group id="set-stack-and-binary-search"><h3>Stack and binary search</h3><article data-problem id="lc-20"><h3>20. Valid Parentheses</h3><p><a href="https://leetcode.com/problems/valid-parentheses/">View problem on LeetCode ↗</a></p><p>Push the expected closing bracket. A close must match the most recent expectation.</p><p class="cost">Time / space · O(n) / O(n)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>boolean isValid(String s){
+    Deque&lt;Character&gt;d=new ArrayDeque&lt;&gt;();
+    for(char c:s.toCharArray()){
+        switch(c){
+            case &#x27;(&#x27; -&gt; d.push(&#x27;)&#x27;);
+            case &#x27;[&#x27; -&gt; d.push(&#x27;]&#x27;);
+            case &#x27;{&#x27; -&gt; d.push(&#x27;}&#x27;);
+            default -&gt; {
+                if(d.isEmpty()||d.pop()!=c)return false;
+            }
+        }
+    }
+    return d.isEmpty();
+}</code></pre></div></details></article><article data-problem id="lc-155"><h3>155. Min Stack</h3><p><a href="https://leetcode.com/problems/min-stack/">View problem on LeetCode ↗</a></p><p>Save the running minimum alongside each stack entry so popping also restores the previous minimum.</p><p class="cost">Time / space · O(1) per operation / O(n)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static class MinStack{
+    Deque&lt;int[]&gt; d=new ArrayDeque&lt;&gt;();
+    public void push(int x){
+        d.push(new int[]{
+            x,d.isEmpty()?x:Math.min(x,d.peek()[1])
+        }
+        );
+    }
+    public void pop(){
+        d.pop();
+    }
+    public int top(){
+        return d.peek()[0];
+    }
+    public int getMin(){
+        return d.peek()[1];
+    }
+}</code></pre></div></details></article><article data-problem id="lc-150"><h3>150. Evaluate Reverse Polish Notation</h3><p><a href="https://leetcode.com/problems/evaluate-reverse-polish-notation/">View problem on LeetCode ↗</a></p><p>Pop the right operand before the left operand, especially for division and subtraction.</p><p class="cost">Time / space · O(n) / O(n)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int evalRPN(String[] a){
+    Deque&lt;Integer&gt;d=new ArrayDeque&lt;&gt;();
+    for(String s:a){
+        if(s.equals(&quot;+&quot;)||s.equals(&quot;-&quot;)||s.equals(&quot;*&quot;)||s.equals(&quot;/&quot;)){
+            int y=d.pop(),x=d.pop();
+            d.push(switch(s){
+                case &quot;+&quot;-&gt;x+y;case &quot;-&quot;-&gt;x-y;case &quot;*&quot;-&gt;x*y;default-&gt;x/y;
+            }
+            );
+        }
+        else d.push(Integer.parseInt(s));
+    }
+    return d.pop();
+}</code></pre></div></details></article><article data-problem id="lc-739"><h3>739. Daily Temperatures</h3><p><a href="https://leetcode.com/problems/daily-temperatures/">View problem on LeetCode ↗</a></p><p>A warmer day resolves indices stored in a decreasing stack.</p><p class="cost">Time / space · O(n) / O(n)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int[] dailyTemperatures(int[] a){
+    int[] r=new int[a.length];
+    Deque&lt;Integer&gt;d=new ArrayDeque&lt;&gt;();
+    for(int i=0;i&lt;a.length;i++){
+        while(!d.isEmpty()&amp;&amp;a[d.peek()]&lt;a[i]){
+            int j=d.pop();
+            r[j]=i-j;
+        }
+        d.push(i);
+    }
+    return r;
+}</code></pre></div></details></article><article data-problem id="lc-84"><h3>84. Largest Rectangle in Histogram</h3><p><a href="https://leetcode.com/problems/largest-rectangle-in-histogram/">View problem on LeetCode ↗</a></p><p>When a shorter bar appears, pop taller bars and compute their span from the preceding stack index.</p><p class="cost">Time / space · O(n) / O(n)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int largestRectangleArea(int[] a){
+    Deque&lt;Integer&gt;d=new ArrayDeque&lt;&gt;();
+    int best=0;
+    for(int i=0;i&lt;=a.length;i++){
+        int h=i==a.length?0:a[i];
+        while(!d.isEmpty()&amp;&amp;a[d.peek()]&gt;h){
+            int old=a[d.pop()];
+            best=Math.max(best,old*(i-(d.isEmpty()?-1:d.peek())-1));
+        }
+        d.push(i);
+    }
+    return best;
+}</code></pre></div></details></article><article data-problem id="lc-704"><h3>704. Binary Search</h3><p><a href="https://leetcode.com/problems/binary-search/">View problem on LeetCode ↗</a></p><p>Keep an inclusive candidate range and discard the half ruled out by the midpoint.</p><p class="cost">Time / space · O(log n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int search(int[] a,int t){
+    int l=0,r=a.length-1;
+    while(l&lt;=r){
+        int m=l+(r-l)/2;
+        if(a[m]==t)return m;
+        if(a[m]&lt;t)l=m+1;
+        else r=m-1;
+    }
+    return -1;
+}</code></pre></div></details></article><article data-problem id="lc-33"><h3>33. Search in Rotated Sorted Array</h3><p><a href="https://leetcode.com/problems/search-in-rotated-sorted-array/">View problem on LeetCode ↗</a></p><p>With distinct values at least one half is sorted. Test whether its bounds contain the target.</p><p class="cost">Time / space · O(log n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int search(int[] a,int t){
+    int l=0,r=a.length-1;
+    while(l&lt;=r){
+        int m=l+(r-l)/2;
+        if(a[m]==t)return m;
+        if(a[l]&lt;=a[m]){
+            if(a[l]&lt;=t&amp;&amp;t&lt;a[m])r=m-1;
+            else l=m+1;
+        }
+        else{
+            if(a[m]&lt;t&amp;&amp;t&lt;=a[r])l=m+1;
+            else r=m-1;
+        }
+    }
+    return -1;
+}</code></pre></div></details></article><article data-problem id="lc-153"><h3>153. Find Minimum in Rotated Sorted Array</h3><p><a href="https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/">View problem on LeetCode ↗</a></p><p>Compare the midpoint to the rightmost value to locate the rotation pivot.</p><p class="cost">Time / space · O(log n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int findMin(int[] a){
+    int l=0,r=a.length-1;
+    while(l&lt;r){
+        int m=l+(r-l)/2;
+        if(a[m]&gt;a[r])l=m+1;
+        else r=m;
+    }
+    return a[l];
+}</code></pre></div></details></article><article data-problem id="lc-74"><h3>74. Search a 2D Matrix</h3><p><a href="https://leetcode.com/problems/search-a-2d-matrix/">View problem on LeetCode ↗</a></p><p>Treat the matrix as one sorted list and convert a flat index by division and remainder.</p><p class="cost">Time / space · O(log(rows × cols)) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>boolean searchMatrix(int[][] a,int t){
+    int n=a[0].length,l=0,r=a.length*n-1;
+    while(l&lt;=r){
+        int m=l+(r-l)/2,v=a[m/n][m%n];
+        if(v==t)return true;
+        if(v&lt;t)l=m+1;
+        else r=m-1;
+    }
+    return false;
+}</code></pre></div></details></article><article data-problem id="lc-875"><h3>875. Koko Eating Bananas</h3><p><a href="https://leetcode.com/problems/koko-eating-bananas/">View problem on LeetCode ↗</a></p><p>Search for the smallest rate whose total hours fit. Use long arithmetic for the total.</p><p class="cost">Time / space · O(n log M) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int minEatingSpeed(int[] a,int h){
+    int l=1,r=0;
+    for(int x:a)r=Math.max(r,x);
+    while(l&lt;r){
+        int m=l+(r-l)/2;
+        long hours=0;
+        for(int x:a)hours+=(x+(long)m-1)/m;
+        if(hours&gt;h)l=m+1;
+        else r=m;
+    }
+    return l;
+}</code></pre></div></details></article></section><section data-group id="set-linked-lists"><h3>Linked lists</h3><article data-problem id="lc-206"><h3>206. Reverse Linked List</h3><p><a href="https://leetcode.com/problems/reverse-linked-list/">View problem on LeetCode ↗</a></p><p>Save next before reversing a link. The previous pointer heads the reversed prefix.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>ListNode reverseList(ListNode h){
+    ListNode p=null;
+    while(h!=null){
+        ListNode n=h.next;
+        h.next=p;
+        p=h;
+        h=n;
+    }
+    return p;
+}</code></pre></div></details></article><article data-problem id="lc-21"><h3>21. Merge Two Sorted Lists</h3><p><a href="https://leetcode.com/problems/merge-two-sorted-lists/">View problem on LeetCode ↗</a></p><p>Append the smaller node at each step and use a sentinel for the output head.</p><p class="cost">Time / space · O(n+m) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>ListNode mergeTwoLists(ListNode a,ListNode b){
+    ListNode s=new ListNode(0),t=s;
+    while(a!=null&amp;&amp;b!=null){
+        if(a.val&lt;=b.val){
+            t.next=a;
+            a=a.next;
+        }
+        else{
+            t.next=b;
+            b=b.next;
+        }
+        t=t.next;
+    }
+    t.next=a!=null?a:b;
+    return s.next;
+}</code></pre></div></details></article><article data-problem id="lc-141"><h3>141. Linked List Cycle</h3><p><a href="https://leetcode.com/problems/linked-list-cycle/">View problem on LeetCode ↗</a></p><p>Move one pointer twice as fast. Inside a cycle the pointers eventually coincide.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>boolean hasCycle(ListNode h){
+    ListNode s=h,f=h;
+    while(f!=null&amp;&amp;f.next!=null){
+        s=s.next;
+        f=f.next.next;
+        if(s==f)return true;
+    }
+    return false;
+}</code></pre></div></details></article><article data-problem id="lc-19"><h3>19. Remove Nth Node From End of List</h3><p><a href="https://leetcode.com/problems/remove-nth-node-from-end-of-list/">View problem on LeetCode ↗</a></p><p>Maintain an n-node gap, and use a sentinel so the front node can also be removed.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>ListNode removeNthFromEnd(ListNode h,int n){
+    ListNode d=new ListNode(0);
+    d.next=h;
+    ListNode f=d,s=d;
+    for(int i=0;i&lt;n;i++)f=f.next;
+    while(f.next!=null){
+        f=f.next;
+        s=s.next;
+    }
+    s.next=s.next.next;
+    return d.next;
+}</code></pre></div></details></article><article data-problem id="lc-2"><h3>2. Add Two Numbers</h3><p><a href="https://leetcode.com/problems/add-two-numbers/">View problem on LeetCode ↗</a></p><p>Build the result digit by digit, carrying at most one into the next position.</p><p class="cost">Time / space · O(max(n,m)) / O(1) excluding output</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>ListNode addTwoNumbers(ListNode a,ListNode b){
+    ListNode d=new ListNode(0),t=d;
+    int c=0;
+    while(a!=null||b!=null||c!=0){
+        int s=c;
+        if(a!=null){
+            s+=a.val;
+            a=a.next;
+        }
+        if(b!=null){
+            s+=b.val;
+            b=b.next;
+        }
+        t.next=new ListNode(s%10);
+        t=t.next;
+        c=s/10;
+    }
+    return d.next;
+}</code></pre></div></details></article><article data-problem id="lc-143"><h3>143. Reorder List</h3><p><a href="https://leetcode.com/problems/reorder-list/">View problem on LeetCode ↗</a></p><p>Split at the midpoint, reverse the second half, and weave the halves together.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>void reorderList(ListNode h){
+    if(h==null)return;
+    ListNode s=h,f=h;
+    while(f.next!=null&amp;&amp;f.next.next!=null){
+        s=s.next;
+        f=f.next.next;
+    }
+    ListNode p=null,b=s.next;
+    s.next=null;
+    while(b!=null){
+        ListNode n=b.next;
+        b.next=p;
+        p=b;
+        b=n;
+    }
+    while(p!=null){
+        ListNode a=h.next,n=p.next;
+        h.next=p;
+        p.next=a;
+        h=a;
+        p=n;
+    }
+}</code></pre></div></details></article><article data-problem id="lc-23"><h3>23. Merge k Sorted Lists</h3><p><a href="https://leetcode.com/problems/merge-k-sorted-lists/">View problem on LeetCode ↗</a></p><p>Hold one node per nonempty list in a min-heap and enqueue a node’s successor after taking it.</p><p class="cost">Time / space · O(N log k) / O(k)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>ListNode mergeKLists(ListNode[] a){
+    PriorityQueue&lt;ListNode&gt; q=new PriorityQueue&lt;&gt;(Comparator.comparingInt(n-&gt;n.val));
+    for(ListNode h:a)if(h!=null)q.add(h);
+    ListNode d=new ListNode(0),t=d;
+    while(!q.isEmpty()){
+        t.next=q.remove();
+        t=t.next;
+        if(t.next!=null)q.add(t.next);
+    }
+    return d.next;
+}</code></pre></div></details></article><article data-problem id="lc-25"><h3>25. Reverse Nodes in k-Group</h3><p><a href="https://leetcode.com/problems/reverse-nodes-in-k-group/">View problem on LeetCode ↗</a></p><p>Verify a full group before reversing it, using the first node of the next group as the reversal boundary.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>ListNode reverseKGroup(ListNode h,int k){
+    ListNode d=new ListNode(0);
+    d.next=h;
+    ListNode p=d;
+    while(true){
+        ListNode end=p;
+        for(int i=0;i&lt;k&amp;&amp;end!=null;i++)end=end.next;
+        if(end==null)return d.next;
+        ListNode stop=end.next,cur=p.next,prev=stop,tail=cur;
+        while(cur!=stop){
+            ListNode n=cur.next;
+            cur.next=prev;
+            prev=cur;
+            cur=n;
+        }
+        p.next=end;
+        p=tail;
+    }
+}</code></pre></div></details></article><article data-problem id="lc-146"><h3>146. LRU Cache</h3><p><a href="https://leetcode.com/problems/lru-cache/">View problem on LeetCode ↗</a></p><p>Use an access-ordered LinkedHashMap. Access moves entries to the newest position; evict the eldest on overflow.</p><p class="cost">Time / space · O(1) average per operation / O(capacity)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static class LRUCache{
+    final int cap;
+    final LinkedHashMap&lt;Integer,Integer&gt; m=new LinkedHashMap&lt;&gt;(16,.75f,true);
+    LRUCache(int capacity){
+        cap=capacity;
+    }
+    public int get(int k){
+        return m.getOrDefault(k,-1);
+    }
+    public void put(int k,int v){
+        m.put(k,v);
+        if(m.size()&gt;cap)m.remove(m.keySet().iterator().next());
+    }
+}</code></pre></div></details></article></section><section data-group id="set-trees-and-tries"><h3>Trees and tries</h3><article data-problem id="lc-226"><h3>226. Invert Binary Tree</h3><p><a href="https://leetcode.com/problems/invert-binary-tree/">View problem on LeetCode ↗</a></p><p>Invert each subtree and swap the resulting child references.</p><p class="cost">Time / space · O(n) / O(h)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>TreeNode invertTree(TreeNode n){
+    if(n==null)return null;
+    TreeNode l=invertTree(n.left);
+    n.left=invertTree(n.right);
+    n.right=l;
+    return n;
+}</code></pre></div></details></article><article data-problem id="lc-104"><h3>104. Maximum Depth of Binary Tree</h3><p><a href="https://leetcode.com/problems/maximum-depth-of-binary-tree/">View problem on LeetCode ↗</a></p><p>The current depth is one plus the larger child depth.</p><p class="cost">Time / space · O(n) / O(h)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int maxDepth(TreeNode n){
+    return n==null?0:1+Math.max(maxDepth(n.left),maxDepth(n.right));
+}</code></pre></div></details></article><article data-problem id="lc-100"><h3>100. Same Tree</h3><p><a href="https://leetcode.com/problems/same-tree/">View problem on LeetCode ↗</a></p><p>Compare both shape and value at corresponding nodes.</p><p class="cost">Time / space · O(n) / O(h)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>boolean isSameTree(TreeNode a,TreeNode b){
+    if(a==null||b==null)return a==b;
+    return a.val==b.val&amp;&amp;isSameTree(a.left,b.left)&amp;&amp;isSameTree(a.right,b.right);
+}</code></pre></div></details></article><article data-problem id="lc-101"><h3>101. Symmetric Tree</h3><p><a href="https://leetcode.com/problems/symmetric-tree/">View problem on LeetCode ↗</a></p><p>Compare opposite children to check for a mirror rather than identical subtrees.</p><p class="cost">Time / space · O(n) / O(h)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>boolean isSymmetric(TreeNode r){
+    return r==null||mirror(r.left,r.right);
+}
+boolean mirror(TreeNode a,TreeNode b){
+    if(a==null||b==null)return a==b;
+    return a.val==b.val&amp;&amp;mirror(a.left,b.right)&amp;&amp;mirror(a.right,b.left);
+}</code></pre></div></details></article><article data-problem id="lc-543"><h3>543. Diameter of Binary Tree</h3><p><a href="https://leetcode.com/problems/diameter-of-binary-tree/">View problem on LeetCode ↗</a></p><p>At each node, the longest path through that node joins the heights of both children.</p><p class="cost">Time / space · O(n) / O(h)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int diameterOfBinaryTree(TreeNode r){
+    int[] best={
+        0
+    }
+    ;
+    height(r,best);
+    return best[0];
+}
+int height(TreeNode n,int[] b){
+    if(n==null)return 0;
+    int l=height(n.left,b),r=height(n.right,b);
+    b[0]=Math.max(b[0],l+r);
+    return 1+Math.max(l,r);
+}</code></pre></div></details></article><article data-problem id="lc-110"><h3>110. Balanced Binary Tree</h3><p><a href="https://leetcode.com/problems/balanced-binary-tree/">View problem on LeetCode ↗</a></p><p>Return a height or a sentinel for imbalance so each subtree is visited once.</p><p class="cost">Time / space · O(n) / O(h)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>boolean isBalanced(TreeNode r){
+    return ht(r)&gt;=0;
+}
+int ht(TreeNode n){
+    if(n==null)return 0;
+    int l=ht(n.left),r=ht(n.right);
+    if(l&lt;0||r&lt;0||Math.abs(l-r)&gt;1)return -1;
+    return 1+Math.max(l,r);
+}</code></pre></div></details></article><article data-problem id="lc-102"><h3>102. Binary Tree Level Order Traversal</h3><p><a href="https://leetcode.com/problems/binary-tree-level-order-traversal/">View problem on LeetCode ↗</a></p><p>Snapshot queue size before each level so newly enqueued children belong to the next level.</p><p class="cost">Time / space · O(n) / O(w) excluding output</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>List&lt;List&lt;Integer&gt;&gt; levelOrder(TreeNode r){
+    List&lt;List&lt;Integer&gt;&gt; out=new ArrayList&lt;&gt;();
+    if(r==null)return out;
+    Queue&lt;TreeNode&gt; q=new ArrayDeque&lt;&gt;();
+    q.add(r);
+    while(!q.isEmpty()){
+        List&lt;Integer&gt; row=new ArrayList&lt;&gt;();
+        for(int n=q.size();n&gt;0;n--){
+            TreeNode x=q.remove();
+            row.add(x.val);
+            if(x.left!=null)q.add(x.left);
+            if(x.right!=null)q.add(x.right);
+        }
+        out.add(row);
+    }
+    return out;
+}</code></pre></div></details></article><article data-problem id="lc-199"><h3>199. Binary Tree Right Side View</h3><p><a href="https://leetcode.com/problems/binary-tree-right-side-view/">View problem on LeetCode ↗</a></p><p>Visit left before right in BFS and record the last node at each level.</p><p class="cost">Time / space · O(n) / O(w) excluding output</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>List&lt;Integer&gt; rightSideView(TreeNode r){
+    List&lt;Integer&gt; a=new ArrayList&lt;&gt;();
+    if(r==null)return a;
+    Queue&lt;TreeNode&gt; q=new ArrayDeque&lt;&gt;();
+    q.add(r);
+    while(!q.isEmpty()){
+        for(int n=q.size();n&gt;0;n--){
+            TreeNode x=q.remove();
+            if(n==1)a.add(x.val);
+            if(x.left!=null)q.add(x.left);
+            if(x.right!=null)q.add(x.right);
+        }
+    }
+    return a;
+}</code></pre></div></details></article><article data-problem id="lc-98"><h3>98. Validate Binary Search Tree</h3><p><a href="https://leetcode.com/problems/validate-binary-search-tree/">View problem on LeetCode ↗</a></p><p>Pass a strict allowed interval downward, keeping restrictions from every ancestor.</p><p class="cost">Time / space · O(n) / O(h)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>boolean isValidBST(TreeNode r){
+    return valid(r,Long.MIN_VALUE,Long.MAX_VALUE);
+}
+boolean valid(TreeNode n,long lo,long hi){
+    return n==null||(lo&lt;n.val&amp;&amp;n.val&lt;hi&amp;&amp;valid(n.left,lo,n.val)&amp;&amp;valid(n.right,n.val,hi));
+}</code></pre></div></details></article><article data-problem id="lc-230"><h3>230. Kth Smallest Element in a BST</h3><p><a href="https://leetcode.com/problems/kth-smallest-element-in-a-bst/">View problem on LeetCode ↗</a></p><p>An inorder traversal visits a BST in sorted order. Stop at the kth visit.</p><p class="cost">Time / space · O(h+k) / O(h)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int kthSmallest(TreeNode r,int k){
+    Deque&lt;TreeNode&gt;d=new ArrayDeque&lt;&gt;();
+    while(r!=null||!d.isEmpty()){
+        while(r!=null){
+            d.push(r);
+            r=r.left;
+        }
+        r=d.pop();
+        if(--k==0)return r.val;
+        r=r.right;
+    }
+    throw new IllegalArgumentException();
+}</code></pre></div></details></article><article data-problem id="lc-236"><h3>236. Lowest Common Ancestor of a Binary Tree</h3><p><a href="https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/">View problem on LeetCode ↗</a></p><p>Return found targets upward. When both child branches report a target, the current node is the split point.</p><p class="cost">Time / space · O(n) / O(h)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>TreeNode lowestCommonAncestor(TreeNode r,TreeNode p,TreeNode q){
+    if(r==null||r==p||r==q)return r;
+    TreeNode a=lowestCommonAncestor(r.left,p,q),b=lowestCommonAncestor(r.right,p,q);
+    return a==null?b:b==null?a:r;
+}</code></pre></div></details></article><article data-problem id="lc-105"><h3>105. Construct Binary Tree from Preorder and Inorder Traversal</h3><p><a href="https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/">View problem on LeetCode ↗</a></p><p>Preorder supplies the next root. An inorder index map splits each subtree interval.</p><p class="cost">Time / space · O(n) / O(n)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>TreeNode buildTree(int[] p,int[] in){
+    Map&lt;Integer,Integer&gt; m=new HashMap&lt;&gt;();
+    for(int i=0;i&lt;in.length;i++)m.put(in[i],i);
+    return build(p,new int[]{
+        0
+    }
+    ,m,0,in.length-1);
+}
+TreeNode build(int[] p,int[] i,Map&lt;Integer,Integer&gt; m,int l,int r){
+    if(l&gt;r)return null;
+    TreeNode n=new TreeNode(p[i[0]++]);
+    int j=m.get(n.val);
+    n.left=build(p,i,m,l,j-1);
+    n.right=build(p,i,m,j+1,r);
+    return n;
+}</code></pre></div></details></article><article data-problem id="lc-124"><h3>124. Binary Tree Maximum Path Sum</h3><p><a href="https://leetcode.com/problems/binary-tree-maximum-path-sum/">View problem on LeetCode ↗</a></p><p>Return one downward branch to the parent, but evaluate a path using both nonnegative branches at each node.</p><p class="cost">Time / space · O(n) / O(h)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int maxPathSum(TreeNode r){
+    int[] b={
+        Integer.MIN_VALUE
+    }
+    ;
+    gain(r,b);
+    return b[0];
+}
+int gain(TreeNode n,int[] b){
+    if(n==null)return 0;
+    int l=Math.max(0,gain(n.left,b)),r=Math.max(0,gain(n.right,b));
+    b[0]=Math.max(b[0],n.val+l+r);
+    return n.val+Math.max(l,r);
+}</code></pre></div></details></article><article data-problem id="lc-208"><h3>208. Implement Trie</h3><p><a href="https://leetcode.com/problems/implement-trie-prefix-tree/">View problem on LeetCode ↗</a></p><p>Traverse one edge per character. A terminal marker distinguishes a whole word from a prefix.</p><p class="cost">Time / space · O(L) per operation / O(total inserted characters)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static class Trie{
+    Trie[] child=new Trie[26];
+    boolean end;
+    public void insert(String s){
+        Trie n=this;
+        for(char c:s.toCharArray()){
+            int i=c-&#x27;a&#x27;;
+            if(n.child[i]==null)n.child[i]=new Trie();
+            n=n.child[i];
+        }
+        n.end=true;
+    }
+    Trie node(String s){
+        Trie n=this;
+        for(char c:s.toCharArray()){
+            n=n.child[c-&#x27;a&#x27;];
+            if(n==null)return null;
+        }
+        return n;
+    }
+    public boolean search(String s){
+        Trie n=node(s);
+        return n!=null&amp;&amp;n.end;
+    }
+    public boolean startsWith(String s){
+        return node(s)!=null;
+    }
+}</code></pre></div></details></article><article data-problem id="lc-211"><h3>211. Design Add and Search Words Data Structure</h3><p><a href="https://leetcode.com/problems/design-add-and-search-words-data-structure/">View problem on LeetCode ↗</a></p><p>Branch into existing children only when a wildcard appears. Ordinary letters follow one edge.</p><p class="cost">Time / space · O(26^d × L) worst-case search / O(L) search stack</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static class WordDictionary{
+    WordDictionary[] kids=new WordDictionary[26];
+    boolean end;
+    public void addWord(String s){
+        WordDictionary n=this;
+        for(char c:s.toCharArray()){
+            int i=c-&#x27;a&#x27;;
+            if(n.kids[i]==null)n.kids[i]=new WordDictionary();
+            n=n.kids[i];
+        }
+        n.end=true;
+    }
+    public boolean search(String s){
+        return find(s,0);
+    }
+    boolean find(String s,int i){
+        if(i==s.length())return end;
+        char c=s.charAt(i);
+        if(c!=&#x27;.&#x27;)return kids[c-&#x27;a&#x27;]!=null&amp;&amp;kids[c-&#x27;a&#x27;].find(s,i+1);
+        for(WordDictionary n:kids)if(n!=null&amp;&amp;n.find(s,i+1))return true;
+        return false;
+    }
+}</code></pre></div></details></article></section><section data-group id="set-heaps-and-intervals"><h3>Heaps and intervals</h3><article data-problem id="lc-215"><h3>215. Kth Largest Element in an Array</h3><p><a href="https://leetcode.com/problems/kth-largest-element-in-an-array/">View problem on LeetCode ↗</a></p><p>Keep the largest k values in a min-heap. Its root is the kth largest.</p><p class="cost">Time / space · O(n log(k+1)) / O(k)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int findKthLargest(int[] a,int k){
+    PriorityQueue&lt;Integer&gt; q=new PriorityQueue&lt;&gt;();
+    for(int x:a){
+        q.add(x);
+        if(q.size()&gt;k)q.remove();
+    }
+    return q.element();
+}</code></pre></div></details></article><article data-problem id="lc-973"><h3>973. K Closest Points to Origin</h3><p><a href="https://leetcode.com/problems/k-closest-points-to-origin/">View problem on LeetCode ↗</a></p><p>Keep a max-heap of the closest k points and compare squared distances without square roots.</p><p class="cost">Time / space · O(n log(k+1)) / O(k)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int[][] kClosest(int[][] a,int k){
+    PriorityQueue&lt;int[]&gt; q=new PriorityQueue&lt;&gt;((x,y)-&gt;Long.compare(dist(y),dist(x)));
+    for(int[] p:a){
+        q.add(p);
+        if(q.size()&gt;k)q.remove();
+    }
+    return q.toArray(new int[0][]);
+}
+long dist(int[] p){
+    return (long)p[0]*p[0]+(long)p[1]*p[1];
+}</code></pre></div></details></article><article data-problem id="lc-295"><h3>295. Find Median from Data Stream</h3><p><a href="https://leetcode.com/problems/find-median-from-data-stream/">View problem on LeetCode ↗</a></p><p>Maintain a max-heap for the lower half and a min-heap for the upper half with sizes differing by at most one.</p><p class="cost">Time / space · O(log n) insert, O(1) median / O(n)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static class MedianFinder{
+    PriorityQueue&lt;Integer&gt; lo=new PriorityQueue&lt;&gt;(Comparator.reverseOrder()),hi=new PriorityQueue&lt;&gt;();
+    public void addNum(int x){
+        lo.add(x);
+        hi.add(lo.remove());
+        if(hi.size()&gt;lo.size())lo.add(hi.remove());
+    }
+    public double findMedian(){
+        return lo.size()==hi.size()?((long)lo.element()+hi.element())/2.0:lo.element();
+    }
+}</code></pre></div></details></article><article data-problem id="lc-56"><h3>56. Merge Intervals</h3><p><a href="https://leetcode.com/problems/merge-intervals/">View problem on LeetCode ↗</a></p><p>Sort by start and extend the last output interval when the next start is within its end.</p><p class="cost">Time / space · O(n log n) / O(n)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int[][] merge(int[][] a){
+    Arrays.sort(a,Comparator.comparingInt(x-&gt;x[0]));
+    List&lt;int[]&gt; r=new ArrayList&lt;&gt;();
+    for(int[] p:a){
+        if(r.isEmpty()||r.get(r.size()-1)[1]&lt;p[0])r.add(p.clone());
+        else{
+            int[] t=r.get(r.size()-1);
+            t[1]=Math.max(t[1],p[1]);
+        }
+    }
+    return r.toArray(new int[0][]);
+}</code></pre></div></details></article><article data-problem id="lc-57"><h3>57. Insert Interval</h3><p><a href="https://leetcode.com/problems/insert-interval/">View problem on LeetCode ↗</a></p><p>Copy intervals wholly before the new range, merge overlapping intervals, then copy the remainder.</p><p class="cost">Time / space · O(n) / O(1) excluding output</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int[][] insert(int[][] a,int[] p){
+    List&lt;int[]&gt; r=new ArrayList&lt;&gt;();
+    int i=0,l=p[0],h=p[1];
+    while(i&lt;a.length&amp;&amp;a[i][1]&lt;l)r.add(a[i++]);
+    while(i&lt;a.length&amp;&amp;a[i][0]&lt;=h){
+        l=Math.min(l,a[i][0]);
+        h=Math.max(h,a[i++][1]);
+    }
+    r.add(new int[]{
+        l,h
+    }
+    );
+    while(i&lt;a.length)r.add(a[i++]);
+    return r.toArray(new int[0][]);
+}</code></pre></div></details></article><article data-problem id="lc-435"><h3>435. Non-overlapping Intervals</h3><p><a href="https://leetcode.com/problems/non-overlapping-intervals/">View problem on LeetCode ↗</a></p><p>Keep compatible intervals with the earliest ending time to leave the most room for later choices.</p><p class="cost">Time / space · O(n log n) / O(n) sort storage</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int eraseOverlapIntervals(int[][] a){
+    Arrays.sort(a,Comparator.comparingInt(x-&gt;x[1]));
+    int end=Integer.MIN_VALUE,kept=0;
+    for(int[] p:a)if(p[0]&gt;=end){
+        kept++;
+        end=p[1];
+    }
+    return a.length-kept;
+}</code></pre></div></details></article><article data-problem id="lc-621"><h3>621. Task Scheduler</h3><p><a href="https://leetcode.com/problems/task-scheduler/">View problem on LeetCode ↗</a></p><p>The most frequent task determines the skeleton of cooldown blocks. Other jobs fill or extend those blocks.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int leastInterval(char[] a,int n){
+    int[] f=new int[26];
+    int max=0,ties=0;
+    for(char c:a)max=Math.max(max,++f[c-&#x27;A&#x27;]);
+    for(int x:f)if(x==max)ties++;
+    return Math.max(a.length,(max-1)*(n+1)+ties);
+}</code></pre></div></details></article></section><section data-group id="set-graphs"><h3>Graphs</h3><article data-problem id="lc-200"><h3>200. Number of Islands</h3><p><a href="https://leetcode.com/problems/number-of-islands/">View problem on LeetCode ↗</a></p><p>Each unvisited land cell starts a component. Flood-fill to mark all connected land.</p><p class="cost">Time / space · O(rows × cols) / O(rows × cols)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int numIslands(char[][] a){
+    int c=0;
+    for(int i=0;i&lt;a.length;i++)for(int j=0;j&lt;a[i].length;j++)if(a[i][j]==&#x27;1&#x27;){
+        c++;
+        sink(a,i,j);
+    }
+    return c;
+}
+void sink(char[][] a,int i,int j){
+    if(i&lt;0||i&gt;=a.length||j&lt;0||j&gt;=a[i].length||a[i][j]!=&#x27;1&#x27;)return;
+    a[i][j]=&#x27;0&#x27;;
+    sink(a,i+1,j);
+    sink(a,i-1,j);
+    sink(a,i,j+1);
+    sink(a,i,j-1);
+}</code></pre></div></details></article><article data-problem id="lc-695"><h3>695. Max Area of Island</h3><p><a href="https://leetcode.com/problems/max-area-of-island/">View problem on LeetCode ↗</a></p><p>Count marked cells during each flood-fill and keep the maximum component size.</p><p class="cost">Time / space · O(rows × cols) / O(rows × cols)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int maxAreaOfIsland(int[][] a){
+    int b=0;
+    for(int i=0;i&lt;a.length;i++)for(int j=0;j&lt;a[i].length;j++)b=Math.max(b,area(a,i,j));
+    return b;
+}
+int area(int[][] a,int i,int j){
+    if(i&lt;0||i&gt;=a.length||j&lt;0||j&gt;=a[i].length||a[i][j]==0)return 0;
+    a[i][j]=0;
+    return 1+area(a,i+1,j)+area(a,i-1,j)+area(a,i,j+1)+area(a,i,j-1);
+}</code></pre></div></details></article><article data-problem id="lc-133"><h3>133. Clone Graph</h3><p><a href="https://leetcode.com/problems/clone-graph/">View problem on LeetCode ↗</a></p><p>Register the clone before visiting neighbors so cycles and shared edges reuse the same copy.</p><p class="cost">Time / space · O(V+E) / O(V) excluding output</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>Node cloneGraph(Node n){
+    return copy(n,new IdentityHashMap&lt;&gt;());
+}
+Node copy(Node n,Map&lt;Node,Node&gt; m){
+    if(n==null)return null;
+    if(m.containsKey(n))return m.get(n);
+    Node r=new Node(n.val);
+    m.put(n,r);
+    for(Node v:n.neighbors)r.neighbors.add(copy(v,m));
+    return r;
+}</code></pre></div></details></article><article data-problem id="lc-994"><h3>994. Rotting Oranges</h3><p><a href="https://leetcode.com/problems/rotting-oranges/">View problem on LeetCode ↗</a></p><p>Start BFS from every rotten orange. One BFS layer represents one minute of spread.</p><p class="cost">Time / space · O(rows × cols) / O(rows × cols)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int orangesRotting(int[][] a){
+    Queue&lt;int[]&gt; q=new ArrayDeque&lt;&gt;();
+    int fresh=0,t=0;
+    for(int i=0;i&lt;a.length;i++)for(int j=0;j&lt;a[i].length;j++){
+        if(a[i][j]==2)q.add(new int[]{
+            i,j
+        }
+        );
+        else if(a[i][j]==1)fresh++;
+    }
+    int[] d={
+        0,1,0,-1,0
+    }
+    ;
+    while(fresh&gt;0&amp;&amp;!q.isEmpty()){
+        t++;
+        for(int n=q.size();n&gt;0;n--){
+            int[] p=q.remove();
+            for(int k=0;k&lt;4;k++){
+                int i=p[0]+d[k],j=p[1]+d[k+1];
+                if(i&gt;=0&amp;&amp;i&lt;a.length&amp;&amp;j&gt;=0&amp;&amp;j&lt;a[i].length&amp;&amp;a[i][j]==1){
+                    a[i][j]=2;
+                    fresh--;
+                    q.add(new int[]{
+                        i,j
+                    }
+                    );
+                }
+            }
+        }
+    }
+    return fresh==0?t:-1;
+}</code></pre></div></details></article><article data-problem id="lc-207"><h3>207. Course Schedule</h3><p><a href="https://leetcode.com/problems/course-schedule/">View problem on LeetCode ↗</a></p><p>Repeatedly remove courses with no unmet prerequisites. A cycle leaves some courses unprocessed.</p><p class="cost">Time / space · O(V+E) / O(V+E)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>boolean canFinish(int n,int[][] p){
+    List&lt;List&lt;Integer&gt;&gt; g=new ArrayList&lt;&gt;();
+    int[] deg=new int[n];
+    for(int i=0;i&lt;n;i++)g.add(new ArrayList&lt;&gt;());
+    for(int[] e:p){
+        g.get(e[1]).add(e[0]);
+        deg[e[0]]++;
+    }
+    Queue&lt;Integer&gt; q=new ArrayDeque&lt;&gt;();
+    for(int i=0;i&lt;n;i++)if(deg[i]==0)q.add(i);
+    int c=0;
+    while(!q.isEmpty()){
+        c++;
+        for(int v:g.get(q.remove()))if(--deg[v]==0)q.add(v);
+    }
+    return c==n;
+}</code></pre></div></details></article><article data-problem id="lc-210"><h3>210. Course Schedule II</h3><p><a href="https://leetcode.com/problems/course-schedule-ii/">View problem on LeetCode ↗</a></p><p>Use topological BFS and record the order in which zero-indegree courses are removed.</p><p class="cost">Time / space · O(V+E) / O(V+E)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int[] findOrder(int n,int[][] p){
+    List&lt;List&lt;Integer&gt;&gt; g=new ArrayList&lt;&gt;();
+    int[] deg=new int[n],order=new int[n];
+    for(int i=0;i&lt;n;i++)g.add(new ArrayList&lt;&gt;());
+    for(int[] e:p){
+        g.get(e[1]).add(e[0]);
+        deg[e[0]]++;
+    }
+    Queue&lt;Integer&gt; q=new ArrayDeque&lt;&gt;();
+    for(int i=0;i&lt;n;i++)if(deg[i]==0)q.add(i);
+    int c=0;
+    while(!q.isEmpty()){
+        int u=q.remove();
+        order[c++]=u;
+        for(int v:g.get(u))if(--deg[v]==0)q.add(v);
+    }
+    return c==n?order:new int[0];
+}</code></pre></div></details></article><article data-problem id="lc-684"><h3>684. Redundant Connection</h3><p><a href="https://leetcode.com/problems/redundant-connection/">View problem on LeetCode ↗</a></p><p>An edge closes a cycle if both endpoints already share the same union-find representative.</p><p class="cost">Time / space · O(n α(n)) / O(n)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int[] findRedundantConnection(int[][] a){
+    int[] p=new int[a.length+1],size=new int[p.length];
+    for(int i=0;i&lt;p.length;i++){
+        p[i]=i;
+        size[i]=1;
+    }
+    for(int[] e:a){
+        int x=root(p,e[0]),y=root(p,e[1]);
+        if(x==y)return e;
+        if(size[x]&lt;size[y]){
+            int t=x;
+            x=y;
+            y=t;
+        }
+        p[y]=x;
+        size[x]+=size[y];
+    }
+    return new int[0];
+}
+int root(int[] p,int x){
+    while(x!=p[x]){
+        p[x]=p[p[x]];
+        x=p[x];
+    }
+    return x;
+}</code></pre></div></details></article><article data-problem id="lc-743"><h3>743. Network Delay Time</h3><p><a href="https://leetcode.com/problems/network-delay-time/">View problem on LeetCode ↗</a></p><p>Dijkstra finalizes the shortest reachable times using a min-heap. Skip outdated queue entries.</p><p class="cost">Time / space · O((V+E) log(V+E)) / O(V+E)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int networkDelayTime(int[][] a,int n,int k){
+    List&lt;List&lt;int[]&gt;&gt; g=new ArrayList&lt;&gt;();
+    for(int i=0;i&lt;=n;i++)g.add(new ArrayList&lt;&gt;());
+    for(int[] e:a)g.get(e[0]).add(new int[]{
+        e[1],e[2]
+    }
+    );
+    int[] d=new int[n+1];
+    Arrays.fill(d,Integer.MAX_VALUE);
+    d[k]=0;
+    PriorityQueue&lt;int[]&gt; q=new PriorityQueue&lt;&gt;(Comparator.comparingInt(x-&gt;x[1]));
+    q.add(new int[]{
+        k,0
+    }
+    );
+    while(!q.isEmpty()){
+        int[] x=q.remove();
+        if(x[1]!=d[x[0]])continue;
+        for(int[] e:g.get(x[0])){
+            int t=x[1]+e[1];
+            if(t&lt;d[e[0]]){
+                d[e[0]]=t;
+                q.add(new int[]{
+                    e[0],t
+                }
+                );
+            }
+        }
+    }
+    int b=0;
+    for(int i=1;i&lt;=n;i++)b=Math.max(b,d[i]);
+    return b==Integer.MAX_VALUE?-1:b;
+}</code></pre></div></details></article><article data-problem id="lc-127"><h3>127. Word Ladder</h3><p><a href="https://leetcode.com/problems/word-ladder/">View problem on LeetCode ↗</a></p><p>BFS finds the smallest transformation count. Remove each word from the dictionary when enqueued.</p><p class="cost">Time / space · O(N × 26 × L²) / O(NL)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int ladderLength(String begin,String end,List&lt;String&gt; words){
+    Set&lt;String&gt;s=new HashSet&lt;&gt;(words);
+    if(!s.contains(end))return 0;
+    Queue&lt;String&gt;q=new ArrayDeque&lt;&gt;();
+    q.add(begin);
+    s.remove(begin);
+    int depth=1;
+    while(!q.isEmpty()){
+        for(int n=q.size();n&gt;0;n--){
+            String w=q.remove();
+            if(w.equals(end))return depth;
+            char[] a=w.toCharArray();
+            for(int i=0;i&lt;a.length;i++){
+                char c=a[i];
+                for(char x=&#x27;a&#x27;;x&lt;=&#x27;z&#x27;;x++){
+                    a[i]=x;
+                    String v=new String(a);
+                    if(s.remove(v))q.add(v);
+                }
+                a[i]=c;
+            }
+        }
+        depth++;
+    }
+    return 0;
+}</code></pre></div></details></article><article data-problem id="lc-130"><h3>130. Surrounded Regions</h3><p><a href="https://leetcode.com/problems/surrounded-regions/">View problem on LeetCode ↗</a></p><p>Protect every region reachable from a boundary, then flip the remaining regions.</p><p class="cost">Time / space · O(rows × cols) / O(rows × cols)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>void solve(char[][] a){
+    int m=a.length,n=a[0].length;
+    for(int i=0;i&lt;m;i++){
+        mark(a,i,0);
+        mark(a,i,n-1);
+    }
+    for(int j=0;j&lt;n;j++){
+        mark(a,0,j);
+        mark(a,m-1,j);
+    }
+    for(char[] row:a)for(int j=0;j&lt;n;j++)row[j]=row[j]==&#x27;#&#x27;?&#x27;O&#x27;:&#x27;X&#x27;;
+}
+void mark(char[][] a,int i,int j){
+    if(i&lt;0||i&gt;=a.length||j&lt;0||j&gt;=a[i].length||a[i][j]!=&#x27;O&#x27;)return;
+    a[i][j]=&#x27;#&#x27;;
+    mark(a,i+1,j);
+    mark(a,i-1,j);
+    mark(a,i,j+1);
+    mark(a,i,j-1);
+}</code></pre></div></details></article></section><section data-group id="set-backtracking"><h3>Backtracking</h3><article data-problem id="lc-78"><h3>78. Subsets</h3><p><a href="https://leetcode.com/problems/subsets/">View problem on LeetCode ↗</a></p><p>Emit each partial selection, then branch by appending a later element.</p><p class="cost">Time / space · O(n 2^n) / O(n) excluding output</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>List&lt;List&lt;Integer&gt;&gt; subsets(int[] a){
+    List&lt;List&lt;Integer&gt;&gt; r=new ArrayList&lt;&gt;();
+    sub(a,0,new ArrayList&lt;&gt;(),r);
+    return r;
+}
+void sub(int[] a,int i,List&lt;Integer&gt; p,List&lt;List&lt;Integer&gt;&gt; r){
+    r.add(new ArrayList&lt;&gt;(p));
+    for(int j=i;j&lt;a.length;j++){
+        p.add(a[j]);
+        sub(a,j+1,p,r);
+        p.remove(p.size()-1);
+    }
+}</code></pre></div></details></article><article data-problem id="lc-46"><h3>46. Permutations</h3><p><a href="https://leetcode.com/problems/permutations/">View problem on LeetCode ↗</a></p><p>At each depth, choose an unused index and undo the choice after exploring its subtree.</p><p class="cost">Time / space · O(n × n!) / O(n) excluding output</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>List&lt;List&lt;Integer&gt;&gt; permute(int[] a){
+    List&lt;List&lt;Integer&gt;&gt; r=new ArrayList&lt;&gt;();
+    perm(a,new boolean[a.length],new ArrayList&lt;&gt;(),r);
+    return r;
+}
+void perm(int[] a,boolean[] used,List&lt;Integer&gt; p,List&lt;List&lt;Integer&gt;&gt; r){
+    if(p.size()==a.length){
+        r.add(new ArrayList&lt;&gt;(p));
+        return;
+    }
+    for(int i=0;i&lt;a.length;i++)if(!used[i]){
+        used[i]=true;
+        p.add(a[i]);
+        perm(a,used,p,r);
+        p.remove(p.size()-1);
+        used[i]=false;
+    }
+}</code></pre></div></details></article><article data-problem id="lc-39"><h3>39. Combination Sum</h3><p><a href="https://leetcode.com/problems/combination-sum/">View problem on LeetCode ↗</a></p><p>Choose candidates in one index order to suppress permutations of the same combination. Reuse the chosen index.</p><p class="cost">Time / space · Exponential / O(target / min) excluding output</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>List&lt;List&lt;Integer&gt;&gt; combinationSum(int[] a,int t){
+    List&lt;List&lt;Integer&gt;&gt; r=new ArrayList&lt;&gt;();
+    sum(a,t,0,new ArrayList&lt;&gt;(),r);
+    return r;
+}
+void sum(int[] a,int t,int i,List&lt;Integer&gt; p,List&lt;List&lt;Integer&gt;&gt; r){
+    if(t==0){
+        r.add(new ArrayList&lt;&gt;(p));
+        return;
+    }
+    for(int j=i;j&lt;a.length;j++)if(a[j]&lt;=t){
+        p.add(a[j]);
+        sum(a,t-a[j],j,p,r);
+        p.remove(p.size()-1);
+    }
+}</code></pre></div></details></article><article data-problem id="lc-17"><h3>17. Letter Combinations of a Phone Number</h3><p><a href="https://leetcode.com/problems/letter-combinations-of-a-phone-number/">View problem on LeetCode ↗</a></p><p>Each digit is a level in the search tree. Append a letter and remove it after recursion.</p><p class="cost">Time / space · O(n × 4^n) upper bound / O(n) excluding output</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>List&lt;String&gt; letterCombinations(String s){
+    List&lt;String&gt; r=new ArrayList&lt;&gt;();
+    if(!s.isEmpty())keys(s,0,new StringBuilder(),r);
+    return r;
+}
+void keys(String s,int i,StringBuilder p,List&lt;String&gt; r){
+    String[] map={
+        &quot;&quot;,&quot;&quot;,&quot;abc&quot;,&quot;def&quot;,&quot;ghi&quot;,&quot;jkl&quot;,&quot;mno&quot;,&quot;pqrs&quot;,&quot;tuv&quot;,&quot;wxyz&quot;
+    }
+    ;
+    if(i==s.length()){
+        r.add(p.toString());
+        return;
+    }
+    for(char c:map[s.charAt(i)-&#x27;0&#x27;].toCharArray()){
+        p.append(c);
+        keys(s,i+1,p,r);
+        p.setLength(p.length()-1);
+    }
+}</code></pre></div></details></article><article data-problem id="lc-22"><h3>22. Generate Parentheses</h3><p><a href="https://leetcode.com/problems/generate-parentheses/">View problem on LeetCode ↗</a></p><p>Open while an opening remains. Close only if there is an unmatched open bracket.</p><p class="cost">Time / space · O(n × Catalan(n)) / O(n) excluding output</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>List&lt;String&gt; generateParenthesis(int n){
+    List&lt;String&gt; r=new ArrayList&lt;&gt;();
+    gen(n,n,new StringBuilder(),r);
+    return r;
+}
+void gen(int o,int c,StringBuilder p,List&lt;String&gt; r){
+    if(c==0){
+        r.add(p.toString());
+        return;
+    }
+    if(o&gt;0){
+        p.append(&#x27;(&#x27;);
+        gen(o-1,c,p,r);
+        p.setLength(p.length()-1);
+    }
+    if(c&gt;o){
+        p.append(&#x27;)&#x27;);
+        gen(o,c-1,p,r);
+        p.setLength(p.length()-1);
+    }
+}</code></pre></div></details></article><article data-problem id="lc-79"><h3>79. Word Search</h3><p><a href="https://leetcode.com/problems/word-search/">View problem on LeetCode ↗</a></p><p>Mark the current cell during a candidate path and restore it when backtracking.</p><p class="cost">Time / space · O(rows × cols × 4^L) upper bound / O(L)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>boolean exist(char[][] a,String w){
+    for(int i=0;i&lt;a.length;i++)for(int j=0;j&lt;a[i].length;j++)if(find(a,w,i,j,0))return true;
+    return false;
+}
+boolean find(char[][] a,String w,int i,int j,int k){
+    if(k==w.length())return true;
+    if(i&lt;0||i&gt;=a.length||j&lt;0||j&gt;=a[i].length||a[i][j]!=w.charAt(k))return false;
+    char c=a[i][j];
+    a[i][j]=0;
+    boolean ok=find(a,w,i+1,j,k+1)||find(a,w,i-1,j,k+1)||find(a,w,i,j+1,k+1)||find(a,w,i,j-1,k+1);
+    a[i][j]=c;
+    return ok;
+}</code></pre></div></details></article><article data-problem id="lc-131"><h3>131. Palindrome Partitioning</h3><p><a href="https://leetcode.com/problems/palindrome-partitioning/">View problem on LeetCode ↗</a></p><p>Only recurse after selecting a prefix that reads the same forwards and backwards.</p><p class="cost">Time / space · O(n × 2^n) upper bound / O(n) excluding output</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>List&lt;List&lt;String&gt;&gt; partition(String s){
+    List&lt;List&lt;String&gt;&gt; r=new ArrayList&lt;&gt;();
+    parts(s,0,new ArrayList&lt;&gt;(),r);
+    return r;
+}
+void parts(String s,int i,List&lt;String&gt; p,List&lt;List&lt;String&gt;&gt; r){
+    if(i==s.length()){
+        r.add(new ArrayList&lt;&gt;(p));
+        return;
+    }
+    for(int j=i;j&lt;s.length();j++)if(pal(s,i,j)){
+        p.add(s.substring(i,j+1));
+        parts(s,j+1,p,r);
+        p.remove(p.size()-1);
+    }
+}
+boolean pal(String s,int l,int r){
+    while(l&lt;r)if(s.charAt(l++)!=s.charAt(r--))return false;
+    return true;
+}</code></pre></div></details></article></section><section data-group id="set-dynamic-programming"><h3>Dynamic programming</h3><article data-problem id="lc-70"><h3>70. Climbing Stairs</h3><p><a href="https://leetcode.com/problems/climbing-stairs/">View problem on LeetCode ↗</a></p><p>Each route to step i ends with a one-step or two-step move.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int climbStairs(int n){
+    int a=1,b=1;
+    for(int i=2;i&lt;=n;i++){
+        int c=a+b;
+        a=b;
+        b=c;
+    }
+    return b;
+}</code></pre></div></details></article><article data-problem id="lc-198"><h3>198. House Robber</h3><p><a href="https://leetcode.com/problems/house-robber/">View problem on LeetCode ↗</a></p><p>At each house choose between skipping it and adding its value to the optimum two positions back.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int rob(int[] a){
+    int prev=0,best=0;
+    for(int x:a){
+        int next=Math.max(best,prev+x);
+        prev=best;
+        best=next;
+    }
+    return best;
+}</code></pre></div></details></article><article data-problem id="lc-213"><h3>213. House Robber II</h3><p><a href="https://leetcode.com/problems/house-robber-ii/">View problem on LeetCode ↗</a></p><p>Solve two linear cases because the first and last houses cannot both be selected.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int rob(int[] a){
+    return a.length==1?a[0]:Math.max(line(a,0,a.length-1),line(a,1,a.length));
+}
+int line(int[] a,int l,int r){
+    int p=0,b=0;
+    for(int i=l;i&lt;r;i++){
+        int t=Math.max(b,p+a[i]);
+        p=b;
+        b=t;
+    }
+    return b;
+}</code></pre></div></details></article><article data-problem id="lc-53"><h3>53. Maximum Subarray</h3><p><a href="https://leetcode.com/problems/maximum-subarray/">View problem on LeetCode ↗</a></p><p>The best subarray ending at a position either extends the previous subarray or starts here.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int maxSubArray(int[] a){
+    int end=a[0],b=end;
+    for(int i=1;i&lt;a.length;i++){
+        end=Math.max(a[i],end+a[i]);
+        b=Math.max(b,end);
+    }
+    return b;
+}</code></pre></div></details></article><article data-problem id="lc-152"><h3>152. Maximum Product Subarray</h3><p><a href="https://leetcode.com/problems/maximum-product-subarray/">View problem on LeetCode ↗</a></p><p>Track both largest and smallest ending products because a negative multiplier can swap their roles.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int maxProduct(int[] a){
+    int lo=a[0],hi=lo,b=lo;
+    for(int i=1;i&lt;a.length;i++){
+        int x=a[i],p=x*lo,q=x*hi;
+        lo=Math.min(x,Math.min(p,q));
+        hi=Math.max(x,Math.max(p,q));
+        b=Math.max(b,hi);
+    }
+    return b;
+}</code></pre></div></details></article><article data-problem id="lc-322"><h3>322. Coin Change</h3><p><a href="https://leetcode.com/problems/coin-change/">View problem on LeetCode ↗</a></p><p>Build the minimum count for each subtotal using the best smaller subtotal plus one coin.</p><p class="cost">Time / space · O(amount × coins) / O(amount)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int coinChange(int[] a,int t){
+    int[] d=new int[t+1];
+    Arrays.fill(d,t+1);
+    d[0]=0;
+    for(int i=1;i&lt;=t;i++)for(int x:a)if(x&lt;=i)d[i]=Math.min(d[i],d[i-x]+1);
+    return d[t]&gt;t?-1:d[t];
+}</code></pre></div></details></article><article data-problem id="lc-300"><h3>300. Longest Increasing Subsequence</h3><p><a href="https://leetcode.com/problems/longest-increasing-subsequence/">View problem on LeetCode ↗</a></p><p>Maintain the smallest possible tail at each length. Binary-search the first tail at least as large as the input.</p><p class="cost">Time / space · O(n log n) / O(n)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int lengthOfLIS(int[] a){
+    int[] d=new int[a.length];
+    int n=0;
+    for(int x:a){
+        int l=0,r=n;
+        while(l&lt;r){
+            int m=l+(r-l)/2;
+            if(d[m]&lt;x)l=m+1;
+            else r=m;
+        }
+        d[l]=x;
+        if(l==n)n++;
+    }
+    return n;
+}</code></pre></div></details></article><article data-problem id="lc-139"><h3>139. Word Break</h3><p><a href="https://leetcode.com/problems/word-break/">View problem on LeetCode ↗</a></p><p>Mark a prefix reachable whenever an earlier reachable prefix is followed by a dictionary word.</p><p class="cost">Time / space · O(n × total dictionary characters) / O(n)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>boolean wordBreak(String s,List&lt;String&gt; words){
+    boolean[] d=new boolean[s.length()+1];
+    d[0]=true;
+    for(int i=0;i&lt;s.length();i++)if(d[i])for(String w:words)if(s.startsWith(w,i))d[i+w.length()]=true;
+    return d[s.length()];
+}</code></pre></div></details></article><article data-problem id="lc-416"><h3>416. Partition Equal Subset Sum</h3><p><a href="https://leetcode.com/problems/partition-equal-subset-sum/">View problem on LeetCode ↗</a></p><p>Reduce to half the total and update capacity backwards so each input is used at most once.</p><p class="cost">Time / space · O(n × sum) / O(sum)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>boolean canPartition(int[] a){
+    int s=Arrays.stream(a).sum();
+    if(s%2!=0)return false;
+    boolean[] d=new boolean[s/2+1];
+    d[0]=true;
+    for(int x:a)for(int j=s/2;j&gt;=x;j--)d[j]=d[j]||d[j-x];
+    return d[s/2];
+}</code></pre></div></details></article><article data-problem id="lc-62"><h3>62. Unique Paths</h3><p><a href="https://leetcode.com/problems/unique-paths/">View problem on LeetCode ↗</a></p><p>Each cell adds paths arriving from above and from the left. Reuse one row of state.</p><p class="cost">Time / space · O(rows × cols) / O(cols)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int uniquePaths(int m,int n){
+    int[] d=new int[n];
+    Arrays.fill(d,1);
+    for(int i=1;i&lt;m;i++)for(int j=1;j&lt;n;j++)d[j]+=d[j-1];
+    return d[n-1];
+}</code></pre></div></details></article><article data-problem id="lc-64"><h3>64. Minimum Path Sum</h3><p><a href="https://leetcode.com/problems/minimum-path-sum/">View problem on LeetCode ↗</a></p><p>Reuse the grid to store the minimum partial path through each cell.</p><p class="cost">Time / space · O(rows × cols) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int minPathSum(int[][] a){
+    for(int i=0;i&lt;a.length;i++)for(int j=0;j&lt;a[i].length;j++){
+        if(i==0&amp;&amp;j==0)continue;
+        int u=i==0?Integer.MAX_VALUE:a[i-1][j],l=j==0?Integer.MAX_VALUE:a[i][j-1];
+        a[i][j]+=Math.min(u,l);
+    }
+    return a[a.length-1][a[0].length-1];
+}</code></pre></div></details></article><article data-problem id="lc-1143"><h3>1143. Longest Common Subsequence</h3><p><a href="https://leetcode.com/problems/longest-common-subsequence/">View problem on LeetCode ↗</a></p><p>Extend the diagonal when characters match; otherwise use the better result after omitting one character.</p><p class="cost">Time / space · O(nm) / O(nm)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int longestCommonSubsequence(String a,String b){
+    int[][] d=new int[a.length()+1][b.length()+1];
+    for(int i=1;i&lt;=a.length();i++)for(int j=1;j&lt;=b.length();j++)d[i][j]=a.charAt(i-1)==b.charAt(j-1)?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);
+    return d[a.length()][b.length()];
+}</code></pre></div></details></article><article data-problem id="lc-72"><h3>72. Edit Distance</h3><p><a href="https://leetcode.com/problems/edit-distance/">View problem on LeetCode ↗</a></p><p>Compare prefixes using insert, delete and replace transitions. Equal final characters need no edit.</p><p class="cost">Time / space · O(nm) / O(nm)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int minDistance(String a,String b){
+    int[][] d=new int[a.length()+1][b.length()+1];
+    for(int i=0;i&lt;=a.length();i++)d[i][0]=i;
+    for(int j=0;j&lt;=b.length();j++)d[0][j]=j;
+    for(int i=1;i&lt;=a.length();i++)for(int j=1;j&lt;=b.length();j++)d[i][j]=a.charAt(i-1)==b.charAt(j-1)?d[i-1][j-1]:1+Math.min(d[i-1][j-1],Math.min(d[i-1][j],d[i][j-1]));
+    return d[a.length()][b.length()];
+}</code></pre></div></details></article><article data-problem id="lc-5"><h3>5. Longest Palindromic Substring</h3><p><a href="https://leetcode.com/problems/longest-palindromic-substring/">View problem on LeetCode ↗</a></p><p>Expand around every possible center, including gaps between adjacent characters.</p><p class="cost">Time / space · O(n²) / O(1) excluding output</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>String longestPalindrome(String s){
+    int start=0,len=0;
+    for(int i=0;i&lt;s.length();i++)for(int parity=0;parity&lt;2;parity++){
+        int l=i,r=i+parity;
+        while(l&gt;=0&amp;&amp;r&lt;s.length()&amp;&amp;s.charAt(l)==s.charAt(r)){
+            if(r-l+1&gt;len){
+                start=l;
+                len=r-l+1;
+            }
+            l--;
+            r++;
+        }
+    }
+    return s.substring(start,start+len);
+}</code></pre></div></details></article><article data-problem id="lc-91"><h3>91. Decode Ways</h3><p><a href="https://leetcode.com/problems/decode-ways/">View problem on LeetCode ↗</a></p><p>A prefix can extend by a valid nonzero digit or a two-digit number between 10 and 26.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int numDecodings(String s){
+    int p=1,b=s.charAt(0)==&#x27;0&#x27;?0:1;
+    for(int i=1;i&lt;s.length();i++){
+        int pair=(s.charAt(i-1)-&#x27;0&#x27;)*10+s.charAt(i)-&#x27;0&#x27;;
+        int c=(s.charAt(i)==&#x27;0&#x27;?0:b)+(pair&gt;=10&amp;&amp;pair&lt;=26?p:0);
+        p=b;
+        b=c;
+    }
+    return b;
+}</code></pre></div></details></article></section><section data-group id="set-greedy-bits-and-matrices"><h3>Greedy, bits and matrices</h3><article data-problem id="lc-55"><h3>55. Jump Game</h3><p><a href="https://leetcode.com/problems/jump-game/">View problem on LeetCode ↗</a></p><p>Maintain the farthest reachable index and fail as soon as the scan passes it.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>boolean canJump(int[] a){
+    int reach=0;
+    for(int i=0;i&lt;a.length;i++){
+        if(i&gt;reach)return false;
+        reach=Math.max(reach,i+a[i]);
+    }
+    return true;
+}</code></pre></div></details></article><article data-problem id="lc-45"><h3>45. Jump Game II</h3><p><a href="https://leetcode.com/problems/jump-game-ii/">View problem on LeetCode ↗</a></p><p>Each jump covers a frontier. Scan reachable indices to compute the next frontier before committing one jump.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int jump(int[] a){
+    int jumps=0,bound=0,reach=0;
+    for(int i=0;i&lt;a.length-1;i++){
+        reach=Math.max(reach,i+a[i]);
+        if(i==bound){
+            jumps++;
+            bound=reach;
+        }
+    }
+    return jumps;
+}</code></pre></div></details></article><article data-problem id="lc-134"><h3>134. Gas Station</h3><p><a href="https://leetcode.com/problems/gas-station/">View problem on LeetCode ↗</a></p><p>A negative running balance eliminates every candidate since the last reset. Total balance determines feasibility.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int canCompleteCircuit(int[] gas,int[] cost){
+    int total=0,b=0,start=0;
+    for(int i=0;i&lt;gas.length;i++){
+        int d=gas[i]-cost[i];
+        total+=d;
+        b+=d;
+        if(b&lt;0){
+            start=i+1;
+            b=0;
+        }
+    }
+    return total&gt;=0?start:-1;
+}</code></pre></div></details></article><article data-problem id="lc-136"><h3>136. Single Number</h3><p><a href="https://leetcode.com/problems/single-number/">View problem on LeetCode ↗</a></p><p>XOR cancels each duplicated value and leaves the singleton.</p><p class="cost">Time / space · O(n) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int singleNumber(int[] a){
+    int x=0;
+    for(int v:a)x^=v;
+    return x;
+}</code></pre></div></details></article><article data-problem id="lc-338"><h3>338. Counting Bits</h3><p><a href="https://leetcode.com/problems/counting-bits/">View problem on LeetCode ↗</a></p><p>The bit count of i is the count of i shifted right plus its low bit.</p><p class="cost">Time / space · O(n) / O(1) excluding output</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int[] countBits(int n){
+    int[] d=new int[n+1];
+    for(int i=1;i&lt;=n;i++)d[i]=d[i&gt;&gt;&gt;1]+(i&amp;1);
+    return d;
+}</code></pre></div></details></article><article data-problem id="lc-48"><h3>48. Rotate Image</h3><p><a href="https://leetcode.com/problems/rotate-image/">View problem on LeetCode ↗</a></p><p>Transpose the square matrix and reverse each row to rotate clockwise in place.</p><p class="cost">Time / space · O(n²) / O(1)</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>void rotate(int[][] a){
+    int n=a.length;
+    for(int i=0;i&lt;n;i++)for(int j=i+1;j&lt;n;j++){
+        int t=a[i][j];
+        a[i][j]=a[j][i];
+        a[j][i]=t;
+    }
+    for(int[] row:a)for(int l=0,r=n-1;l&lt;r;l++,r--){
+        int t=row[l];
+        row[l]=row[r];
+        row[r]=t;
+    }
+}</code></pre></div></details></article><article data-problem id="lc-54"><h3>54. Spiral Matrix</h3><p><a href="https://leetcode.com/problems/spiral-matrix/">View problem on LeetCode ↗</a></p><p>Process the four borders in order and guard the last two traversals against collapsed dimensions.</p><p class="cost">Time / space · O(rows × cols) / O(1) excluding output</p><details><summary>Show Java solution</summary><div class="example"><div class="example-bar"><span>Java</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>List&lt;Integer&gt; spiralOrder(int[][] a){
+    List&lt;Integer&gt; r=new ArrayList&lt;&gt;();
+    int t=0,b=a.length-1,l=0,h=a[0].length-1;
+    while(t&lt;=b&amp;&amp;l&lt;=h){
+        for(int j=l;j&lt;=h;j++)r.add(a[t][j]);
+        t++;
+        for(int i=t;i&lt;=b;i++)r.add(a[i][h]);
+        h--;
+        if(t&lt;=b){
+            for(int j=h;j&gt;=l;j--)r.add(a[b][j]);
+            b--;
+        }
+        if(l&lt;=h){
+            for(int i=b;i&gt;=t;i--)r.add(a[i][l]);
+            l++;
+        }
+    }
+    return r;
+}</code></pre></div></details></article></section>
+</section></div></main><footer><div class="frame"><a href="#main">Back to top ↑</a></div></footer><script>
+const search = document.querySelector('#problem-search');
+const entries = [...document.querySelectorAll('[data-problem]')];
+document.querySelector('#search-tools').hidden = false;
+search.addEventListener('input', () => {
+    const term = search.value.trim().toLowerCase();
+    for (const entry of entries) entry.hidden = !entry.closest('[data-group]').querySelector('h3').textContent.toLowerCase().concat(' ', entry.textContent.toLowerCase()).includes(term);
+    for (const group of document.querySelectorAll('[data-group]')) group.hidden = !group.querySelector('[data-problem]:not([hidden])');
+    document.querySelector('#problem-count').textContent = entries.filter(entry => !entry.hidden).length + ' of 100 problems';
+});
+if (navigator.clipboard) {
+    for (const button of document.querySelectorAll('.copy')) {
+        button.hidden = false;
+        button.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(button.closest('.example').querySelector('code').textContent);
+                button.textContent = 'Copied';
+            } catch {
+                button.textContent = 'Select code to copy';
+            }
+            setTimeout(() => { button.textContent = 'Copy code'; }, 1800);
+        });
+    }
+}
+</script></body></html>
