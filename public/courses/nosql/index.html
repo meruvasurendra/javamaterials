@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Model for access patterns across documents, caches and distributed tables.">
+<title>NoSQL | Java Materials</title>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame top"><a class="brand" href="/"><b aria-hidden="true">J</b> Java Materials</a><nav aria-label="Main"><a href="/#topics">All courses</a></nav></div></header>
+<main id="main" class="frame">
+<section class="course-header"><a class="breadcrumb" href="/#topics">← All courses</a><h1>NoSQL</h1><p>Model for access patterns across documents, caches and distributed tables.</p></section>
+<div class="course-layout">
+<nav class="sidebar" aria-label="Course topics"><h2>Course topics</h2><ul>
+<li><a href="#document-databases-and-aggregate-boundaries">Document databases and aggregate boundaries</a></li>
+<li><a href="#redis-and-cache-aside">Redis and cache-aside</a></li>
+<li><a href="#partition-keys-consistency-and-hot-spots">Partition keys, consistency and hot spots</a></li>
+</ul></nav>
+<div class="course-content">
+
+<article id="document-databases-and-aggregate-boundaries" data-lesson>
+<h3><a href="#document-databases-and-aggregate-boundaries">Document databases and aggregate boundaries</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Query pattern</li><li>Document shape</li><li>Index</li><li>Atomic update</li></ol></figure>
+<p>Document stores can keep related data together for reads and updates. An order document can embed a bounded set of line items while referencing customer data that changes independently. Bound document growth and add indexes for actual filters and sorts.</p><p>MongoDB guarantees atomicity for a single-document write. Use a conditional filter when an update must depend on the current state. Multi-document transactions are available for operations requiring them, with additional coordination and operational cost.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>db.orders.updateOne(
+  { _id: 42, status: &quot;PENDING&quot; },
+  { $set: { status: &quot;PAID&quot; } }
+)</code></pre></div>
+<details><summary>Would you embed the complete order history inside a customer document?</summary><p>Keep order history separately because it grows without a natural bound and is commonly paginated. Embed only bounded data with a shared lifecycle.</p></details>
+</article>
+<article id="redis-and-cache-aside" data-lesson>
+<h3><a href="#redis-and-cache-aside">Redis and cache-aside</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Read cache</li><li>Miss loads database</li><li>Cache with TTL</li><li>Return</li></ol></figure>
+<p>Cache-aside lets an application control cache reads and fills. On a miss, fetch from the database and populate Redis with a TTL. Invalidating after commit reduces stale reads, but a concurrent miss can refill older data after invalidation.</p><p>Choose TTL bounds around the allowed staleness and add jitter to reduce synchronized expiry. Use single-flight loading to reduce duplicate database reads. Handle cache downtime with bounded database load. Decide which commands and multi-key operations remain viable in Redis Cluster.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>GET product:42
+# On miss, fetch from the database and cache the value:
+SET product:42 &#x27;{&quot;name&quot;:&quot;Pen&quot;}&#x27; EX 300</code></pre></div>
+<details><summary>What metrics expose a cache stampede?</summary><p>Cache misses spike alongside duplicate backend reads, database latency and queue growth. Correlate that with expirations of hot keys.</p></details>
+</article>
+<article id="partition-keys-consistency-and-hot-spots" data-lesson>
+<h3><a href="#partition-keys-consistency-and-hot-spots">Partition keys, consistency and hot spots</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Access pattern</li><li>Partition key</li><li>Replica set</li><li>Read or write</li></ol></figure>
+<p>Distributed stores route operations using partition keys. Choose a key that distributes load and supports the expected queries. A time-series workload can use device ID plus day to bound a partition. A very busy device may still need finer buckets or write sharding.</p><p>CAP describes the consistency and availability trade-off during a network partition. Some systems let clients choose consistency policies per operation. Evaluate reordering, clock assumptions and conflict resolution under replica lag, then measure the effect on latency and availability.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>Query: recent events for one device on one day
+Partition key: (device_id, event_day)
+Clustering order: event_time descending</code></pre></div>
+<details><summary>Why can partitioning only by date overload a cluster?</summary><p>Most writes land on today’s key. Combine time bucketing with a high-cardinality dimension that fits the read pattern.</p></details>
+</article>
+</div>
+</div>
+</main>
+<footer><div class="frame"><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

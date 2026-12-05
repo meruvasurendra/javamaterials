@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Reliable cross-service operations and failure containment.">
+<title>Microservices Patterns | Java Materials</title>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame top"><a class="brand" href="/"><b aria-hidden="true">J</b> Java Materials</a><nav aria-label="Main"><a href="/#topics">All courses</a></nav></div></header>
+<main id="main" class="frame">
+<section class="course-header"><a class="breadcrumb" href="/#topics">← All courses</a><h1>Microservices Patterns</h1><p>Reliable cross-service operations and failure containment.</p></section>
+<div class="course-layout">
+<nav class="sidebar" aria-label="Course topics"><h2>Course topics</h2><ul>
+<li><a href="#saga-orchestration-and-choreography">Saga orchestration and choreography</a></li>
+<li><a href="#transactional-outbox-and-idempotency">Transactional outbox and idempotency</a></li>
+<li><a href="#timeouts-retries-circuit-breakers-and-bulkheads">Timeouts, retries, circuit breakers and bulkheads</a></li>
+<li><a href="#gateway-service-discovery-and-service-data">Gateway, service discovery and service data</a></li>
+</ul></nav>
+<div class="course-content">
+
+<article id="saga-orchestration-and-choreography" data-lesson>
+<h3><a href="#saga-orchestration-and-choreography">Saga orchestration and choreography</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Order pending</li><li>Reserve stock</li><li>Authorize payment</li><li>Confirm or compensate</li></ol></figure>
+<p>A saga coordinates local commits across services. Orchestration puts progress and timeout decisions in a coordinator. Choreography uses events to trigger participants. In an order flow, failed payment can trigger a stock release and transition the order to cancelled.</p><p>Compensation is another business operation. Refunding a captured payment can incur a fee or take time. Persist saga state, define idempotent commands and record compensation outcomes. Handle ambiguous timeouts by querying provider status or retrying with the same operation key.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>PENDING -&gt; STOCK_RESERVED -&gt; PAID -&gt; CONFIRMED
+STOCK_RESERVED -&gt; PAYMENT_FAILED -&gt; STOCK_RELEASED -&gt; CANCELLED</code></pre></div>
+<details><summary>Payment timed out after the provider may have charged. What does the saga do?</summary><p>Resolve the ambiguous outcome using the provider transaction key. Issue a refund only if required by the confirmed outcome and saga state.</p></details>
+</article>
+<article id="transactional-outbox-and-idempotency" data-lesson>
+<h3><a href="#transactional-outbox-and-idempotency">Transactional outbox and idempotency</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Database transaction</li><li>Outbox relay</li><li>Event broker</li><li>Idempotent consumer</li></ol></figure>
+<p>Save domain state and its event in the same database transaction. A polling relay or CDC pipeline publishes committed outbox rows. If the relay dies after publishing and before marking completion, it can publish again.</p><p>A consumer can store an event ID with its database update in one local transaction. Use a unique constraint so concurrent deliveries cannot both apply the same effect. When the effect calls a third-party API, use its idempotency mechanism and reconcile uncertain outcomes.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>BEGIN;
+UPDATE orders SET status = &#x27;PAID&#x27; WHERE id = 42;
+INSERT INTO outbox(event_id, aggregate_id, event_type)
+VALUES (&#x27;ord-42-paid-v1&#x27;, 42, &#x27;OrderPaid&#x27;);
+COMMIT;</code></pre></div>
+<details><summary>Why does an outbox consumer still need deduplication?</summary><p>The producer’s database commit and broker acknowledgement are separate. The relay can retry an event the broker already received.</p></details>
+</article>
+<article id="timeouts-retries-circuit-breakers-and-bulkheads" data-lesson>
+<h3><a href="#timeouts-retries-circuit-breakers-and-bulkheads">Timeouts, retries, circuit breakers and bulkheads</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Deadline</li><li>Bounded attempt</li><li>Failure policy</li><li>Response</li></ol></figure>
+<p>Start with an end-to-end deadline. Give each downstream call a smaller budget that includes connection and response time. Retry transient failures only when the operation is safe to replay, and use bounded attempts with jitter. Avoid retries at several layers because their effects multiply.</p><p>A circuit breaker can stop calls temporarily after failures cross a threshold and probe recovery later. Bulkheads reserve separate capacity for dependencies or traffic classes. Pair these techniques with metrics and load tests. A fallback must have a defined business meaning, such as showing a recent cached catalog with a freshness timestamp.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>Request deadline: 800 ms
+Dependency attempt budget: 200 ms
+Maximum attempts: 2, within the remaining deadline
+Isolation: separate bounded checkout executor</code></pre></div>
+<details><summary>Two layers each allow three total attempts. How many requests reach the dependency in the worst case?</summary><p>Nine attempts. Allocate a shared budget or assign retries to one layer.</p></details>
+</article>
+<article id="gateway-service-discovery-and-service-data" data-lesson>
+<h3><a href="#gateway-service-discovery-and-service-data">Gateway, service discovery and service data</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Client</li><li>Gateway</li><li>Service discovery</li><li>Service-owned database</li></ol></figure>
+<p>A gateway routes client traffic and can enforce shared policies such as authentication and rate limits. Services still enforce resource-level authorization. Service discovery resolves a logical name into reachable instances, which can change during rollout and scaling.</p><p>Database per service means each service owns its schema and write rules. Teams can sometimes share database infrastructure while retaining logical ownership. For cross-domain reads, compose service APIs for fresh data or project events into a read model when latency and availability need looser coupling.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>GET /orders/42/summary
+Gateway -&gt; Order read API -&gt; Projection store
+Orders and shipments publish events to maintain the projection.</code></pre></div>
+<details><summary>How should an order dashboard combine orders and shipment data?</summary><p>Choose API composition if fresh status and modest fan-out meet the budget. Use a materialized projection when read latency and independence matter, and expose data freshness.</p></details>
+</article>
+</div>
+</div>
+</main>
+<footer><div class="frame"><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

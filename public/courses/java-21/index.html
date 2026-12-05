@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Virtual threads and Java 21 language and collection features.">
+<title>Java 21 | Java Materials</title>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame top"><a class="brand" href="/"><b aria-hidden="true">J</b> Java Materials</a><nav aria-label="Main"><a href="/#topics">All courses</a></nav></div></header>
+<main id="main" class="frame">
+<section class="course-header"><a class="breadcrumb" href="/#topics">← All courses</a><h1>Java 21</h1><p>Virtual threads and Java 21 language and collection features.</p></section>
+<div class="course-layout">
+<nav class="sidebar" aria-label="Course topics"><h2>Course topics</h2><ul>
+<li><a href="#virtual-threads-carriers-and-capacity-limits">Virtual threads, carriers and capacity limits</a></li>
+<li><a href="#record-patterns-and-exhaustive-switch">Record patterns and exhaustive switch</a></li>
+<li><a href="#sequenced-collections-and-encounter-order">Sequenced collections and encounter order</a></li>
+</ul></nav>
+<div class="course-content">
+
+<article id="virtual-threads-carriers-and-capacity-limits" data-lesson>
+<h3><a href="#virtual-threads-carriers-and-capacity-limits">Virtual threads, carriers and capacity limits</a></h3>
+<figure class="visual flow"><ol aria-label="Concept diagram"><li><strong>Request virtual thread</strong><span>The task owns a virtual thread</span></li><li><strong>Mount on carrier</strong><span>The platform carrier runs its Java code</span></li><li><strong>Unmount on supported wait</strong><span>The carrier can run another ready thread</span></li><li><strong>Resume on carrier</strong><span>A carrier runs the ready task again</span></li></ol><figcaption>Mounting can happen on a different carrier after the wait. The virtual thread still represents the same request.</figcaption></figure>
+<p>Java 21 finalizes virtual threads. A virtual thread runs Java code while mounted on a platform thread called a carrier. For supported blocking operations, the virtual thread can unmount while waiting. The runtime can use the carrier for other work and later mount the ready virtual thread again, potentially on a different carrier.</p><p>Virtual threads improve throughput for workloads with many concurrent waits. CPU-bound work still competes for cores. Limit database or HTTP concurrency independently using a connection pool or semaphore. In Java 21, blocking while pinned, for example inside some synchronized regions, can tie up a carrier. Compare request latency and dependency saturation under representative load.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>try (var executor = java.util.concurrent.Executors.newVirtualThreadPerTaskExecutor()) {
+    var response = executor.submit(() -&gt; inventoryClient.find(&quot;SKU-42&quot;));
+    System.out.println(response.get());
+}</code></pre></div>
+<details><summary>If you replace a 200-thread pool with one virtual thread per request, where should the concurrency limit go?</summary><p>Put the limit at the scarce dependency, such as the database connection pool, and apply an admission policy or a deadline so waiting requests cannot grow without bound.</p></details>
+</article>
+<article id="record-patterns-and-exhaustive-switch" data-lesson>
+<h3><a href="#record-patterns-and-exhaustive-switch">Record patterns and exhaustive switch</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Payment result</li><li>Match record shape</li><li>Extract components</li><li>Render outcome</li></ol></figure>
+<p>Java 21 finalizes record patterns and pattern matching for switch. A record pattern matches the record type and binds component values. A switch over a sealed hierarchy can be exhaustive when its cases cover every permitted subtype. Handle null explicitly if it is part of the input contract.</p><p>Dominance rules reject a broad case that would make a later case unreachable. Express domain alternatives as a sealed family when you own both the alternatives and the callers. Adding a permitted subtype can then expose missing handling when callers recompile.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>sealed interface Payment permits Paid, Declined {}
+record Paid(long amount) implements Payment {}
+record Declined(String reason) implements Payment {}
+
+static String label(Payment payment) {
+    return switch (payment) {
+        case Paid(long amount) -&gt; &quot;Paid &quot; + amount;
+        case Declined(String reason) -&gt; &quot;Declined: &quot; + reason;
+    };
+}</code></pre></div>
+<details><summary>How is Java 21 pattern switch different from Java 17?</summary><p>The feature was preview in Java 17 and finalized in Java 21. Java 21 record patterns also allow destructuring components directly in a case.</p></details>
+</article>
+<article id="sequenced-collections-and-encounter-order" data-lesson>
+<h3><a href="#sequenced-collections-and-encounter-order">Sequenced collections and encounter order</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>List or linked set</li><li>First and last</li><li>Reversed view</li></ol></figure>
+<p>Java 21 adds SequencedCollection, SequencedSet and SequencedMap to express encounter order in the type system. List and LinkedHashSet expose operations such as getFirst and getLast. A SequencedMap has firstEntry and lastEntry. Sorted collections can impose order independently of insertion.</p><p>reversed returns a reverse-ordered view. Changes to the backing collection are visible through that view, subject to the collection contract. If a caller needs an independent snapshot, create a copy. The end-access methods on sequenced collections throw when the collection is empty.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>java.util.SequencedCollection&lt;String&gt; order = new java.util.ArrayList&lt;&gt;(
+    java.util.List.of(&quot;created&quot;, &quot;paid&quot;, &quot;shipped&quot;));
+System.out.println(order.getFirst()); // created
+System.out.println(order.reversed()); // [shipped, paid, created]</code></pre></div>
+<details><summary>When should you accept a SequencedCollection parameter?</summary><p>When your contract needs encounter order and end access, and callers can supply either a list or another compatible ordered collection.</p></details>
+</article>
+</div>
+</div>
+</main>
+<footer><div class="frame"><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

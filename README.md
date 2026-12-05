@@ -24,6 +24,20 @@ Run `python3 -m http.server 8000 --directory public` and open http://localhost:8
 
 [Cloudflare build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/) · [Cloudflare Git integration](https://developers.cloudflare.com/pages/configuration/git-integration/)
 
-## Content
+## Course modules
 
-All published lessons live in `public/index.html`. Code blocks are teaching examples. Unless a block includes the surrounding application, add the usual imports, dependencies and application context before running it.
+The homepage course catalog lives in `public/index.html`. Each course has its own page in `public/courses/<course>/index.html`. Edit the page for the technology you are working on. Each page contains its own lesson content and topic sidebar. Keep a lesson’s `id` and its sidebar link in sync.
+
+| Module | Path within `public/courses/` |
+| --- | --- |
+| Core Java and Java releases | `core-java/`, `java-8/`, `java-17/`, `java-21/` |
+| Spring and Spring Boot | `spring/` |
+| Microservices and system design | `microservices/`, `system-design/` |
+| Messaging | `kafka/`, `rabbitmq/` |
+| Databases | `sql/`, `nosql/` |
+| ReactJS | `reactjs/` |
+| Data structures and LeetCode | `data-structures/` |
+
+Shared styling, lesson search behavior, sidebar highlighting and copy buttons live in `public/assets/`. When adding, renaming or moving a lesson, update its sidebar entry and the corresponding search entry in the homepage. Keep shared assets free of course-specific lesson content. The legacy `public/dsa.html` link forwards to the data structures course.
+
+Code blocks are teaching examples. Unless a block includes the surrounding application, add the usual imports, dependencies and application context before running it.

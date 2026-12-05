@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Routing, delivery acknowledgements and work queues.">
+<title>RabbitMQ | Java Materials</title>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame top"><a class="brand" href="/"><b aria-hidden="true">J</b> Java Materials</a><nav aria-label="Main"><a href="/#topics">All courses</a></nav></div></header>
+<main id="main" class="frame">
+<section class="course-header"><a class="breadcrumb" href="/#topics">← All courses</a><h1>RabbitMQ</h1><p>Routing, delivery acknowledgements and work queues.</p></section>
+<div class="course-layout">
+<nav class="sidebar" aria-label="Course topics"><h2>Course topics</h2><ul>
+<li><a href="#exchanges-queues-and-routing-keys">Exchanges, queues and routing keys</a></li>
+<li><a href="#acknowledgements-prefetch-and-dead-letters">Acknowledgements, prefetch and dead letters</a></li>
+</ul></nav>
+<div class="course-content">
+
+<article id="exchanges-queues-and-routing-keys" data-lesson>
+<h3><a href="#exchanges-queues-and-routing-keys">Exchanges, queues and routing keys</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Publisher</li><li>Exchange</li><li>Binding rule</li><li>Queue</li></ol></figure>
+<p>A publisher sends to an exchange, which routes to queues based on bindings. A direct exchange matches the routing key exactly. A topic exchange supports dot-delimited matching where * consumes one word and # consumes zero or more. A fanout exchange routes to all bound queues.</p><p>One message routed to two queues creates independent deliveries for subscribers. Multiple workers sharing one queue compete for its deliveries. This lets a billing queue and analytics queue each receive an event while workers within either queue share load.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>Exchange: orders.events (topic)
+Routing key: order.created.eu
+Binding: order.created.* -&gt; invoice.jobs
+Binding: order.#         -&gt; audit.jobs</code></pre></div>
+<details><summary>Does a publisher confirm prove a message matched a queue?</summary><p>A confirm can acknowledge an unroutable publication. Use mandatory publishing and handle returned messages when the application needs to detect missing routes.</p></details>
+</article>
+<article id="acknowledgements-prefetch-and-dead-letters" data-lesson>
+<h3><a href="#acknowledgements-prefetch-and-dead-letters">Acknowledgements, prefetch and dead letters</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Queue</li><li>Worker</li><li>Ack on success</li><li>Dead-letter route on terminal failure</li></ol></figure>
+<p>A publisher confirm describes broker handling of a publication. A consumer acknowledgement tells RabbitMQ a delivered message can be removed. With manual acks, a connection loss before acknowledgement can result in redelivery. Persist work and deduplicate before acknowledging.</p><p>Use prefetch to limit in-flight deliveries. Immediate requeue of a poison message can create a hot loop. Classify failures and bound retry attempts, then dead-letter terminal failures where configured. Confirm retention and durability requirements and consider quorum queues for replicated workloads.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>Success -&gt; basic.ack
+Retryable error -&gt; retry with delay and bounded attempts
+Permanent error -&gt; basic.reject with requeue=false -&gt; configured DLX</code></pre></div>
+<details><summary>A worker commits the invoice and dies before ack. What happens?</summary><p>The message can be redelivered. Use a unique invoice command ID so replay finds the already-created invoice and can acknowledge safely.</p></details>
+</article>
+</div>
+</div>
+</main>
+<footer><div class="frame"><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

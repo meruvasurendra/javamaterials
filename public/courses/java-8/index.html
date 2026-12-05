@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Functional programming, collection pipelines and modern date/time APIs.">
+<title>Java 8 | Java Materials</title>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame top"><a class="brand" href="/"><b aria-hidden="true">J</b> Java Materials</a><nav aria-label="Main"><a href="/#topics">All courses</a></nav></div></header>
+<main id="main" class="frame">
+<section class="course-header"><a class="breadcrumb" href="/#topics">← All courses</a><h1>Java 8</h1><p>Functional programming, collection pipelines and modern date/time APIs.</p></section>
+<div class="course-layout">
+<nav class="sidebar" aria-label="Course topics"><h2>Course topics</h2><ul>
+<li><a href="#lambdas-and-functional-interfaces">Lambdas and functional interfaces</a></li>
+<li><a href="#streams-groupingby-and-counting">Streams, groupingBy and counting</a></li>
+<li><a href="#reduction-and-parallel-streams">Reduction and parallel streams</a></li>
+<li><a href="#optional-interface-defaults-and-date-time">Optional, interface defaults and date/time</a></li>
+</ul></nav>
+<div class="course-content">
+
+<article id="lambdas-and-functional-interfaces" data-lesson>
+<h3><a href="#lambdas-and-functional-interfaces">Lambdas and functional interfaces</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Input</li><li>Function object</li><li>Method contract</li><li>Output</li></ol></figure>
+<p>A lambda supplies an implementation of a functional interface’s single abstract method. The target type determines the signature, so the same lambda syntax can fit different compatible interfaces. Predicate tests a value, Function transforms one, Consumer performs an action, and Supplier creates or obtains a value.</p><p>A lambda can capture local variables that are final or effectively final. An effectively final reference can still point to mutable state, so captured mutable objects need the same concurrency discipline as any shared object. Method references are a compact form of a compatible invocation.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>java.util.function.Function&lt;String, String&gt; key = java.util.function.Function.identity();
+System.out.println(key.apply(&quot;Pen&quot;)); // Pen</code></pre></div>
+<details><summary>What does Function.identity() return?</summary><p>A function equivalent to value -&gt; value. Applying it returns the input unchanged, including the same reference for an object.</p></details>
+</article>
+<article id="streams-groupingby-and-counting" data-lesson>
+<h3><a href="#streams-groupingby-and-counting">Streams, groupingBy and counting</a></h3>
+<figure class="visual flow"><ol aria-label="Concept diagram"><li><strong>Pen, Eraser, Pen</strong><span>Traverse the list in encounter order</span></li><li><strong>Identity classifier</strong><span>Pen → Pen · Eraser → Eraser</span></li><li><strong>Group by key</strong><span>Pen → [Pen, Pen] · Eraser → [Eraser]</span></li><li><strong>Pen 2, Eraser 1</strong><span>One Long count per distinct key</span></li></ol><figcaption>The grouped lists illustrate membership. The counting collector accumulates counts without materializing those lists.</figcaption></figure>
+<p>A stream pipeline has a source, intermediate operations and a terminal operation. Filter and map are lazy; a terminal operation triggers traversal. For groupingBy(Function.identity(), counting()), the classifier uses each element as its own key, and the downstream collector maintains the count for that key.</p><p>The source list stays intact. A stream cannot be reused after a terminal operation. Avoid side effects in intermediate stages, and use a map supplier when the contract requires a specific map implementation. With a sequential ordered stream, LinkedHashMap keeps the first occurrence order of groups.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+class Stationery {
+    public static void main(String[] args) {
+        List&lt;String&gt; items = Arrays.asList(&quot;Pen&quot;, &quot;Eraser&quot;, &quot;Pen&quot;);
+        Map&lt;String, Long&gt; counts = items.stream().collect(
+            Collectors.groupingBy(Function.identity(), LinkedHashMap::new, Collectors.counting()));
+        System.out.println(counts); // {Pen=2, Eraser=1}
+    }
+}</code></pre></div>
+<details><summary>Why does counting() produce Long values?</summary><p>Its downstream reduction counts elements and returns a boxed long per group, so the map has type Map&lt;String, Long&gt;.</p></details>
+</article>
+<article id="reduction-and-parallel-streams" data-lesson>
+<h3><a href="#reduction-and-parallel-streams">Reduction and parallel streams</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Source partitions</li><li>Partial reductions</li><li>Combine</li><li>Result</li></ol></figure>
+<p>A parallel stream may divide input and combine partial results. A reduction function must be associative and its identity must act as a neutral element. Subtraction makes the grouping of intermediate operations affect the answer. A mutable shared accumulator invites races, while collect provides a framework-managed mutable reduction.</p><p>Parallelism has coordination costs. Splitting an array and performing CPU-heavy independent work can be promising. Blocking network calls or cheap operations over tiny sources often perform poorly. Benchmark with representative data and test invariants against a sequential baseline.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int total = java.util.stream.IntStream.of(1, 2, 3, 4)
+    .parallel().reduce(0, Integer::sum);</code></pre></div>
+<details><summary>Why is reduce(10, Integer::sum) wrong for a parallel total plus ten?</summary><p>Each partition can start at ten. Use zero to calculate the sum and add ten once after reduction.</p></details>
+</article>
+<article id="optional-interface-defaults-and-date-time" data-lesson>
+<h3><a href="#optional-interface-defaults-and-date-time">Optional, interface defaults and date/time</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Nullable value</li><li>Optional pipeline</li><li>Value or fallback</li></ol></figure>
+<p>Optional expresses a possibly missing result. map transforms a present value; flatMap composes functions returning Optional. orElse evaluates its argument before the call, while orElseGet invokes a supplier only on absence. Default interface methods provide inherited behavior and can support API evolution.</p><p>Instant denotes a point on the timeline. LocalDate describes a calendar date, while LocalDateTime lacks a zone or offset. Convert a local appointment using its ZoneId and account for daylight-saving gaps and overlaps. Inject a Clock when testing time-sensitive logic.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>String name = java.util.Optional.ofNullable(input)
+    .map(String::trim).filter(s -&gt; !s.isEmpty()).orElseGet(() -&gt; &quot;Guest&quot;);
+java.time.Instant now = java.time.Instant.now(clock);</code></pre></div>
+<details><summary>What happens if orElse calls the database for a fallback?</summary><p>The database call runs even when a value is present. Put it inside the supplier passed to orElseGet for lazy fallback.</p></details>
+</article>
+</div>
+</div>
+</main>
+<footer><div class="frame"><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

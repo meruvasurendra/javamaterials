@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Relational modeling, query design and transactional correctness.">
+<title>SQL | Java Materials</title>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame top"><a class="brand" href="/"><b aria-hidden="true">J</b> Java Materials</a><nav aria-label="Main"><a href="/#topics">All courses</a></nav></div></header>
+<main id="main" class="frame">
+<section class="course-header"><a class="breadcrumb" href="/#topics">← All courses</a><h1>SQL</h1><p>Relational modeling, query design and transactional correctness.</p></section>
+<div class="course-layout">
+<nav class="sidebar" aria-label="Course topics"><h2>Course topics</h2><ul>
+<li><a href="#keys-joins-grouping-and-window-functions">Keys, joins, grouping and window functions</a></li>
+<li><a href="#indexes-and-execution-plans">Indexes and execution plans</a></li>
+<li><a href="#isolation-locks-and-concurrency">Isolation, locks and concurrency</a></li>
+</ul></nav>
+<div class="course-content">
+
+<article id="keys-joins-grouping-and-window-functions" data-lesson>
+<h3><a href="#keys-joins-grouping-and-window-functions">Keys, joins, grouping and window functions</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Orders</li><li>Join customer</li><li>Group rows</li><li>Filter groups</li></ol></figure>
+<p>A primary key identifies a row and a foreign key protects referential integrity. Use a unique constraint for independent business identities and a check constraint for invariants such as positive quantity. Normalize facts by ownership so updates happen in one authoritative place.</p><p>INNER JOIN returns matching rows. LEFT JOIN preserves unmatched left rows with nulls on the right. Filtering right-side fields in WHERE can remove those null-extended rows. Window functions compute metrics across a partition while retaining individual rows. GROUP BY collapses rows into groups.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>SELECT id, customer_id, total,
+       ROW_NUMBER() OVER (
+           PARTITION BY customer_id ORDER BY total DESC, id
+       ) AS position
+FROM orders;</code></pre></div>
+<details><summary>How do you find ranked orders while preserving order details?</summary><p>Use a window function such as ROW_NUMBER partitioned by customer and ordered by total with a stable tie-breaker.</p></details>
+</article>
+<article id="indexes-and-execution-plans" data-lesson>
+<h3><a href="#indexes-and-execution-plans">Indexes and execution plans</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>SQL predicate</li><li>Planner estimates</li><li>Access path</li><li>Measured work</li></ol></figure>
+<p>An index trades storage and write overhead for faster access to suitable queries. A composite B-tree on customer_id and created_at can support a query filtering by customer and scanning recent orders in timestamp order.</p><p>Read plans from the inner operations outward. Compare estimated rows with actual rows and examine buffer usage. Poor estimates may come from stale statistics or correlated predicates. An index scan can be slower than a sequential scan when the query needs much of a table.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>CREATE INDEX orders_customer_recent
+ON orders (customer_id, created_at DESC);
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT id FROM orders WHERE customer_id = 42
+ORDER BY created_at DESC LIMIT 20;</code></pre></div>
+<details><summary>Why can an index on created_at alone disappoint on a per-customer query?</summary><p>The database may scan many other customers’ recent rows before finding enough matches. A composite index can narrow by customer and order the matching range.</p></details>
+</article>
+<article id="isolation-locks-and-concurrency" data-lesson>
+<h3><a href="#isolation-locks-and-concurrency">Isolation, locks and concurrency</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Read and write</li><li>Database isolation</li><li>Commit or retry</li></ol></figure>
+<p>ACID describes the transaction’s atomicity, consistency, isolation and durability. Isolation behavior depends on the database and level. A read-then-write balance adjustment can lose updates if two transactions compute from the same stale value.</p><p>Use an atomic conditional update for a simple invariant, a locking read for a coordinated multi-step mutation, or optimistic locking with a version column. At serializable isolation, the database can abort transactions that cannot safely fit a serial order. Retry the complete operation after a serialization failure.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>UPDATE inventory SET stock = stock - 1
+WHERE sku = &#x27;SKU-42&#x27; AND stock &gt; 0;
+-- Proceed only if the affected-row count is 1.</code></pre></div>
+<details><summary>How do you prevent overselling one remaining unit?</summary><p>Perform an atomic update that decrements only when stock is positive and verify exactly one row changed.</p></details>
+</article>
+</div>
+</div>
+</main>
+<footer><div class="frame"><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Language changes available on 17, migration considerations and JVM features.">
+<title>Java 17 | Java Materials</title>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame top"><a class="brand" href="/"><b aria-hidden="true">J</b> Java Materials</a><nav aria-label="Main"><a href="/#topics">All courses</a></nav></div></header>
+<main id="main" class="frame">
+<section class="course-header"><a class="breadcrumb" href="/#topics">← All courses</a><h1>Java 17</h1><p>Language changes available on 17, migration considerations and JVM features.</p></section>
+<div class="course-layout">
+<nav class="sidebar" aria-label="Course topics"><h2>Course topics</h2><ul>
+<li><a href="#records-and-sealed-hierarchies">Records and sealed hierarchies</a></li>
+<li><a href="#switch-expressions-instanceof-and-text-blocks">Switch expressions, instanceof and text blocks</a></li>
+<li><a href="#migration-from-java-8-to-17">Migration from Java 8 to 17</a></li>
+<li><a href="#record-constructors-and-defensive-copying">Record constructors and defensive copying</a></li>
+<li><a href="#text-blocks-and-string-layout">Text blocks and string layout</a></li>
+</ul></nav>
+<div class="course-content">
+
+<article id="records-and-sealed-hierarchies" data-lesson>
+<h3><a href="#records-and-sealed-hierarchies">Records and sealed hierarchies</a></h3>
+<figure class="visual branch"><ul aria-label="Concept diagram"><li><strong>Sealed result</strong><span>Result controls its permitted subtypes</span></li><li><strong>Success record</strong><span>Success carries the order ID</span></li><li><strong>Failure record</strong><span>Failure carries the reason</span></li></ul><figcaption>Success and Failure are sibling records. Each implements Result directly.</figcaption></figure>
+<p>Records generate accessors, a canonical constructor, equals, hashCode and toString around declared components. A compact constructor validates or normalizes incoming components before assignment. Immutability is shallow, so copy mutable inputs where required. Records became final in Java 16.</p><p>Sealed types became final in Java 17. They constrain direct subtypes, which must be final, sealed or non-sealed, with records implicitly final. In a named module permitted types must be in the same module. In an unnamed module they must be in the same package.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>sealed interface Result permits Success, Failure {}
+record Success(long orderId) implements Result {}
+record Failure(String reason) implements Result {}</code></pre></div>
+<details><summary>When might a record be a poor ORM entity?</summary><p>A typical ORM entity can require a mutable lifecycle, a no-argument constructor or subclass proxies. Records work naturally as DTOs and immutable values.</p></details>
+</article>
+<article id="switch-expressions-instanceof-and-text-blocks" data-lesson>
+<h3><a href="#switch-expressions-instanceof-and-text-blocks">Switch expressions, instanceof and text blocks</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Object input</li><li>Pattern check</li><li>Typed value</li><li>Result</li></ol></figure>
+<p>Switch expressions became final in Java 14. Arrow cases avoid fall-through, and yield supplies a value from a case block. Text blocks became final in Java 15 and are useful for structured multiline text. Incidental indentation processing and the placement of the closing delimiter affect the resulting string.</p><p>Pattern matching for instanceof became final in Java 16. Its binding variable is in scope only where the match is known to have succeeded, such as the right side of &amp;&amp;. Pattern matching for switch is a preview feature in Java 17 and requires preview flags in that release.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static String label(Object input) {
+    if (input instanceof String text &amp;&amp; !text.isBlank()) {
+        return switch (text.trim()) {
+            case &quot;P&quot; -&gt; &quot;Pending&quot;;
+            case &quot;D&quot; -&gt; &quot;Done&quot;;
+            default -&gt; &quot;Unknown&quot;;
+        };
+    }
+    return &quot;Missing&quot;;
+}</code></pre></div>
+<details><summary>Which of these is final in Java 17, instanceof patterns or switch patterns?</summary><p>instanceof patterns are final. The Java 17 switch pattern feature is preview.</p></details>
+</article>
+<article id="migration-from-java-8-to-17" data-lesson>
+<h3><a href="#migration-from-java-8-to-17">Migration from Java 8 to 17</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Dependency audit</li><li>Compile on 17</li><li>Integration tests</li><li>Observe rollout</li></ol></figure>
+<p>The migration spans more than language syntax. Java 17 strongly encapsulates JDK internals, and modules such as JAXB were removed from the JDK in earlier releases. Upgrade dependencies, annotation processors, agents and build plugins. Use jdeps to find references to internal APIs and run integration tests on the real deployment runtime.</p><p>Java 17 also added the RandomGenerator API and deprecated the Security Manager for removal. Between Java 8 and 17, the standard HTTP client became available in 11 and Stream.toList became available in 16. Stream.toList returns an unmodifiable list. Record these version boundaries in interviews and build configuration.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>jdeps --jdk-internals app.jar
+javac --release 17 Example.java
+java -version</code></pre></div>
+<details><summary>An old library reflects into java.base and fails on 17. What would you do?</summary><p>Upgrade to a supported implementation and isolate the failing call in a test. A narrowly scoped --add-opens can be a temporary migration bridge.</p></details>
+</article>
+<article id="record-constructors-and-defensive-copying" data-lesson>
+<h3><a href="#record-constructors-and-defensive-copying">Record constructors and defensive copying</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Caller owns mutable list</li><li>Compact constructor validates</li><li>Copy components</li><li>Expose unmodifiable list</li></ol></figure>
+<p>The compiler assigns record components after the body of a compact constructor. Reassigning a constructor parameter replaces the value assigned to the corresponding field. Normalization and validation therefore fit inside the constructor body without repeating every field assignment.</p><p>List.copyOf protects the list structure and rejects null elements. It shares the element references, so mutable elements still need their own copying policy. This distinction matters when records serve as map keys or represent values that must remain stable after construction.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>record Basket(java.util.List&lt;String&gt; items) {
+    Basket {
+        items = java.util.List.copyOf(items);
+    }
+}</code></pre></div>
+<details><summary>Can a record accessor expose something mutable?</summary><p>Yes. A record’s fields are final, but a component can refer to a mutable object. Copy mutable inputs and choose what the accessor should expose.</p></details>
+</article>
+<article id="text-blocks-and-string-layout" data-lesson>
+<h3><a href="#text-blocks-and-string-layout">Text blocks and string layout</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Opening delimiter</li><li>Strip incidental indentation</li><li>Process escapes</li><li>Build a String</li></ol></figure>
+<p>A text block is a String literal suited to JSON, SQL and other multiline text. The opening delimiter must be followed by a line terminator after any optional whitespace. The compiler normalizes line terminators and removes incidental indentation. A closing delimiter on its own line normally leaves a terminating newline before it.</p><p>A text block still supports escapes. A trailing backslash can continue a line and suppress its newline. Text blocks are available in Java 17 and became final in Java 15. SQL inside a text block still needs bound parameters for external values.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>String sql = &quot;&quot;&quot;
+    SELECT id, status
+    FROM orders
+    WHERE customer_id = ?
+    &quot;&quot;&quot;;
+System.out.println(sql.endsWith(&quot;\n&quot;)); // true</code></pre></div>
+<details><summary>How can you check whether a text block contains a final newline?</summary><p>Inspect endsWith(&quot;\n&quot;) or assert the exact string in a unit test. The closing delimiter placement controls whether the final line ends with a newline.</p></details>
+</article>
+</div>
+</div>
+</main>
+<footer><div class="frame"><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>

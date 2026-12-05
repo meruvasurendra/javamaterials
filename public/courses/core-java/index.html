@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="From source code and objects to concurrency and JVM diagnostics.">
+<title>Core Java | Java Materials</title>
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="frame top"><a class="brand" href="/"><b aria-hidden="true">J</b> Java Materials</a><nav aria-label="Main"><a href="/#topics">All courses</a></nav></div></header>
+<main id="main" class="frame">
+<section class="course-header"><a class="breadcrumb" href="/#topics">← All courses</a><h1>Core Java</h1><p>From source code and objects to concurrency and JVM diagnostics.</p></section>
+<div class="course-layout">
+<nav class="sidebar" aria-label="Course topics"><h2>Course topics</h2><ul>
+<li><a href="#jdk-bytecode-and-class-loading">JDK, bytecode and class loading</a></li>
+<li><a href="#types-operators-and-control-flow">Types, operators and control flow</a></li>
+<li><a href="#objects-constructors-and-parameter-passing">Objects, constructors and parameter passing</a></li>
+<li><a href="#inheritance-interfaces-and-polymorphism">Inheritance, interfaces and polymorphism</a></li>
+<li><a href="#strings-wrappers-and-immutability">Strings, wrappers and immutability</a></li>
+<li><a href="#equality-hashmap-and-mutable-keys">Equality, HashMap and mutable keys</a></li>
+<li><a href="#collections-and-complexity">Collections and complexity</a></li>
+<li><a href="#generics-and-wildcards">Generics and wildcards</a></li>
+<li><a href="#exceptions-and-resource-lifecycles">Exceptions and resource lifecycles</a></li>
+<li><a href="#i-o-nio-and-encoding">I/O, NIO and encoding</a></li>
+<li><a href="#threads-and-the-java-memory-model">Threads and the Java Memory Model</a></li>
+<li><a href="#executors-futures-and-backpressure">Executors, futures and backpressure</a></li>
+<li><a href="#heap-stacks-garbage-collection-and-diagnostics">Heap, stacks, garbage collection and diagnostics</a></li>
+<li><a href="#annotations-reflection-and-modules">Annotations, reflection and modules</a></li>
+<li><a href="#enums-nested-classes-and-object-contracts">Enums, nested classes and object contracts</a></li>
+<li><a href="#jvm-memory-through-a-method-call">JVM memory through a method call</a></li>
+<li><a href="#hashmap-collisions-resizing-and-key-design">HashMap collisions, resizing and key design</a></li>
+<li><a href="#concurrenthashmap-and-atomic-updates">ConcurrentHashMap and atomic updates</a></li>
+<li><a href="#locks-deadlocks-and-lock-ordering">Locks, deadlocks and lock ordering</a></li>
+<li><a href="#completablefuture-composition-and-failure-budgets">CompletableFuture composition and failure budgets</a></li>
+<li><a href="#jdbc-transactions-and-connection-pooling">JDBC transactions and connection pooling</a></li>
+</ul></nav>
+<div class="course-content">
+
+<article id="jdk-bytecode-and-class-loading" data-lesson>
+<h3><a href="#jdk-bytecode-and-class-loading">JDK, bytecode and class loading</a></h3>
+<figure class="visual flow"><ol aria-label="Concept diagram"><li><strong>Java source</strong><span>Hello.java</span></li><li><strong>javac</strong><span>Compiles and type-checks</span></li><li><strong>Class file</strong><span>Portable bytecode</span></li><li><strong>JVM</strong><span>Loads, links and initializes</span></li></ol><figcaption>The JIT can compile frequently executed methods to native instructions at runtime.</figcaption></figure>
+<p>The JDK provides the compiler and other development tools. javac checks source code against the Java language rules and emits bytecode. At runtime a class loader locates a class definition. Linking verifies bytecode, prepares static storage and resolves symbolic references, potentially lazily. Initialization executes static field initializers and static blocks before active use, such as invoking a static method.</p><p>A class is identified by its binary name and defining class loader. Two loaders can define classes with the same name and still produce incompatible types. The JVM may interpret bytecode and compile hot methods to machine code. Use javap -c to inspect bytecode and -Xlog:class+load=info on modern JDKs to trace class loading.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>javac -d out Hello.java
+javap -c -classpath out Hello
+java -Xlog:class+load=info -cp out Hello</code></pre></div>
+<details><summary>Why might reading a static final primitive constant skip class initialization?</summary><p>A compile-time constant can be inlined into the caller. The caller then uses a literal without triggering active use of the declaring class.</p></details>
+</article>
+<article id="types-operators-and-control-flow" data-lesson>
+<h3><a href="#types-operators-and-control-flow">Types, operators and control flow</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Input</li><li>Type conversion</li><li>Condition</li><li>Result</li></ol></figure>
+<p>Java has eight primitive types and reference types. A reference variable holds a reference value or null. Widening conversions can lose precision when converting an integer to a floating-point type. Narrowing conversions require a cast in many contexts and can discard information. Integer division truncates toward zero. Use parentheses when precedence could obscure intent.</p><p>Arrays have fixed length and perform bounds checks. Reference arrays are covariant and check component compatibility at runtime. Use loop invariants to reason about traversal: before iteration i, a running total should describe elements 0 through i-1. Short-circuit &amp;&amp; evaluates the right operand only when the left operand is true.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>int[] prices = {90, 105, 120};
+long total = 0;
+for (int price : prices) {
+    if (price &gt;= 100) total += price;
+}
+System.out.println(total); // 225</code></pre></div>
+<details><summary>What does 100000 * 100000 assigned to long produce?</summary><p>The multiplication occurs as int and overflows before the assignment. Use a long operand such as 100000L.</p></details>
+</article>
+<article id="objects-constructors-and-parameter-passing" data-lesson>
+<h3><a href="#objects-constructors-and-parameter-passing">Objects, constructors and parameter passing</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Caller reference</li><li>Copied reference</li><li>Shared object</li></ol></figure>
+<p>Java passes every argument by value. When the value is a reference, caller and callee can use their respective copies to reach the same object. Assigning a new reference to a parameter changes the local parameter. Mutating the shared object can be observed by the caller.</p><p>A constructor establishes invariants. A final reference prevents reassignment but still permits mutation through the reference if its object is mutable. Use defensive copies when taking ownership of mutable arguments. Avoid calling overridable methods in constructors because subclass state might still be uninitialized.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static void append(List&lt;String&gt; items) {
+    items.add(&quot;Pen&quot;);
+    items = new ArrayList&lt;&gt;();
+}
+// The caller observes the added Pen.</code></pre></div>
+<details><summary>Will assigning a new list inside reset(List&lt;String&gt; items) replace the caller’s list?</summary><p>The parameter holds a local copy of the reference. To replace the caller’s value, return a new list and assign it in the caller.</p></details>
+</article>
+<article id="inheritance-interfaces-and-polymorphism" data-lesson>
+<h3><a href="#inheritance-interfaces-and-polymorphism">Inheritance, interfaces and polymorphism</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Payment interface</li><li>Card implementation</li><li>Runtime dispatch</li></ol></figure>
+<p>Use interfaces to define behavior at a boundary and composition to assemble collaborators. Overload selection occurs at compile time using declared types. Overridden instance methods dispatch at runtime using the receiver’s actual type. Static methods are hidden and resolved using the type.</p><p>A subtype should preserve its parent contract. If an implementation throws for a required operation or weakens promised guarantees, callers lose substitutability. Default interface methods can evolve APIs. If unrelated interfaces supply conflicting defaults, the implementing class must resolve the conflict.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>interface Pricing { int fee(int amount); }
+class FlatPricing implements Pricing {
+    public int fee(int amount) { return 10; }
+}
+Pricing pricing = new FlatPricing();
+System.out.println(pricing.fee(200)); // 10</code></pre></div>
+<details><summary>What happens when a Parent variable holds Child and calls an overridden method?</summary><p>The compiler checks that Parent exposes the method. Runtime dispatch selects the Child override.</p></details>
+</article>
+<article id="strings-wrappers-and-immutability" data-lesson>
+<h3><a href="#strings-wrappers-and-immutability">Strings, wrappers and immutability</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Input text</li><li>Immutable string</li><li>Derived string</li></ol></figure>
+<p>String instances are immutable. Compile-time string constants are interned. Use equals for content and == for reference identity. Repeated concatenation in a loop can allocate a fresh result each iteration. StringBuilder accumulates changes in a mutable buffer and is appropriate for a thread-confined construction operation.</p><p>Autoboxing converts primitives to wrapper references. Identity comparisons between wrappers can give different results depending on cached instances. Unboxing a null Integer throws NullPointerException. For decimal money arithmetic, construct BigDecimal from decimal text and choose an explicit rounding policy.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>String input = &quot;Java&quot;;
+String upper = input.toUpperCase(java.util.Locale.ROOT);
+System.out.println(input); // Java
+System.out.println(upper); // JAVA</code></pre></div>
+<details><summary>Why do some Integer values compare true with ==?</summary><p>Boxing can reuse cached objects. Use equals for non-null value comparison or Objects.equals for nullable references.</p></details>
+</article>
+<article id="equality-hashmap-and-mutable-keys" data-lesson>
+<h3><a href="#equality-hashmap-and-mutable-keys">Equality, HashMap and mutable keys</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Key</li><li>Hash bucket</li><li>Equality check</li><li>Entry</li></ol></figure>
+<p>A hash map uses a hash to narrow the search and equals to find the matching key. Equal objects must have equal hash codes. Unequal objects may collide. HashMap accepts a null key, supplies no iteration-order guarantee, and needs external coordination for concurrent structural mutation.</p><p>If fields used by equals and hashCode change after insertion, a subsequent lookup can search the wrong bucket. Make keys immutable. When a record contains a mutable collection, its generated equality and hash may still reflect mutations of that collection.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>record OrderKey(String customer, long orderId) {}
+var orders = new java.util.HashMap&lt;OrderKey, String&gt;();
+orders.put(new OrderKey(&quot;C1&quot;, 42), &quot;PAID&quot;);
+System.out.println(orders.get(new OrderKey(&quot;C1&quot;, 42)));</code></pre></div>
+<details><summary>How do you release a lookup bug caused by previously persisted mutable key objects?</summary><p>Rebuild the map using immutable snapshots of the keys. Test that mutations of the original input no longer affect lookup.</p></details>
+</article>
+<article id="collections-and-complexity" data-lesson>
+<h3><a href="#collections-and-complexity">Collections and complexity</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Access pattern</li><li>Pick collection</li><li>Measure cost</li></ol></figure>
+<p>ArrayList offers indexed access and amortized constant-time append. LinkedList can unlink a node in constant time once the iterator is positioned, but locating an index requires traversal. ArrayDeque serves stack and queue workloads. HashSet tests membership with expected constant time given sound hash distribution, while TreeSet uses comparison order and logarithmic lookups.</p><p>Collections.unmodifiableList creates a read-only view backed by its source. List.copyOf creates an unmodifiable list representing the current elements but preserves references to those elements. Prefer the interface that expresses the contract. For order-sensitive systems specify the order explicitly and test it with duplicate or equal keys.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>var pending = new java.util.ArrayDeque&lt;String&gt;();
+pending.addLast(&quot;order-1&quot;);
+pending.addLast(&quot;order-2&quot;);
+System.out.println(pending.removeFirst()); // order-1</code></pre></div>
+<details><summary>Which map supports deterministic insertion-order iteration?</summary><p>LinkedHashMap in its default insertion-order mode. TreeMap gives comparator order.</p></details>
+</article>
+<article id="generics-and-wildcards" data-lesson>
+<h3><a href="#generics-and-wildcards">Generics and wildcards</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>List of Integer</li><li>Number producer</li><li>Typed consumer</li></ol></figure>
+<p>Generic parameters express compile-time constraints. List&lt;Integer&gt; is independent of List&lt;Number&gt; because List&lt;Number&gt; permits insertion of other Number subtypes. A List&lt;? extends Number&gt; can supply Number values. A List&lt;? super Integer&gt; can accept Integer values, and reads are only safely typed as Object.</p><p>Type erasure removes most generic type arguments at runtime. The compiler inserts casts where needed and can generate bridge methods to preserve polymorphism. Raw types bypass generic checks and can move type errors to runtime.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static &lt;T&gt; void copy(java.util.List&lt;? extends T&gt; source,
+                     java.util.List&lt;? super T&gt; target) {
+    for (T item : source) target.add(item);
+}</code></pre></div>
+<details><summary>Why can you read Number from a list of ? extends Number but cannot insert a Double?</summary><p>The actual list might be List&lt;Integer&gt;. The bound guarantees the type of values read while leaving the concrete element type unknown.</p></details>
+</article>
+<article id="exceptions-and-resource-lifecycles" data-lesson>
+<h3><a href="#exceptions-and-resource-lifecycles">Exceptions and resource lifecycles</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Acquire</li><li>Use</li><li>Close</li><li>Report failure</li></ol></figure>
+<p>Checked exceptions must be handled or declared. Unchecked exceptions include RuntimeException and its descendants. Catch exceptions where the program can recover or translate a failure into a meaningful boundary contract. Preserve the cause when translating.</p><p>Try-with-resources closes successfully opened resources in reverse declaration order. If the body throws and close also throws, the body exception remains primary, and close failures are available as suppressed exceptions. When a method catches InterruptedException and cannot rethrow it, restoring the interrupt flag can preserve cancellation intent.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>static String firstLine(java.nio.file.Path path) throws java.io.IOException {
+    try (var reader = java.nio.file.Files.newBufferedReader(path)) {
+        return reader.readLine();
+    }
+}</code></pre></div>
+<details><summary>Which exception wins if both resource use and close fail?</summary><p>The exception from the body propagates, with the close failure attached as a suppressed exception.</p></details>
+</article>
+<article id="i-o-nio-and-encoding" data-lesson>
+<h3><a href="#i-o-nio-and-encoding">I/O, NIO and encoding</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Bytes</li><li>Charset decoder</li><li>Characters</li><li>Lines</li></ol></figure>
+<p>Streams transfer bytes. Readers and writers bridge between bytes and characters using a charset. Specify UTF-8 when reading or writing a known format. Paths represent filesystem locations, and Files provides operations such as streaming lines, copying and creating temporary files.</p><p>Use buffered streaming for large inputs and close streams from Files.lines. For replacements write to a temp file in the same filesystem and consider an atomic move where supported. Atomic visibility and crash durability are separate properties. Test missing files, malformed text and partial writes at the boundary.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>try (var lines = java.nio.file.Files.lines(path,
+        java.nio.charset.StandardCharsets.UTF_8)) {
+    long errors = lines.filter(line -&gt; line.startsWith(&quot;ERROR&quot;)).count();
+    System.out.println(errors);
+}</code></pre></div>
+<details><summary>Why can readAllLines be a poor choice for a 4 GB log?</summary><p>It loads all decoded lines into memory. Stream and process incrementally to bound retention.</p></details>
+</article>
+<article id="threads-and-the-java-memory-model" data-lesson>
+<h3><a href="#threads-and-the-java-memory-model">Threads and the Java Memory Model</a></h3>
+<figure class="visual flow"><ol aria-label="Concept diagram"><li><strong>Thread A writes</strong><span>Update shared data before release</span></li><li><strong>Happens-before edge</strong><span>For example, unlock then lock the same monitor</span></li><li><strong>Thread B reads</strong><span>Read after acquiring the monitor</span></li></ol><figcaption>Visibility comes from ordering the accesses through the same synchronization mechanism.</figcaption></figure>
+<p>Threads share heap objects and have separate call stacks. A data race occurs when conflicting accesses to the same location, including a write, lack a happens-before ordering. Synchronization establishes visibility and ordering through edges such as monitor unlock to a subsequent lock on the same monitor, or volatile write to a subsequent read of that field.</p><p>Volatile makes individual accesses visible under the memory model but count++ still reads, increments and writes separately. AtomicInteger provides atomic increments. Use a lock when a compound invariant spans multiple fields. Avoid holding a shared lock while waiting on a remote dependency.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>var counter = new java.util.concurrent.atomic.AtomicInteger();
+Runnable request = () -&gt; counter.incrementAndGet();</code></pre></div>
+<details><summary>Does volatile int make count++ safe?</summary><p>No. Two threads can read the same value and overwrite each other’s increments. Use incrementAndGet or synchronize the update.</p></details>
+</article>
+<article id="executors-futures-and-backpressure" data-lesson>
+<h3><a href="#executors-futures-and-backpressure">Executors, futures and backpressure</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Requests</li><li>Bounded queue</li><li>Worker pool</li><li>Dependency</li></ol></figure>
+<p>An executor owns scheduling policy. Choose worker and queue bounds with the downstream service and latency budget in mind. Unbounded queues retain more work during overload and can grow even when worker count looks stable. Pick an explicit rejection policy and propagate a clear overload signal.</p><p>CompletableFuture composes asynchronous stages. thenCompose flattens a dependent asynchronous step, and thenCombine combines independent results. Provide an explicit executor for blocking work and apply timeouts at the I/O boundary. Timing out a future can leave its underlying task running.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>var pool = new java.util.concurrent.ThreadPoolExecutor(
+    4, 4, 0L, java.util.concurrent.TimeUnit.SECONDS,
+    new java.util.concurrent.ArrayBlockingQueue&lt;&gt;(100),
+    new java.util.concurrent.ThreadPoolExecutor.AbortPolicy());
+try {
+    var task = pool.submit(() -&gt; 42);
+    System.out.println(task.get(1, java.util.concurrent.TimeUnit.SECONDS));
+} finally {
+    pool.shutdown();
+}</code></pre></div>
+<details><summary>What would you observe during a slow downstream incident?</summary><p>Queue depth, rejection rate, active workers, dependency latency and request timeout rates reveal where work accumulates.</p></details>
+</article>
+<article id="heap-stacks-garbage-collection-and-diagnostics" data-lesson>
+<h3><a href="#heap-stacks-garbage-collection-and-diagnostics">Heap, stacks, garbage collection and diagnostics</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>GC roots</li><li>Reachable objects</li><li>Retained heap</li></ol></figure>
+<p>Stack frames hold local variables and operand stacks. Objects and arrays generally live on the heap from the application’s perspective. Modern JVM optimizations may avoid some allocations. HotSpot stores class metadata in native metaspace. GC identifies reachable objects from roots such as live thread references and loaded-class statics.</p><p>A Java memory leak often means objects remain reachable beyond their useful lifetime. Compare class histograms over time, inspect dominators and paths to GC roots, and correlate with allocation and GC telemetry. A high allocation rate can cause latency without increasing post-GC retained heap.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>jcmd PID GC.class_histogram
+jcmd PID JFR.start name=profile duration=60s filename=profile.jfr</code></pre></div>
+<details><summary>A cache grows after every deployment and heap usage remains high after GC. What do you inspect?</summary><p>Inspect the retaining references and cache eviction limits. If old class loaders dominate memory, inspect retained threads, static caches and ThreadLocal values.</p></details>
+</article>
+<article id="annotations-reflection-and-modules" data-lesson>
+<h3><a href="#annotations-reflection-and-modules">Annotations, reflection and modules</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Class metadata</li><li>Inspect members</li><li>Check access</li></ol></figure>
+<p>Annotations carry metadata. SOURCE retention is for compile-time processing, CLASS keeps metadata in bytecode, and RUNTIME exposes it to reflection. Reflection can inspect a class and invoke members dynamically, which frameworks use for component discovery and binding.</p><p>The Java module system distinguishes exports for public API access and opens for deep reflection. An accessible class can still contain private members that reflective callers cannot reach across module boundaries. Prefer a framework-compatible configuration that opens only the required package.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>@java.lang.annotation.Retention(java.lang.annotation.RetentionPolicy.RUNTIME)
+@interface Audited {}
+@Audited class TransferService {}
+// TransferService.class.isAnnotationPresent(Audited.class) is true.</code></pre></div>
+<details><summary>What is the purpose of opens in module-info.java?</summary><p>It permits deep reflective access to the specified package, optionally limited to named modules.</p></details>
+</article>
+<article id="enums-nested-classes-and-object-contracts" data-lesson>
+<h3><a href="#enums-nested-classes-and-object-contracts">Enums, nested classes and object contracts</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Allowed states</li><li>Enum value</li><li>Domain operation</li></ol></figure>
+<p>Enums declare a finite set of instances and can contain fields, constructors and behavior. EnumSet and EnumMap specialize collections for enum values. Use declared names or explicit stable codes when persisting a value. Ordinals change when constants are reordered.</p><p>A static nested class has no enclosing instance. An inner class can retain a reference to its enclosing object, which affects lifecycle if the inner instance is stored elsewhere. Prefer explicit dependencies when designing long-lived callbacks.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>enum PaymentState { PENDING, CAPTURED, REFUNDED }
+var completed = java.util.EnumSet.of(PaymentState.CAPTURED, PaymentState.REFUNDED);</code></pre></div>
+<details><summary>Why might a non-static inner listener retain an entire service?</summary><p>The listener instance can reference the enclosing service. A registry that retains the listener can thereby keep the service reachable.</p></details>
+</article>
+<article id="jvm-memory-through-a-method-call" data-lesson>
+<h3><a href="#jvm-memory-through-a-method-call">JVM memory through a method call</a></h3>
+<figure class="visual flow"><ol aria-label="Concept diagram"><li><strong>main frame</strong><span>main holds the caller’s locals</span></li><li><strong>Method frame</strong><span>createOrder has its own locals</span></li><li><strong>Heap object</strong><span>Order(42) is referenced by order</span></li><li><strong>Return to caller</strong><span>main receives the reference</span></li></ol><figcaption>The method frame is popped on return. The object can remain reachable from the caller.</figcaption></figure>
+<p>Imagine main calls createOrder(42). The JVM pushes a new frame for createOrder. The frame holds local values and temporary operands. The int argument is copied into the new frame. A newly constructed Order is represented as a heap object, and the local variable holds a reference to it. Returning that reference lets the caller keep the object reachable after the method frame is removed.</p><p>The reference and the object have different lifetimes. Recursion can exhaust a thread’s stack through excessive frames. Retaining too many Orders can exhaust the heap even with shallow stacks. Start with the actual exception and inspect the corresponding evidence: repeating stack frames for recursion and retained objects and GC roots for heap growth.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>record Order(long id) {}
+static Order createOrder(long id) {
+    var order = new Order(id);
+    return order;
+}</code></pre></div>
+<details><summary>An Order is returned from a method. Can it be collected as soon as that method returns?</summary><p>It remains reachable while a live reference can access it. Returning removes the method’s frame, but the caller receives a copy of the reference value.</p></details>
+</article>
+<article id="hashmap-collisions-resizing-and-key-design" data-lesson>
+<h3><a href="#hashmap-collisions-resizing-and-key-design">HashMap collisions, resizing and key design</a></h3>
+<figure class="visual flow"><ol aria-label="Concept diagram"><li><strong>Key hash</strong><span>Hash comes from the lookup key</span></li><li><strong>Bucket selection</strong><span>The current table size narrows the search</span></li><li><strong>Probe matching keys</strong><span>Distinct keys can share a bucket</span></li><li><strong>Entry lookup</strong><span>A matching key returns its value</span></li></ol><figcaption>Two keys with the same hash can still be unequal. Equality decides whether they represent the same map key.</figcaption></figure>
+<p>Two distinct keys can land in the same bucket. HashMap compares candidate keys using their hash and equality, so collisions do not merge different keys. In OpenJDK, a sufficiently large collision bin can convert to a tree when the table is large enough. This is an implementation detail; design keys with a stable, well-distributed hash and test against the public Map contract.</p><p>When the map grows beyond its resize threshold, operations can incur the cost of expanding its internal table and redistributing entries. Pre-size a map for a known large input only after considering memory and the target JDK. If a lookup key uses a mutable collection in equals and hashCode, changing that collection can make an existing mapping unreachable by normal lookup.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>record CustomerKey(String tenant, long id) {}
+var cache = new java.util.HashMap&lt;CustomerKey, String&gt;();
+cache.put(new CustomerKey(&quot;north&quot;, 42), &quot;Active&quot;);
+System.out.println(cache.get(new CustomerKey(&quot;north&quot;, 42))); // Active</code></pre></div>
+<details><summary>How would you test a custom key before using it in a cache?</summary><p>Create separate instances that should be equal, verify equal hashes and lookup using either instance, then verify changes to original mutable inputs cannot alter the key.</p></details>
+</article>
+<article id="concurrenthashmap-and-atomic-updates" data-lesson>
+<h3><a href="#concurrenthashmap-and-atomic-updates">ConcurrentHashMap and atomic updates</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Incoming event</li><li>Per-key computation</li><li>Published value</li></ol></figure>
+<p>ConcurrentHashMap supports concurrent access, but a sequence such as get followed by put still leaves a race. Use merge, compute or putIfAbsent when the whole decision concerns one key. Keep remapping functions short and avoid remote calls while computing a map update. ConcurrentHashMap rejects null keys and values, so null from get represents absence.</p><p>An invariant spanning multiple keys needs a wider coordination mechanism. The success of a per-key update says nothing about a concurrent update to a second key. A concurrent map also lives inside one process. For cross-instance uniqueness, use a database constraint or another shared authority.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>var counts = new java.util.concurrent.ConcurrentHashMap&lt;String, Long&gt;();
+counts.merge(&quot;order.created&quot;, 1L, Long::sum);</code></pre></div>
+<details><summary>Why does a concurrent map still lose increments with get and put?</summary><p>Two callers can read the same old count and each write the same next value. A single merge operation performs the update atomically for that key.</p></details>
+</article>
+<article id="locks-deadlocks-and-lock-ordering" data-lesson>
+<h3><a href="#locks-deadlocks-and-lock-ordering">Locks, deadlocks and lock ordering</a></h3>
+<figure class="visual cycle"><ol aria-label="Concept diagram"><li><strong>Thread one holds A</strong><span>A is already acquired</span></li><li><strong>Waits for lock B</strong><span>Thread one cannot continue</span></li><li><strong>Thread two holds B</strong><span>B is already acquired</span></li><li><strong>Waits for lock A</strong><span>Thread two cannot continue</span></li></ol><figcaption>The last wait points back to the first holder. Both threads acquiring A before B breaks this cycle.</figcaption></figure>
+<p>A monitor can serialize access to shared mutable state and establish visibility between threads. ReentrantLock offers explicit features such as interruptible acquisition and timed tryLock. Always release an acquired explicit lock in a finally block. Keep critical sections small and place blocking network work outside shared locks.</p><p>Deadlock occurs when threads wait in a cycle. For multiple account locks in a transfer, establish a consistent global acquisition order, such as ascending account ID, and handle source and destination equality. Capture a thread dump during a hang to distinguish a lock cycle from ordinary contention or waiting on I/O.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>lock.lock();
+try {
+    balance = Math.addExact(balance, amount);
+} finally {
+    lock.unlock();
+}</code></pre></div>
+<details><summary>What happens if two methods protect the same fields using different monitor objects?</summary><p>The methods can execute concurrently because they acquire different locks. Protect all accesses to the invariant with a consistent synchronization strategy.</p></details>
+</article>
+<article id="completablefuture-composition-and-failure-budgets" data-lesson>
+<h3><a href="#completablefuture-composition-and-failure-budgets">CompletableFuture composition and failure budgets</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Start independent reads</li><li>Combine results</li><li>Apply deadline</li><li>Surface failure</li></ol></figure>
+<p>thenApply maps a completed value. thenCompose chains a second operation that already returns a future, avoiding a nested future. thenCombine joins independently started work. Choose an explicit executor for blocking I/O and limit concurrency to protect downstream capacity.</p><p>orTimeout was added in Java 9. It can complete the future exceptionally without stopping an underlying network call. Configure connection and request timeouts at the client layer and decide when a partial result is acceptable. Test timeout, dependency errors and successful combinations independently.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>CompletableFuture&lt;Profile&gt; profile = CompletableFuture.supplyAsync(users::load, ioPool);
+CompletableFuture&lt;Balance&gt; balance = CompletableFuture.supplyAsync(wallet::load, ioPool);
+var summary = profile.thenCombine(balance, AccountSummary::new)
+    .orTimeout(800, java.util.concurrent.TimeUnit.MILLISECONDS);</code></pre></div>
+<details><summary>How do you prevent a timed-out request from permanently occupying a worker thread?</summary><p>Set time limits on the blocking client operation itself. Bound executor capacity and propagate cancellation only where the underlying task supports it.</p></details>
+</article>
+<article id="jdbc-transactions-and-connection-pooling" data-lesson>
+<h3><a href="#jdbc-transactions-and-connection-pooling">JDBC transactions and connection pooling</a></h3>
+<figure><ol class="diagram" aria-label="Concept flow"><li>Borrow connection</li><li>Bind parameters</li><li>Update rows</li><li>Commit and return connection</li></ol></figure>
+<p>A JDBC connection owns its transaction context. Disable auto-commit when several statements must commit together. Use prepared statements to bind values and inspect affected row counts for conditional updates. Try-with-resources closes statements and returns pooled connections when the connection is closed.</p><p>A connection pool limits how much work reaches the database at once. Pool acquisition delay, query duration and transaction duration answer different questions. A full pool can signal slow queries or long-held transactions. Increasing pool size can worsen contention, so measure before changing it.</p>
+<div class="example"><div class="example-bar"><span>Example</span><button class="copy" type="button" hidden>Copy code</button></div><pre tabindex="0"><code>try (var connection = dataSource.getConnection();
+     var update = connection.prepareStatement(
+         &quot;UPDATE inventory SET stock = stock - 1 WHERE id = ? AND stock &gt; 0&quot;)) {
+    update.setLong(1, sku);
+    boolean reserved = update.executeUpdate() == 1;
+}</code></pre></div>
+<details><summary>An update returned zero rows. Should the application report success?</summary><p>Only if its business contract permits a no-op. For a conditional stock decrement, zero rows means the reservation failed.</p></details>
+</article>
+</div>
+</div>
+</main>
+<footer><div class="frame"><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>
