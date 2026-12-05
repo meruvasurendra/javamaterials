@@ -1,0 +1,15 @@
+.architect-guide .course-header h1{max-width:24ch}
+.architect-guide .mechanism h2{margin:0 0 8px;font-size:clamp(1.3rem,3vw,1.84rem);line-height:1.2}
+.architect-guide .mechanism h3{margin:13px 0 6px;color:var(--accent);font-size:1rem}
+.architect-guide .mechanism .collection-result{margin-top:9px}
+.architect-guide .diagram-heading{fill:#f2f5ff;font-size:20px;font-weight:750}
+.architect-guide .diagram-annotation{fill:#a8bed7;font-size:12px;font-weight:700;letter-spacing:.05em}
+.architect-guide .diagram-label{fill:#e5edf9;font-size:14px;font-weight:650}
+.architect-guide .diagram-marker{fill:#192335;font-size:14px;font-weight:800}
+.architect-guide .chapter-reference{margin-top:16px}
+.architect-guide .reference-note{margin:0 0 12px;padding:12px 15px;border-left:3px solid #6da9cf;background:#1b2028;border-radius:5px}
+.architect-guide .reference-note h3{font-size:1rem;margin:0 0 5px;color:var(--accent)}
+.architect-guide .reference-note p{margin:0}
+.architect-guide .navigation-footer{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;margin-top:22px}
+.architect-guide .lab-context{border-left:3px solid var(--green);padding:7px 11px;background:#1c2c29;border-radius:5px}
+.core-deep-link a{color:var(--accent)}

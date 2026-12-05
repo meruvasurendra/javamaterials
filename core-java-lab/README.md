@@ -24,3 +24,11 @@ java ConcurrentCollectionsLab.java
 ```
 
 The program checks all 15 collection examples and the methods shared by five related interfaces. It prints a success line when all assertions pass. The website shows the source for each method next to its illustration.
+
+## Core language and runtime mechanisms
+
+```sh
+java CoreMechanismsLab.java
+```
+
+The lab checks numeric promotion, pass-by-value, equality versus ordering, suppressed exceptions, collection snapshots, generic copying, buffer state, testable time, Unicode, stamped CAS and thread cancellation.
