@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spring AI Interview Questions | Java Materials</title>
+<meta name="description" content="35 Spring AI interview questions with Java examples, RAG, MCP, tool calling and enterprise system design.">
+<link rel="stylesheet" href="/assets/site.css">
+<style>article{max-width:54rem;margin:auto;line-height:1.65;overflow-wrap:anywhere}section{scroll-margin-top:5rem;margin-block:2.5rem}h3{margin-block:1.6rem .6rem;scroll-margin-top:5rem}figure{margin:1.25rem 0}figure img{display:block;max-width:100%;height:auto}figcaption{margin-top:.5rem}pre{background:#172334;color:#eef5ff;border-radius:.6rem;padding:1rem;overflow:auto;overflow-wrap:normal}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%}td,th{padding:.5rem;border:1px solid #888;text-align:left}</style></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="frame top"><a class="brand" href="/">Java Materials</a><nav><a href="/courses/interview-questions/">Interview Questions</a></nav></div></header>
+<main class="frame" id="main"><article><h1>Spring AI Interview Questions</h1>
+<p class="lead">35 questions and answers, five coding exercises, and an enterprise assistant project built around employee leave policies and balances.</p>
+<nav aria-label="On this page"><ul><li><a href="#section-1">Enterprise AI assistant</a></li><li><a href="#section-38">AI fundamentals</a></li><li><a href="#section-154">Spring AI APIs</a></li><li><a href="#section-295">Retrieval-augmented generation</a></li><li><a href="#section-524">Model Context Protocol</a></li><li><a href="#section-716">Agents and tool calling</a></li><li><a href="#section-858">Advanced AI questions</a></li><li><a href="#section-996">System design</a></li><li><a href="#section-1109">Programming exercises</a></li><li><a href="#section-1191">Revision checklist</a></li><li><a href="#section-1243">Preparation plan</a></li></ul></nav><section id="section-1"><h2>Enterprise AI assistant</h2><p>For a senior Java Full-Stack Developer with 12 years of experience, I recommend preparing AI topics from an enterprise application development perspective, rather than just learning AI definitions.</p>
+<p>Interviewers are increasingly interested in questions like:</p>
+<ul><li>How do you integrate an LLM with Spring Boot?</li><li>How do you implement RAG using Spring AI?</li><li>How do you connect enterprise applications with MCP servers?</li><li>How do you build AI agents that execute business operations?</li><li>How do you prevent hallucinations?</li><li>How do you secure LLM integrations?</li><li>How do you implement an AI-powered microservice?</li></ul>
+<p>I&#x27;ll use Java 17/21, Spring Boot, Spring AI, REST APIs, PostgreSQL/PGVector and Redis in the examples.</p>
+<p>We&#x27;ll build toward one practical project throughout the preparation.</p>
+<h3>Practical project: Enterprise AI Assistant</h3>
+<p>Imagine an employee asking:</p>
+<p>&quot;What is my leave balance, and what is the company leave policy?&quot;</p>
+<p>Your Spring Boot AI application will:</p>
+<p>1. Retrieve leave policy documents using RAG.</p>
+<p>2. Call an employee service to retrieve the leave balance.</p>
+<p>3. Use an LLM to combine the information.</p>
+<p>4. Return a natural-language answer with sources.</p>
+<p>5. Use MCP to expose business tools to other AI applications.</p></section><section id="section-38"><h2>AI fundamentals</h2><h3 id="question-1">Q1. What is Generative AI?</h3>
+<p>Answer:</p>
+<p>Generative AI is a type of artificial intelligence that generates new content based on patterns learned from training data.</p>
+<p>It can generate:</p>
+<ul><li>Text</li><li>Images</li><li>Audio</li><li>Videos</li><li>Source code</li><li>Structured JSON responses</li></ul>
+<p>For example, if an employee asks:</p>
+<p>&quot;Explain the Spring Boot microservices architecture.&quot;</p>
+<p>A Generative AI model can produce a detailed explanation based on its learned knowledge and the context provided.</p>
+<p>In Java applications:</p>
+<p>We can integrate Generative AI using Spring AI, which provides abstractions for different model providers.</p>
+<p>Examples:</p>
+<ul><li>OpenAI</li><li>Anthropic</li><li>Google Gemini</li><li>Amazon Bedrock</li><li>Ollama</li></ul>
+<h3 id="question-2">Q2. What is an LLM?</h3>
+<p>Answer:</p>
+<p>LLM stands for Large Language Model.</p>
+<p>It is a neural network trained on a large amount of text data to understand and generate human language.</p>
+<p>Examples include GPT, Claude, Gemini and Llama.</p>
+<p>An LLM generally works with tokens rather than complete words.</p>
+<p>Important concepts:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead><tr><th scope="col">Concept</th><th scope="col">Explanation</th></tr></thead><tbody><tr><td>Token</td><td>Small unit of text processed by a model</td></tr><tr><td>Prompt</td><td>Input instructions sent to the model</td></tr><tr><td>Context window</td><td>Maximum input/output token context supported</td></tr><tr><td>Temperature</td><td>Controls randomness in generation</td></tr><tr><td>Embedding</td><td>Numerical representation of text</td></tr><tr><td>Hallucination</td><td>Model generates unsupported or incorrect information</td></tr></tbody></table></div>
+<p>Interview follow-up: Is an LLM always connected to the internet?</p>
+<p>No. An LLM can run locally using a model runtime such as Ollama, or remotely through a cloud API. Internet access is not an inherent requirement of an LLM.</p>
+<h3 id="question-3">Q3. What is the difference between LLM, RAG and Fine-tuning?</h3>
+<p>This is a very important senior-level interview question.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead><tr><th scope="col">Feature</th><th scope="col">LLM</th><th scope="col">RAG</th><th scope="col">Fine-tuning</th></tr></thead><tbody><tr><td>Purpose</td><td>Generate responses</td><td>Provide external knowledge</td><td>Adapt model behavior</td></tr><tr><td>Custom data</td><td>Through prompt/context</td><td>Retrieved at runtime</td><td>Used during training</td></tr><tr><td>Update knowledge</td><td>Model dependent</td><td>Update documents/index</td><td>Requires additional training</td></tr><tr><td>Cost</td><td>Model usage</td><td>Model + retrieval</td><td>Training + inference</td></tr><tr><td>Typical use</td><td>Chatbot</td><td>Company knowledge assistant</td><td>Specialized behavior</td></tr></tbody></table></div>
+<p>Real-world example:</p>
+<p>Suppose your organization has 10,000 internal documents.</p>
+<p>You want employees to ask questions about policies.</p>
+<ul><li>LLM alone: It may not know your internal policies.</li><li>RAG: Retrieves relevant policies and sends them to the LLM.</li><li>Fine-tuning: Can adapt the model&#x27;s response style or specialized task behavior, but is not the best mechanism for frequently changing policy documents.</li></ul>
+<h3>My recommendation: For enterprise knowledge assistants, start with RAG before considering fine-tuning.</h3>
+<h3 id="question-4">Q4. What is an embedding model?</h3>
+<p>An embedding model converts text into a vector (a numerical array).</p>
+<p>For example:</p>
+<p>&quot;Java developer&quot;</p>
+<p>|</p>
+<p>v</p>
+<p>Embedding Model</p>
+<p>|</p>
+<p>v</p>
+<p>[0.21, 0.45, 0.78, 0.12, ...]</p>
+<p>Similar meanings should generally have vectors that are close in vector space.</p>
+<p>Example:</p>
+<ul><li>&quot;Java developer&quot;</li><li>&quot;Spring Boot programmer&quot;</li></ul>
+<p>These sentences may have similar embeddings even though their words are different.</p>
+<p>Embeddings are used for semantic search and RAG.</p>
+<h3 id="question-5">Q5. What is a Vector Database?</h3>
+<p>A vector database stores and searches vector embeddings.</p>
+<p>Popular options:</p>
+<ul><li>PostgreSQL with PGVector</li><li>Pinecone</li><li>Milvus</li><li>Weaviate</li><li>Redis</li><li>Chroma</li><li>Elasticsearch</li></ul>
+<p>Unlike traditional SQL keyword searches, vector search can identify semantically similar content.</p>
+<p>For example:</p>
+<p>User query:</p>
+<p>&quot;How many vacation days can employees take?&quot;</p>
+<p>The database may retrieve a document containing:</p>
+<p>&quot;Annual leave entitlement is 20 working days.&quot;</p>
+<p>Even though the wording is different.</p></section><section id="section-154"><h2>Spring AI APIs</h2><p>High priority</p>
+<p>Spring AI brings familiar Spring programming patterns to AI integration. It provides ChatClient, model abstractions, vector stores, tool calling, advisors, RAG and MCP integration.</p>
+<h3 id="question-6">Q6. What is Spring AI? Why do we use it?</h3>
+<p>Answer:</p>
+<p>Spring AI is a Spring framework designed to integrate AI models into Java applications.</p>
+<p>Without Spring AI, we might have to manually:</p>
+<ul><li>Create HTTP requests to an LLM provider.</li><li>Construct JSON prompts.</li><li>Handle API responses.</li><li>Manage conversation context.</li><li>Implement embedding integrations.</li><li>Integrate vector databases.</li></ul>
+<p>Spring AI provides standard abstractions for these operations.</p>
+<p>Think of it this way:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead><tr><th scope="col">Traditional Spring</th><th scope="col">Spring AI</th></tr></thead><tbody><tr><td>RestClient</td><td>ChatClient</td></tr><tr><td>JPA Repository</td><td>VectorStore</td></tr><tr><td>Service methods</td><td>AI tools</td></tr><tr><td>Interceptors</td><td>Advisors</td></tr><tr><td>External API integration</td><td>LLM provider integration</td></tr></tbody></table></div>
+<h3 id="question-7">Q7. What is ChatClient in Spring AI?</h3>
+<p>Answer:</p>
+<p>ChatClient is the main fluent API for communicating with an LLM.</p>
+<p>It is similar in programming style to Spring&#x27;s WebClient or RestClient.</p>
+<p>Programming example</p>
+<p>Maven dependency (Spring AI 2.1.0 reference):</p>
+<pre tabindex="0"><code>&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-ai-starter-model-openai&lt;/artifactId&gt;
+&lt;/dependency&gt;</code></pre>
+<p>Use the Spring AI BOM to manage dependency versions.</p>
+<p>Configuration:</p>
+<pre tabindex="0"><code>spring:
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4.1
+          temperature: 0.2</code></pre>
+<p>Java service:</p>
+<pre tabindex="0"><code>@Service
+public class AIService {
+
+    private final ChatClient chatClient;
+
+    public AIService(ChatClient.Builder builder) {
+        this.chatClient = builder.build();
+    }
+
+    public String askQuestion(String question) {
+
+        return chatClient.prompt()
+                .system(&quot;You are a senior Java developer.&quot;)
+                .user(question)
+                .call()
+                .content();
+    }
+}</code></pre>
+<p>Controller:</p>
+<pre tabindex="0"><code>@RestController
+@RequestMapping(&quot;/api/ai&quot;)
+public class AIController {
+
+    private final AIService aiService;
+
+    public AIController(AIService aiService) {
+        this.aiService = aiService;
+    }
+
+    @GetMapping(&quot;/ask&quot;)
+    public String ask(@RequestParam String question) {
+        return aiService.askQuestion(question);
+    }
+}</code></pre>
+<p>Request:</p>
+<pre tabindex="0"><code>GET /api/ai/ask?question=Explain Java 21 features</code></pre>
+<p>Explain the flow in an interview:</p>
+<p>1. The user sends a question to the REST controller.</p>
+<p>2. The controller invokes the AI service.</p>
+<p>3. ChatClient constructs the prompt.</p>
+<p>4. Spring AI communicates with the configured LLM.</p>
+<p>5. The LLM generates a response.</p>
+<p>6. The response is returned to the client.</p>
+<h3 id="question-8">Q8. What is the difference between ChatModel and ChatClient?</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead><tr><th scope="col">ChatModel</th><th scope="col">ChatClient</th></tr></thead><tbody><tr><td>Lower-level abstraction</td><td>Higher-level fluent API</td></tr><tr><td>Direct model interaction</td><td>Simplifies prompt construction</td></tr><tr><td>More control over model requests</td><td>Supports advisors and tools</td></tr><tr><td>Caller handles tool execution loop</td><td>Provides integrated tool execution loop</td></tr></tbody></table></div>
+<p>For most application development, I would use ChatClient.</p>
+<h3 id="question-9">Q9. What are Advisors in Spring AI?</h3>
+<p>Answer:</p>
+<p>Advisors intercept and enhance AI interactions.</p>
+<p>For example, before sending a question to an LLM, we may want to:</p>
+<ul><li>Add conversation history.</li><li>Retrieve documents from a vector database.</li><li>Add contextual information.</li><li>Log model interactions.</li><li>Implement reusable AI workflows.</li></ul>
+<p>Instead of implementing all these operations manually in every service, we can use Advisors.</p>
+<p>Examples include:</p>
+<ul><li>QuestionAnswerAdvisor</li><li>RetrievalAugmentationAdvisor</li><li>ToolCallingAdvisor</li><li>Session-related advisors</li></ul>
+<p>Interview scenario:</p>
+<p>Suppose every request needs to retrieve company policy documents before calling the LLM.</p>
+<p>We can configure a RAG advisor rather than writing retrieval logic in every controller.</p></section><section id="section-295"><h2>Retrieval-augmented generation</h2><p>Must prepare</p>
+<h3 id="question-10">Q10. What is RAG? Explain the complete architecture.</h3>
+<p>Answer:</p>
+<p>RAG stands for Retrieval Augmented Generation.</p>
+<p>It is an architecture in which we retrieve relevant information from an external knowledge source and provide that information to an LLM before generating an answer.</p>
+<p>The important point is that the LLM does not need to know all our company-specific information in advance.</p>
+<p>RAG architecture</p>
+<p>There are two important flows.</p>
+<figure><img src="./spring-ai-rag.svg" width="620" height="390" alt="Ingestion stores document embeddings and source metadata. At question time the advisor retrieves nearby chunks and sends their text with the question to the chat model." loading="lazy"><figcaption>Ingestion stores document embeddings and source metadata. At question time the advisor retrieves nearby chunks and sends their text with the question to the chat model.</figcaption></figure>
+<h3>A. Data ingestion flow</h3>
+<p>1. Upload documents (PDF, Word, text).</p>
+<p>2. Extract the document text.</p>
+<p>3. Split the text into smaller chunks.</p>
+<p>4. Generate embeddings for each chunk.</p>
+<p>5. Store embeddings and metadata in a vector database.</p>
+<h3>B. Query flow</h3>
+<p>1. User asks a question.</p>
+<p>2. Convert the question into an embedding.</p>
+<p>3. Search the vector database for similar chunks.</p>
+<p>4. Retrieve the top relevant documents.</p>
+<p>5. Add retrieved context to the prompt.</p>
+<p>6. Send the prompt to the LLM.</p>
+<p>7. Return the generated answer.</p>
+<h3 id="question-11">Q11. How do you implement RAG using Spring AI?</h3>
+<p>Let&#x27;s implement a basic example.</p>
+<h3>Step 1: Add dependencies</h3>
+<p>For a Spring AI application using OpenAI and PGVector, use the corresponding Spring AI model and vector-store starters.</p>
+<pre tabindex="0"><code>&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-ai-starter-model-openai&lt;/artifactId&gt;
+&lt;/dependency&gt;</code></pre>
+<pre tabindex="0"><code>&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-ai-starter-vector-store-pgvector&lt;/artifactId&gt;
+&lt;/dependency&gt;</code></pre>
+<p>Manage both versions through the Spring AI BOM.</p>
+<h3>Step 2: Configure PostgreSQL</h3>
+<pre tabindex="0"><code>spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ai_db
+    username: postgres
+    password: ${DB_PASSWORD}
+
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}</code></pre>
+<p>You also need to configure the embedding model and vector-store settings for your chosen Spring AI release.</p>
+<h3>Step 3: Store documents</h3>
+<p>Spring AI provides a VectorStore abstraction.</p>
+<pre tabindex="0"><code>@Service
+public class DocumentService {
+
+    private final VectorStore vectorStore;
+
+    public DocumentService(VectorStore vectorStore) {
+        this.vectorStore = vectorStore;
+    }
+
+    public void saveDocument(String content) {
+
+        Document document = new Document(
+                content,
+                Map.of(
+                    &quot;category&quot;, &quot;JAVA&quot;,
+                    &quot;source&quot;, &quot;java-policy.txt&quot;
+                )
+        );
+
+        vectorStore.add(List.of(document));
+    }
+}</code></pre>
+<p>What happens internally?</p>
+<ul><li>The document is passed to the vector store.</li><li>Its text is converted into an embedding using an embedding model.</li><li>The vector and metadata are stored.</li><li>The vector is available for semantic retrieval.</li></ul>
+<h3>Step 4: Retrieve documents and generate answers</h3>
+<pre tabindex="0"><code>@Service
+public class RagService {
+
+    private final ChatClient chatClient;
+    private final VectorStore vectorStore;
+
+    public RagService(
+            ChatClient.Builder builder,
+            VectorStore vectorStore) {
+
+        this.chatClient = builder.build();
+        this.vectorStore = vectorStore;
+    }
+
+    public String ask(String question) {
+
+        var advisor =
+            QuestionAnswerAdvisor.builder(vectorStore)
+                .build();
+
+        return chatClient.prompt()
+                .advisors(advisor)
+                .system(&quot;&quot;&quot;
+                    Answer only using the provided
+                    company knowledge context.
+                    If information is unavailable,
+                    say you don&#x27;t know.
+                    &quot;&quot;&quot;)
+                .user(question)
+                .call()
+                .content();
+    }
+}</code></pre>
+<p>This is a basic Naive RAG implementation. For production, I would also consider metadata filtering, retrieval thresholds, reranking, access control and source citations.</p>
+<p>Spring AI also provides RetrievalAugmentationAdvisor for more modular RAG pipelines.</p>
+<h3 id="question-12">Q12. What is chunking? Why do we need it?</h3>
+<p>Answer:</p>
+<p>Chunking means splitting a large document into smaller pieces before generating embeddings.</p>
+<p>For example, consider a 100-page employee handbook.</p>
+<p>Instead of embedding the entire handbook as one document, we split it into smaller chunks.</p>
+<p>Example:</p>
+<p>Document: Employee Handbook</p>
+<p>Chunk 1: Leave policy</p>
+<p>Chunk 2: Attendance policy</p>
+<p>Chunk 3: Work from home policy</p>
+<p>Chunk 4: Insurance policy</p>
+<p>Chunk 5: Salary policy</p>
+<p>Why?</p>
+<p>1. Improves retrieval accuracy.</p>
+<p>2. Helps fit context within the model&#x27;s context window.</p>
+<p>3. Allows retrieval of only relevant information.</p>
+<p>4. Reduces unnecessary token consumption.</p>
+<p>What is chunk overlap?</p>
+<p>Suppose:</p>
+<ul><li>Chunk size = 500 tokens.</li><li>Overlap = 50 tokens.</li></ul>
+<p>The next chunk contains the last 50 tokens of the previous chunk.</p>
+<p>This helps preserve context when a sentence or concept crosses a chunk boundary.</p>
+<h3 id="question-13">Q13. What is the difference between semantic search and keyword search?</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead><tr><th scope="col">Keyword search</th><th scope="col">Semantic search</th></tr></thead><tbody><tr><td>Matches words or terms</td><td>Matches meaning</td></tr><tr><td>Exact terms matter</td><td>Similar concepts can match</td></tr><tr><td>Often uses SQL/full-text search</td><td>Uses embeddings and vector similarity</td></tr><tr><td>Good for IDs and exact names</td><td>Good for natural-language questions</td></tr></tbody></table></div>
+<p>Example:</p>
+<p>Question: &quot;How much annual vacation can I take?&quot;</p>
+<p>Document: &quot;Employees are entitled to 20 days of annual leave.&quot;</p>
+<p>A semantic search can find this document even though the wording is different.</p>
+<h3 id="question-14">Q14. What is Hybrid Search?</h3>
+<p>Answer:</p>
+<p>Hybrid search combines keyword-based search and semantic vector search.</p>
+<p>For example, suppose an employee asks:</p>
+<p>&quot;What is the PR006 JWT validation process?&quot;</p>
+<p>A semantic search may find conceptually related authentication documentation, while keyword search helps identify the exact PR006 reference.</p>
+<p>We can combine both results and rerank them.</p>
+<p>This is especially useful in enterprise applications where exact identifiers, product codes and business terminology matter.</p>
+<h3 id="question-15">Q15. How do you improve RAG accuracy?</h3>
+<p>This is a very important senior developer question.</p>
+<p>My approach would be:</p>
+<p>1. Improve document extraction quality.</p>
+<p>2. Choose an appropriate chunk size and overlap.</p>
+<p>3. Use a good embedding model.</p>
+<p>4. Apply metadata filters.</p>
+<p>5. Tune similarity thresholds and top-K retrieval.</p>
+<p>6. Use reranking to improve document relevance.</p>
+<p>7. Apply query rewriting when necessary.</p>
+<p>8. Restrict the LLM to retrieved context.</p>
+<p>9. Evaluate retrieval precision and answer quality.</p>
+<p>10. Return references to source documents.</p>
+<p>Scenario:</p>
+<p>Suppose the user asks about a particular employee&#x27;s salary.</p>
+<p>I would not retrieve all employee salary records and put them into an LLM prompt.</p>
+<p>I would first authenticate the employee, authorize access, filter the database query to permitted records and only then provide the minimum necessary context.</p>
+<p>This is an important distinction between building a demo chatbot and building a production enterprise AI application.</p></section><section id="section-524"><h2>Model Context Protocol</h2><p>Very important for AI interviews</p>
+<h3 id="question-16">Q16. What is MCP?</h3>
+<p>Answer:</p>
+<p>MCP stands for Model Context Protocol.</p>
+<p>It is an open protocol that standardizes how AI applications communicate with external tools, resources and prompts.</p>
+<p>Think about a typical enterprise application.</p>
+<p>You have:</p>
+<ul><li>Employee microservice</li><li>Leave management microservice</li><li>Payroll microservice</li><li>Authentication service</li><li>Document management service</li></ul>
+<p>An AI assistant needs to interact with these systems.</p>
+<p>Instead of implementing a separate integration for every AI application, we can expose capabilities through MCP servers.</p>
+<p>MCP architecture</p>
+<p>Important MCP components:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead><tr><th scope="col">Component</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>MCP Host</td><td>Application that contains the AI experience</td></tr><tr><td>MCP Client</td><td>Connects to MCP servers</td></tr><tr><td>MCP Server</td><td>Exposes tools, resources and prompts</td></tr><tr><td>Tools</td><td>Executable operations</td></tr><tr><td>Resources</td><td>Data exposed through URI-based access</td></tr><tr><td>Prompts</td><td>Reusable prompt templates</td></tr></tbody></table></div>
+<h3 id="question-17">Q17. What is the difference between MCP and REST API?</h3>
+<p>This is a common architecture interview question.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead><tr><th scope="col">REST API</th><th scope="col">MCP</th></tr></thead><tbody><tr><td>General-purpose API communication</td><td>Standardized AI application integration</td></tr><tr><td>Developer usually defines API contracts</td><td>Standardized tool/resource/prompt discovery</td></tr><tr><td>Client knows API endpoints</td><td>MCP clients can discover capabilities</td></tr><tr><td>HTTP methods and resources</td><td>JSON-RPC-based protocol</td></tr><tr><td>Primarily application-to-application integration</td><td>AI application-to-context/tool integration</td></tr></tbody></table></div>
+<p>Important: MCP does not replace REST APIs.</p>
+<p>Your Spring Boot microservices can continue exposing REST APIs. You can build an MCP server that wraps those existing services.</p>
+<h3 id="question-18">Q18. How do you create an MCP server using Spring AI?</h3>
+<p>Let&#x27;s expose an employee leave balance operation as an MCP tool.</p>
+<p>Maven dependency</p>
+<pre tabindex="0"><code>&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-ai-starter-mcp-server-webmvc&lt;/artifactId&gt;
+&lt;/dependency&gt;</code></pre>
+<h3>Step 1: Create a service</h3>
+<pre tabindex="0"><code>@Service
+public class LeaveService {
+
+    public int getLeaveBalance(String employeeId) {
+
+        // Call database or employee service
+        return 12;
+    }
+}</code></pre>
+<h3>Step 2: Expose an MCP tool</h3>
+<pre tabindex="0"><code>@Service
+public class LeaveMcpTools {
+
+    private final LeaveService leaveService;
+
+    public LeaveMcpTools(LeaveService leaveService) {
+        this.leaveService = leaveService;
+    }
+
+    @McpTool(description = &quot;Get employee leave balance&quot;)
+    public String getLeaveBalance(
+        @McpToolParam(
+            description = &quot;Employee ID&quot;,
+            required = true
+        )
+        String employeeId) {
+
+        int balance =
+            leaveService.getLeaveBalance(employeeId);
+
+        return &quot;Available leave balance: &quot; + balance;
+    }
+}</code></pre>
+<p>Configure the MCP server protocol and transport according to the chosen deployment:</p>
+<pre tabindex="0"><code>spring:
+  ai:
+    mcp:
+      server:
+        protocol: STREAMABLE</code></pre>
+<p>This exposes a tool that a compatible MCP client can discover and invoke.</p>
+<h3 id="question-19">Q19. How do you connect an MCP client to an MCP server using Spring AI?</h3>
+<p>Add the MCP client starter:</p>
+<pre tabindex="0"><code>&lt;dependency&gt;
+    &lt;groupId&gt;org.springframework.ai&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-ai-starter-mcp-client&lt;/artifactId&gt;
+&lt;/dependency&gt;</code></pre>
+<p>Configure the connection:</p>
+<pre tabindex="0"><code>spring:
+  ai:
+    mcp:
+      client:
+        streamable-http:
+          connections:
+            employee-server:
+              url: http://localhost:8080</code></pre>
+<p>Inject the discovered tools into the ChatClient:</p>
+<pre tabindex="0"><code>@Service
+public class EmployeeAIService {
+
+    private final ChatClient chatClient;
+    private final ToolCallbackProvider mcpTools;
+
+    public EmployeeAIService(
+            ChatClient.Builder builder,
+            ToolCallbackProvider mcpTools) {
+
+        this.chatClient = builder.build();
+        this.mcpTools = mcpTools;
+    }
+
+    public String ask(String question) {
+
+        return chatClient.prompt()
+                .user(question)
+                .toolCallbacks(mcpTools)
+                .call()
+                .content();
+    }
+}</code></pre>
+<figure><img src="./spring-ai-mcp.svg" width="620" height="390" alt="The chat model requests a tool call. ChatClient tool handling invokes it through the MCP client. The MCP server calls the employee service and returns the result." loading="lazy"><figcaption>The chat model requests a tool call. ChatClient tool handling invokes it through the MCP client. The MCP server calls the employee service and returns the result.</figcaption></figure>
+<p>For example:</p>
+<p>User:</p>
+<p>What is my leave balance?</p>
+<p>The tool result is returned to the model, which generates the final answer.</p>
+<p>Spring AI supports MCP client and server starters, tool discovery and integration with its tool-calling framework.</p></section><section id="section-716"><h2>Agents and tool calling</h2><h3 id="question-20">Q20. What is an AI Agent?</h3>
+<p>Answer:</p>
+<p>An AI agent is an AI-powered system that can understand a task, decide what action is needed, invoke tools, observe results and continue working toward a goal.</p>
+<p>A normal chatbot primarily generates responses.</p>
+<p>An agent can interact with external systems to accomplish tasks.</p>
+<p>Example:</p>
+<p>User:</p>
+<p>&quot;Check my leave balance and apply for two days of leave next week.&quot;</p>
+<p>The agent might:</p>
+<p>1. Identify the employee.</p>
+<p>2. Retrieve the leave balance.</p>
+<p>3. Check the leave policy.</p>
+<p>4. Check whether the requested dates are valid.</p>
+<p>5. Ask the user for confirmation.</p>
+<p>6. Invoke the leave application tool.</p>
+<p>7. Return the application status.</p>
+<p>Architecture</p>
+<h3 id="question-21">Q21. What is Tool Calling in Spring AI?</h3>
+<p>Tool calling allows an LLM to request execution of application-defined methods.</p>
+<p>Spring AI supports the @Tool annotation.</p>
+<p>Let&#x27;s implement an example.</p>
+<pre tabindex="0"><code>@Service
+public class EmployeeTools {
+
+    @Tool(description = &quot;Get employee details by ID&quot;)
+    public Employee getEmployee(String employeeId) {
+
+        // In production call repository/service
+        return new Employee(
+            employeeId,
+            &quot;John&quot;,
+            &quot;Developer&quot;
+        );
+    }
+}</code></pre>
+<p>Create a DTO:</p>
+<pre tabindex="0"><code>public record Employee(
+    String employeeId,
+    String name,
+    String designation
+) {}</code></pre>
+<p>Register the tool with ChatClient:</p>
+<pre tabindex="0"><code>@Service
+public class EmployeeAssistant {
+
+    private final ChatClient chatClient;
+
+    public EmployeeAssistant(
+        ChatClient.Builder builder,
+        EmployeeTools employeeTools) {
+
+        this.chatClient = builder
+                .defaultTools(employeeTools)
+                .build();
+    }
+
+    public String ask(String question) {
+
+        return chatClient.prompt()
+                .user(question)
+                .call()
+                .content();
+    }
+}</code></pre>
+<p>User asks:</p>
+<p>&quot;Get employee details for E101.&quot;</p>
+<p>The model can decide that getEmployee(&quot;E101&quot;) is required.</p>
+<p>The framework executes the tool and sends its result back to the model for final response generation.</p>
+<p>Important interview point:</p>
+<p>The LLM does not directly execute Java code or access the database. Your application executes the tool call. The model only requests the operation.</p>
+<h3 id="question-22">Q22. What is the difference between RAG and Tool Calling?</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead><tr><th scope="col">RAG</th><th scope="col">Tool Calling</th></tr></thead><tbody><tr><td>Retrieves relevant knowledge</td><td>Executes application operations</td></tr><tr><td>Mostly read-oriented</td><td>Can read or perform actions</td></tr><tr><td>Uses vector databases</td><td>Uses Java methods or external tools</td></tr><tr><td>Provides context to LLM</td><td>Returns execution results to LLM</td></tr></tbody></table></div>
+<p>Example:</p>
+<ul><li>&quot;Explain our leave policy&quot; → RAG.</li><li>&quot;What is my leave balance?&quot; → Tool calling.</li><li>&quot;Explain my leave policy and apply for leave&quot; → RAG + Tool Calling.</li></ul>
+<h3 id="question-23">Q23. What is the difference between an AI Agent and a traditional chatbot?</h3>
+<p>A traditional chatbot usually follows a request-response interaction.</p>
+<p>An AI agent can follow a multi-step workflow.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead><tr><th scope="col">Chatbot</th><th scope="col">Agent</th></tr></thead><tbody><tr><td>Generates answers</td><td>Works toward a goal</td></tr><tr><td>Usually one interaction</td><td>Can perform multiple steps</td></tr><tr><td>Limited external operations</td><td>Uses tools</td></tr><tr><td>Mostly conversational</td><td>Can orchestrate workflows</td></tr><tr><td>Usually simpler</td><td>Needs execution controls</td></tr></tbody></table></div>
+<h3 id="question-24">Q24. How do you prevent an AI agent from performing unauthorized operations?</h3>
+<p>Answer:</p>
+<p>I would implement authorization outside the LLM.</p>
+<p>For example:</p>
+<ul><li>Authenticate users using OAuth2/JWT.</li><li>Validate the user&#x27;s identity in Spring Security.</li><li>Check RBAC permissions.</li><li>Validate tool arguments.</li><li>Apply business rules in the service layer.</li><li>Require explicit approval for sensitive actions.</li><li>Maintain audit logs.</li><li>Use idempotency keys for operations such as leave applications or payments.</li></ul>
+<p>Never trust the LLM to make security decisions.</p></section><section id="section-858"><h2>Advanced AI questions</h2><p>These questions are particularly useful for senior and lead developer interviews.</p>
+<h3 id="question-25">Q25. What is Prompt Engineering?</h3>
+<p>Prompt engineering is the process of designing instructions and context to guide an LLM toward the desired output.</p>
+<p>Example:</p>
+<pre tabindex="0"><code>String prompt = &quot;&quot;&quot;
+You are a senior Java developer.
+
+Explain the following topic:
+{topic}
+
+Requirements:
+1. Explain the concept.
+2. Provide Java 21 code.
+3. Explain real-world usage.
+4. Include interview follow-up questions.
+&quot;&quot;&quot;;</code></pre>
+<p>Important techniques:</p>
+<ul><li>System prompts</li><li>Few-shot prompting</li><li>Role-based prompting</li><li>Structured prompts</li><li>Context injection</li><li>Output constraints</li></ul>
+<h3 id="question-26">Q26. What is hallucination in Generative AI? How do you handle it?</h3>
+<p>Hallucination occurs when an LLM generates incorrect or unsupported information.</p>
+<p>Example:</p>
+<p>User: &quot;What is our company&#x27;s maternity leave policy?&quot;</p>
+<p>The model might generate a policy that does not exist.</p>
+<p>How I would address it:</p>
+<p>1. Use RAG to retrieve authoritative documents.</p>
+<p>2. Instruct the model to answer only from retrieved context.</p>
+<p>3. Return citations or source references.</p>
+<p>4. Use similarity thresholds.</p>
+<p>5. Return &quot;Information not found&quot; when evidence is insufficient.</p>
+<p>6. Evaluate generated responses.</p>
+<p>7. Avoid using the LLM for critical business calculations.</p>
+<h3 id="question-27">Q27. What is the difference between short-term memory and long-term memory in AI?</h3>
+<p>Short-term memory:</p>
+<p>Maintains recent conversation context.</p>
+<p>Example:</p>
+<p>User: &quot;My employee ID is E101.&quot;</p>
+<p>Next question: &quot;What is my leave balance?&quot;</p>
+<p>The assistant can use the conversation context to understand which employee is being discussed.</p>
+<p>Long-term memory:</p>
+<p>Stores information that may be useful across multiple sessions.</p>
+<p>Examples:</p>
+<ul><li>User preferences.</li><li>Previous interactions.</li><li>Relevant historical information.</li></ul>
+<p>Implementation options include session stores, relational databases and vector stores.</p>
+<p>Spring AI provides session-related memory functionality.</p>
+<h3 id="question-28">Q28. What is the difference between an Embedding Model and a Chat Model?</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead><tr><th scope="col">Embedding Model</th><th scope="col">Chat Model</th></tr></thead><tbody><tr><td>Converts text into vectors</td><td>Generates text responses</td></tr><tr><td>Used for semantic search</td><td>Used for reasoning and generation</td></tr><tr><td>Output is numerical</td><td>Output is generally text or structured content</td></tr><tr><td>Used in RAG retrieval</td><td>Used in RAG answer generation</td></tr></tbody></table></div>
+<h3 id="question-29">Q29. How do you implement streaming responses in Spring AI?</h3>
+<p>Instead of waiting for the complete LLM response, we can stream tokens or content progressively.</p>
+<p>Example:</p>
+<pre tabindex="0"><code>@GetMapping(
+    value = &quot;/stream&quot;,
+    produces = MediaType.TEXT_EVENT_STREAM_VALUE
+)
+public Flux&lt;String&gt; stream(
+        @RequestParam String question) {
+
+    return chatClient.prompt()
+            .user(question)
+            .stream()
+            .content();
+}</code></pre>
+<p>Here, Flux comes from Project Reactor.</p>
+<p>Benefits:</p>
+<ul><li>Better user experience.</li><li>Lower perceived response latency.</li><li>Useful for AI chat applications.</li></ul>
+<h3 id="question-30">Q30. How do you implement structured output from an LLM?</h3>
+<p>Sometimes we don&#x27;t want plain text. We want a Java object.</p>
+<p>For example, an interview evaluation result.</p>
+<pre tabindex="0"><code>public record InterviewResult(
+    String candidateName,
+    int score,
+    String feedback,
+    boolean selected
+) {}</code></pre>
+<p>Using Spring AI:</p>
+<pre tabindex="0"><code>InterviewResult result = chatClient.prompt()
+        .user(&quot;&quot;&quot;
+            Evaluate this candidate&#x27;s answer:
+            Explain Java HashMap.
+            &quot;&quot;&quot;)
+        .call()
+        .entity(InterviewResult.class);</code></pre>
+<p>Spring AI can map model responses to Java types. For production, use schema constraints and validate the returned object because model output is not automatically trustworthy.</p>
+<h3 id="question-31">Q31. How do you monitor an LLM application?</h3>
+<p>I would monitor:</p>
+<ul><li>Model response latency.</li><li>Token consumption.</li><li>API failures.</li><li>Rate limits.</li><li>Prompt and completion token usage.</li><li>Retrieval latency.</li><li>Vector search accuracy.</li><li>Tool execution failures.</li><li>Hallucination and answer quality metrics.</li></ul>
+<p>Spring AI provides observability integration for AI operations. Sensitive prompt and response data should be handled carefully in logs.</p></section><section id="section-996"><h2>System design</h2><p>These are the questions I would expect in a 10–12+ years Java developer interview.</p>
+<h3 id="question-32">Q32. Design an enterprise AI assistant using Spring Boot and Spring AI.</h3>
+<p>Answer:</p>
+<p>I would divide the architecture into the following components:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead><tr><th scope="col">Component</th><th scope="col">Responsibility</th></tr></thead><tbody><tr><td>API Gateway</td><td>Authentication and routing</td></tr><tr><td>AI Assistant Service</td><td>Handles user conversations</td></tr><tr><td>Spring AI</td><td>LLM integration and orchestration</td></tr><tr><td>Embedding Service</td><td>Converts text into vectors</td></tr><tr><td>Vector Database</td><td>Stores document embeddings</td></tr><tr><td>Document Service</td><td>Ingests PDFs and company documents</td></tr><tr><td>MCP Server</td><td>Exposes enterprise tools</td></tr><tr><td>Redis</td><td>Caching and optional session storage</td></tr><tr><td>PostgreSQL</td><td>Business data and application metadata</td></tr><tr><td>LLM Provider</td><td>Generates AI responses</td></tr></tbody></table></div>
+<p>How I would explain the architecture in an interview:</p>
+<p>&quot;I would implement the AI assistant as an independent Spring Boot microservice. It communicates with an LLM through Spring AI ChatClient.</p>
+<p>For enterprise knowledge retrieval, I would implement a RAG pipeline using an embedding model and PostgreSQL PGVector.</p>
+<p>For business operations, I would expose existing microservice functionality through Spring AI tools or MCP servers.</p>
+<p>I would use Spring Security for authentication and authorization, Redis for appropriate caching, and observability for tracking model latency, token consumption and failures.</p>
+<p>I would also implement rate limiting, retries where appropriate, circuit breakers, request timeouts and audit logging.&quot;</p>
+<h3 id="question-33">Q33. How do you handle LLM API failures?</h3>
+<p>Consider the following scenario:</p>
+<p>Your Spring Boot application calls an external LLM API, but the provider is unavailable.</p>
+<p>What would you do?</p>
+<p>Answer:</p>
+<p>I would handle it similarly to any external service integration.</p>
+<p>1. Configure connection and response timeouts.</p>
+<p>2. Implement bounded retries for transient failures.</p>
+<p>3. Use exponential backoff with jitter.</p>
+<p>4. Implement circuit breakers.</p>
+<p>5. Provide a fallback response or alternative provider when appropriate.</p>
+<p>6. Monitor API failures.</p>
+<p>7. Prevent unlimited retry loops.</p>
+<p>8. Track token consumption and request IDs.</p>
+<p>Example using Resilience4j:</p>
+<pre tabindex="0"><code>@CircuitBreaker(
+    name = &quot;llmService&quot;,
+    fallbackMethod = &quot;fallback&quot;
+)
+public String generate(String question) {
+
+    return chatClient.prompt()
+            .user(question)
+            .call()
+            .content();
+}
+
+public String fallback(
+        String question,
+        Throwable exception) {
+
+    return &quot;AI service is temporarily unavailable.&quot;;
+}</code></pre>
+<p>One important point: I would not blindly retry a tool that performs a business operation. I would first establish whether the operation was already executed.</p>
+<h3 id="question-34">Q34. How do you secure a RAG application?</h3>
+<p>This is an important enterprise security question.</p>
+<p>Imagine two employees:</p>
+<ul><li>Employee A can access finance documents.</li><li>Employee B can access HR documents.</li></ul>
+<p>We should never allow Employee B to retrieve finance documents simply because the LLM finds them semantically relevant.</p>
+<p>My approach:</p>
+<p>1. Authenticate users using OAuth2/JWT.</p>
+<p>2. Identify the user&#x27;s roles and permissions.</p>
+<p>3. Apply authorization filters during document retrieval.</p>
+<p>4. Enforce tenant isolation.</p>
+<p>5. Avoid placing sensitive information in unnecessary prompts.</p>
+<p>6. Protect against prompt injection in retrieved documents.</p>
+<p>7. Validate model-generated tool arguments.</p>
+<p>8. Maintain audit trails.</p>
+<p>Key interview statement:</p>
+<p>&quot;Authorization must be enforced at the retrieval and business-service layers, not delegated to the LLM.&quot;</p>
+<h3 id="question-35">Q35. How would you reduce the cost of an LLM application?</h3>
+<p>I would consider:</p>
+<ul><li>Reduce unnecessary prompt tokens.</li><li>Retrieve only relevant document chunks.</li><li>Use appropriate models for different tasks.</li><li>Cache repeated responses where safe.</li><li>Cache embeddings.</li><li>Avoid unnecessary LLM calls.</li><li>Set token limits.</li><li>Monitor token consumption per user.</li><li>Use smaller models for simpler tasks.</li></ul>
+<p>For example, a simple document classification operation may not need the same expensive model as a complex reasoning task.</p></section><section id="section-1109"><h2>Programming exercises</h2><p>This is the section I particularly recommend practising locally.</p>
+<p>Don&#x27;t just memorize answers. Build these small programs using Spring Boot and Spring AI.</p>
+<h3>Exercise 1: Build a basic AI chatbot</h3>
+<p>Beginner</p>
+<p>Requirements:</p>
+<ul><li>Create a Spring Boot application.</li><li>Integrate an LLM using Spring AI.</li><li>Create /api/ai/chat.</li><li>Accept a user question.</li><li>Return the LLM response.</li></ul>
+<p>Expected endpoint:</p>
+<pre tabindex="0"><code>POST /api/ai/chat</code></pre>
+<pre tabindex="0"><code>{
+  &quot;question&quot;: &quot;Explain Java 21 virtual threads&quot;
+}</code></pre>
+<p>Interview concepts: ChatClient, ChatModel, prompt engineering, REST integration.</p>
+<h3>Exercise 2: Build a RAG application</h3>
+<p>Intermediate</p>
+<p>Requirements:</p>
+<ul><li>Upload PDF documents.</li><li>Extract document content.</li><li>Split into chunks.</li><li>Generate embeddings.</li><li>Store vectors in PGVector.</li><li>Retrieve relevant documents.</li><li>Generate answers using ChatClient.</li></ul>
+<p>Interview concepts: Embeddings, chunking, vector database, semantic search, similarity threshold, metadata filtering.</p>
+<h3>Exercise 3: Build an AI assistant using tool calling</h3>
+<p>Intermediate</p>
+<p>Requirements:</p>
+<p>Implement these Java methods:</p>
+<pre tabindex="0"><code>getEmployee(String employeeId);
+
+getLeaveBalance(String employeeId);
+
+getSalaryDetails(String employeeId);</code></pre>
+<p>Expose them using @Tool.</p>
+<p>Ask:</p>
+<p>&quot;What is employee E101&#x27;s leave balance?&quot;</p>
+<p>The model should select the appropriate tool.</p>
+<p>Interview concepts: Tool calling, function execution, ChatClient, business-service integration.</p>
+<h3>Exercise 4: Build an MCP server</h3>
+<p>Advanced</p>
+<p>Requirements:</p>
+<ul><li>Create an MCP server using Spring AI.</li><li>Expose employee and leave management tools.</li><li>Create a separate MCP client application.</li><li>Discover the available tools.</li><li>Invoke the tools through an LLM.</li></ul>
+<p>Interview concepts: MCP client, MCP server, tool discovery, resources, prompts, transport protocols.</p>
+<h3>Exercise 5: Build a multi-step AI agent</h3>
+<p>Advanced</p>
+<p>User request:</p>
+<p>&quot;Check my leave balance, verify the leave policy and apply for leave.&quot;</p>
+<figure><img src="./spring-ai-approval.svg" width="620" height="390" alt="The assistant reads the policy and balance. The application pauses for user approval and checks authorization before submitting the leave request." loading="lazy"><figcaption>The assistant reads the policy and balance. The application pauses for user approval and checks authorization before submitting the leave request.</figcaption></figure>
+<p>The agent should:</p>
+<p>1. Retrieve the leave balance.</p>
+<p>2. Retrieve the leave policy using RAG.</p>
+<p>3. Validate the requested dates.</p>
+<p>4. Ask for approval.</p>
+<p>5. Execute the leave application tool.</p>
+<p>6. Return the result.</p>
+<p>Interview concepts: Agent orchestration, planning, tool calling, state management, human-in-the-loop, authorization.</p></section><section id="section-1191"><h2>Revision checklist</h2><p>Use this checklist to assess your preparation.</p>
+<p>0 of 29 questions completed</p>
+<p>1. AI fundamentals</p>
+<ul><li>What is Generative AI?</li><li>What is an LLM?</li><li>What are tokens and context windows?</li><li>What is an embedding model?</li><li>LLM vs RAG vs fine-tuning</li></ul>
+<p>2. Spring AI</p>
+<ul><li>What is Spring AI?</li><li>ChatClient vs ChatModel</li><li>What are Advisors?</li><li>How do you configure an LLM provider?</li><li>How do you implement streaming?</li><li>How do you generate structured output?</li></ul>
+<p>3. RAG</p>
+<ul><li>Explain RAG architecture</li><li>What is chunking and overlap?</li><li>How do vector databases work?</li><li>Semantic search vs keyword search</li><li>What is hybrid search?</li><li>How do you improve RAG accuracy?</li></ul>
+<p>4. MCP and Agents</p>
+<ul><li>What is MCP?</li><li>MCP client vs MCP server</li><li>MCP vs REST API</li><li>What is tool calling?</li><li>What is an AI agent?</li><li>How do you build an agent using Spring AI?</li><li>How do you secure agent operations?</li></ul>
+<p>5. Production and system design</p>
+<ul><li>How do you secure RAG?</li><li>How do you prevent hallucinations?</li><li>How do you handle LLM failures?</li><li>How do you monitor token consumption?</li><li>How do you design an enterprise AI assistant?</li></ul></section><section id="section-1243"><h2>Preparation plan</h2><p>For your senior Java interview preparation, I would follow this sequence:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Reference table"><table><thead><tr><th scope="col">Day</th><th scope="col">Topics</th><th scope="col">Time</th></tr></thead><tbody><tr><td>Day 1</td><td>LLM, Generative AI, embeddings, prompting</td><td>2 hours</td></tr><tr><td>Day 2</td><td>Spring AI, ChatClient, Advisors, tool calling</td><td>2 hours</td></tr><tr><td>Day 3</td><td>RAG, chunking, PGVector, semantic search</td><td>2 hours</td></tr><tr><td>Day 4</td><td>MCP client/server and programming</td><td>2 hours</td></tr><tr><td>Day 5</td><td>AI agents, memory, orchestration</td><td>2 hours</td></tr><tr><td>Day 6</td><td>AI security, production deployment, monitoring</td><td>2 hours</td></tr><tr><td>Day 7</td><td>Build project and mock interview</td><td>3 hours</td></tr></tbody></table></div>
+<h3>Official documentation to study</h3>
+<p>These are the primary references I recommend:</p>
+<p>1. Spring AI official project documentation</p>
+<p>2. Spring AI ChatClient API</p>
+<p>3. Spring AI RAG documentation</p>
+<p>4. Spring AI MCP tutorial</p>
+<p>5. Spring AI Advisors</p>
+<h3>My recommendation: Build one complete project</h3>
+<p>Rather than creating five unrelated demos, build one project that demonstrates all the important concepts.</p>
+<p>Enterprise AI Assistant</p>
+<p>Recommended portfolio project</p>
+<p>Technology stack</p>
+<ul><li>Java 21</li><li>Spring Boot</li><li>Spring AI</li><li>OpenAI or Ollama</li><li>PostgreSQL + PGVector</li><li>Redis</li><li>Spring Security + JWT</li><li>MCP</li><li>Docker</li></ul>
+<p>Features</p>
+<p>1. AI chatbot using ChatClient.</p>
+<p>2. Document upload and RAG.</p>
+<p>3. Semantic search.</p>
+<p>4. Employee tools using @Tool.</p>
+<p>5. MCP server and client.</p>
+<p>6. Multi-step AI agent.</p>
+<p>7. Conversation memory.</p>
+<p>8. Streaming responses.</p>
+<p>9. Role-based access control.</p>
+<p>10. Logging and monitoring.</p>
+<p>One important interview strategy: Don&#x27;t present yourself as someone who only knows how to call an LLM API. Present yourself as a Java engineer who can design, develop, secure and operate production-grade AI-powered microservices.</p>
+<p>That is a much stronger positioning for a 12-year experienced developer.</p></section></article></main></body></html>

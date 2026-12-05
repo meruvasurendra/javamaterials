@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 390" role="img" aria-labelledby="title desc"><title id="title">Approval before a leave request</title><desc id="desc">The assistant reads the policy and balance. The application pauses for user approval and checks authorization before submitting the leave request.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#305b80"/></marker></defs>
+<rect width="620" height="390" rx="16" fill="#edf5fc"/>
+<text x="310" y="38" text-anchor="middle" fill="#153550" font-family="system-ui" font-size="23" font-weight="700">Approval before a leave request</text>
+<path d="M238 100H379" fill="none" stroke="#305b80" stroke-width="2.8"  marker-end="url(#arrow)"/>
+<path d="M492 137V174" fill="none" stroke="#305b80" stroke-width="2.8"  marker-end="url(#arrow)"/>
+<path d="M382 214H241" fill="none" stroke="#305b80" stroke-width="2.8"  marker-end="url(#arrow)"/>
+<path d="M128 251V290" fill="none" stroke="#305b80" stroke-width="2.8"  marker-end="url(#arrow)"/>
+<path d="M238 330H379" fill="none" stroke="#305b80" stroke-width="2.8"  marker-end="url(#arrow)"/>
+<path d="M18 74v57c0 18 220 18 220 0v-57Z" fill="#dcf4e8" stroke="#325979" stroke-width="2"/><ellipse cx="128.0" cy="74" rx="110.0" ry="11" fill="#f4fff9" stroke="#325979" stroke-width="2"/>
+<g text-anchor="middle" fill="#163551" font-family="system-ui"><text x="128.0" y="102" font-size="18" font-weight="700">Policy and balance</text><text x="128.0" y="122" font-size="14">Read-only operations</text></g>
+<rect x="382" y="63" width="220" height="74" rx="12" fill="#d9eefc" stroke="#325979" stroke-width="2"/>
+<g text-anchor="middle" fill="#163551" font-family="system-ui"><text x="492.0" y="102" font-size="18" font-weight="700">Assistant workflow</text><text x="492.0" y="122" font-size="14">Validate requested dates</text></g>
+<rect x="382" y="177" width="220" height="74" rx="12" fill="#eadfff" stroke="#325979" stroke-width="2"/>
+<g text-anchor="middle" fill="#163551" font-family="system-ui"><text x="492.0" y="216" font-size="18" font-weight="700">Employee approval</text><text x="492.0" y="236" font-size="14">Confirm exact request</text></g>
+<rect x="18" y="177" width="220" height="74" rx="12" fill="#eadfff" stroke="#325979" stroke-width="2"/>
+<g text-anchor="middle" fill="#163551" font-family="system-ui"><text x="128.0" y="216" font-size="18" font-weight="700">Authorization check</text><text x="128.0" y="236" font-size="14">Verify employee and action</text></g>
+<rect x="18" y="293" width="220" height="74" rx="12" fill="#d9eefc" stroke="#325979" stroke-width="2"/>
+<g text-anchor="middle" fill="#163551" font-family="system-ui"><text x="128.0" y="332" font-size="18" font-weight="700">Leave request API</text><text x="128.0" y="352" font-size="14">Submit approved request</text></g>
+<rect x="382" y="293" width="220" height="74" rx="12" fill="#fff0cc" stroke="#325979" stroke-width="2"/>
+<rect x="394" y="303" width="12" height="7" rx="1" fill="#8c6328"/>
+<rect x="409" y="303" width="12" height="7" rx="1" fill="#8c6328"/>
+<rect x="424" y="303" width="12" height="7" rx="1" fill="#8c6328"/>
+<rect x="439" y="303" width="12" height="7" rx="1" fill="#8c6328"/>
+<rect x="454" y="303" width="12" height="7" rx="1" fill="#8c6328"/>
+<rect x="469" y="303" width="12" height="7" rx="1" fill="#8c6328"/>
+<g text-anchor="middle" fill="#163551" font-family="system-ui"><text x="492.0" y="332" font-size="18" font-weight="700">Request status</text><text x="492.0" y="352" font-size="14">Return submission result</text></g>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 390" role="img" aria-labelledby="title desc"><title id="title">Two paths through RAG</title><desc id="desc">Ingestion stores document embeddings and source metadata. At question time the advisor retrieves nearby chunks and sends their text with the question to the chat model.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#305b80"/></marker></defs>
+<rect width="620" height="390" rx="16" fill="#edf5fc"/>
+<text x="310" y="38" text-anchor="middle" fill="#153550" font-family="system-ui" font-size="23" font-weight="700">Two paths through RAG</text>
+<path d="M128 136V153H260V165" fill="none" stroke="#305b80" stroke-width="2.8"  marker-end="url(#arrow)"/>
+<path d="M492 136V153H360V165" fill="none" stroke="#305b80" stroke-width="2.8"  marker-end="url(#arrow)"/>
+<path d="M270 250V272H128V291" fill="none" stroke="#305b80" stroke-width="2.8" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<path d="M238 331H379" fill="none" stroke="#305b80" stroke-width="2.8"  marker-end="url(#arrow)"/>
+<rect x="18" y="62" width="220" height="74" rx="12" fill="#d9eefc" stroke="#325979" stroke-width="2"/>
+<g text-anchor="middle" fill="#163551" font-family="system-ui"><text x="128.0" y="101" font-size="18" font-weight="700">Policy documents</text><text x="128.0" y="121" font-size="14">Split and embed text</text></g>
+<rect x="382" y="62" width="220" height="74" rx="12" fill="#d9eefc" stroke="#325979" stroke-width="2"/>
+<g text-anchor="middle" fill="#163551" font-family="system-ui"><text x="492.0" y="101" font-size="18" font-weight="700">Employee question</text><text x="492.0" y="121" font-size="14">Embed the query</text></g>
+<path d="M200 176v57c0 18 220 18 220 0v-57Z" fill="#dcf4e8" stroke="#325979" stroke-width="2"/><ellipse cx="310.0" cy="176" rx="110.0" ry="11" fill="#f4fff9" stroke="#325979" stroke-width="2"/>
+<g text-anchor="middle" fill="#163551" font-family="system-ui"><text x="310.0" y="204" font-size="18" font-weight="700">PGVector</text><text x="310.0" y="224" font-size="14">Vectors + source metadata</text></g>
+<rect x="18" y="294" width="220" height="74" rx="12" fill="#eadfff" stroke="#325979" stroke-width="2"/>
+<g text-anchor="middle" fill="#163551" font-family="system-ui"><text x="128.0" y="333" font-size="18" font-weight="700">ChatClient prompt</text><text x="128.0" y="353" font-size="14">Question + matched text</text></g>
+<rect x="382" y="294" width="220" height="74" rx="12" fill="#d9eefc" stroke="#325979" stroke-width="2"/>
+<g text-anchor="middle" fill="#163551" font-family="system-ui"><text x="492.0" y="333" font-size="18" font-weight="700">Chat model</text><text x="492.0" y="353" font-size="14">Grounded answer</text></g>
+</svg>
