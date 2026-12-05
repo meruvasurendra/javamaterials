@@ -1,0 +1,6 @@
+.java-17-figure{margin:14px 0 17px;border:1px solid var(--edge);border-radius:10px;background:#f9fbff;overflow:hidden}
+.java-17-scroll{overflow-x:auto;overscroll-behavior-inline:contain}
+.java-17-scroll a{display:block}
+.java-17-scroll img{display:block;width:100%;height:auto;min-width:500px}
+.java-17-figure figcaption{padding:9px 12px;background:#192332;color:#e2edf8;font-size:.88rem;line-height:1.5}
+.java-17-figure figcaption a{color:var(--accent)}
